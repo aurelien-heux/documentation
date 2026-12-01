@@ -241,6 +241,11 @@ Every goal is carried by at least one value stream and one capability: no busine
 - [ ] Which model for portfolio members' contribution (rotating role or allocation across the week), and with what time budget? No figures to date.
 - [ ] Is the pass threshold adjusted with seniority? Possible, not clarified yet.
 
+**Topics for a later scoping**
+
+- Automated screening: the platform screens applications itself, beyond today's joint screening by Engineering and the portfolios.
+- Interviewer mode: a mode that helps the interviewer record feedback live during the interview and suggests questions to ask.
+
 **Next steps**
 
 1. Validate this scoping with the Entity Head and the two cells (end of Phase A).
