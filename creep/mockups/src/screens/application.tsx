@@ -1,10 +1,8 @@
 import { useState } from "react"
-import { ArrowLeft, Check, Send } from "lucide-react"
+import { Check, Send } from "lucide-react"
 
-import { Stepper, StepperIndicator, StepperItem, StepperNav, StepperSeparator, StepperTitle, StepperTrigger } from "@/components/reui/stepper"
-import { Timeline, TimelineContent, TimelineDate, TimelineHeader, TimelineIndicator, TimelineItem, TimelineSeparator, TimelineTitle } from "@/components/reui/timeline"
-import { Button } from "@/components/ui/button"
-import { Textarea } from "@/components/ui/textarea"
+import { Button, Stepper, StepperIndicator, StepperItem, StepperNav, StepperSeparator, StepperTitle, StepperTrigger, Subheader, Textarea, Timeline, TimelineContent, TimelineDate, TimelineHeader, TimelineIndicator, TimelineItem, TimelineSeparator, TimelineTitle } from "@aitoolbox/react"
+
 import { Data, Panel, StatusChip, statusTone } from "@/app/ui"
 import { STAGES, SUBJECT_TO_TEST, fmtDate, proposal, submittedBy, type Application } from "@/lib/data"
 
@@ -40,16 +38,14 @@ export function ApplicationScreen({ a, onBack }: { a: Application; onBack: () =>
 
   return (
     <>
-      {/* Subheader: back, title, context and actions in one row */}
-      <div className="flex flex-wrap items-center gap-3">
-        <Button variant="ghost" size="icon" aria-label="Back to applications" onClick={onBack}><ArrowLeft /></Button>
-        <div className="min-w-48 flex-1">
-          <h1 className="m-0 truncate text-[22px] leading-7">{a.candidate}</h1>
-          <div className="text-muted-foreground truncate">{a.need.title} · <Data>{a.need.id}</Data> · {a.contract} · <Data>{a.id}</Data></div>
-        </div>
-        <StatusChip tone={statusTone(a.status)}>{a.stage === "Closed" ? a.status : `${a.stage} · ${a.status}`}</StatusChip>
-        {canSkipTest && tested && <Button variant="outline">Move to interview directly</Button>}
-      </div>
+      <Subheader
+        backLabel="Back to applications"
+        onBack={onBack}
+        title={a.candidate}
+        status={<StatusChip tone={statusTone(a.status)}>{a.stage === "Closed" ? a.status : `${a.stage} · ${a.status}`}</StatusChip>}
+        context={<>{a.need.title} · <Data>{a.need.id}</Data> · {a.contract} · <Data>{a.id}</Data></>}
+        actions={canSkipTest && tested ? <Button variant="outline">Move to interview directly</Button> : undefined}
+      />
 
       <div className="bg-card overflow-x-auto rounded-xl border p-4">
         <Stepper value={step} className="min-w-[560px]">
@@ -67,7 +63,7 @@ export function ApplicationScreen({ a, onBack }: { a: Application; onBack: () =>
         </Stepper>
       </div>
 
-      <div className="grid gap-4 xl:grid-cols-[minmax(0,1fr)_400px]">
+      <div className="grid gap-4 large:grid-cols-[minmax(0,1fr)_400px]">
         <div className="flex min-w-0 flex-col gap-4">
           <Panel title="CV screening">
             {screened ? (

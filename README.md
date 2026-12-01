@@ -15,7 +15,7 @@ product and architecture documents. The live versions are Claude artifacts (link
 | [`architecture/`](architecture/) | `pages/archimate-notation.html`: the ArchiMate notation 2.0 reference page. | `design-system/archimate/README.md` |
 | [`docs/`](docs/) | Domain reference, architecture decisions and notes, design-system notes (colour review, feature marks), product notes, the Git model and release cycle, the artifact index. | `docs/README.md` |
 | [`backup/`](backup/) | History only: the pre-restart knowledge-base example (LikeC4, notation 1.x) and the pre-restart architecture pages. | `backup/README.md` |
-| [`creep/`](creep/) | CREEP, the Continuous Recruitment Engine & Engagement Platform: a separate product built with the AIToolbox design system. `architecture/`: the TOGAF scoping (Motivation and Business Architecture); `mockups/`: React mockups on ReUI that frame the project. | `creep/README.md` |
+| [`creep/`](creep/) | CREEP, the Continuous Recruitment Engine & Engagement Platform: the recruitment module of the toolbox. `architecture/`: the TOGAF scoping (Motivation and Business Architecture); `mockups/`: React mockups inside the AIToolbox shell, on `@aitoolbox/react`, that frame the project. | `creep/README.md` |
 | [`tooling/`](tooling/) | Scripts that generate the canvas boards and prototypes (`canvas/`), the colour review lab (`colour-review/`). | `tooling/README.md` |
 
 ## Conventions

@@ -6,7 +6,7 @@ As of 2026-12-01 · Living document (with diagrams): https://claude.ai/artifact/
 
 This document covers ADM Phase A (Architecture Vision) and Phase B (Business Architecture) for a web platform that tracks continuous recruitment of IT talent. It sets the "why" (motivation) and the business "what" before any application or technology choice.
 
-The ambition is held at entity level and sponsored by the Entity Head; it is not an enterprise programme. The Recruitment Cell leads the work and supervises candidate qualifications, supported by the Platform/Engineering Cell, which also builds the platform.
+The ambition is held at entity level and sponsored by the Entity Head; it is not an enterprise programme. The Recruitment Cell leads the work and supervises candidate qualifications, supported by the Platform/Engineering Cell, which also builds the platform. The platform is delivered as a module of AIToolbox: it lives in the toolbox shell (header, navigation) and uses its design system; it is not a standalone application.
 
 | Element | Content |
 | --- | --- |

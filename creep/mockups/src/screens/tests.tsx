@@ -1,10 +1,10 @@
 import { useState } from "react"
 
-import { Badge } from "@/components/reui/badge"
-import { Button } from "@/components/ui/button"
-import { Card, CardAction, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
-import { Input } from "@/components/ui/input"
-import { Switch } from "@/components/ui/switch"
+import { Badge } from "@aitoolbox/react"
+import { Button } from "@aitoolbox/react"
+import { Card, CardAction, CardContent, CardDescription, CardHeader, CardTitle } from "@aitoolbox/react"
+import { Input } from "@aitoolbox/react"
+import { Switch } from "@aitoolbox/react"
 import { Panel } from "@/app/ui"
 import { PROFILES, THRESHOLDS, type Profile } from "@/lib/data"
 
