@@ -11,6 +11,7 @@ product and architecture documents. The live versions are Claude artifacts (link
 | [`brand/`](brand/) | Production brand files: logos and wordmark, favicon and app icon, loaders and progress indicators, state marks, feature marks (Sweep, Docs, Environments, Chatbot, Notifications, Architecture), `css/` (tokens with `--md-sys-color-*`, loaders, tooltips), the BNPP Type font. | `brand/README.md` |
 | [`canvases/`](canvases/) | The three Design canvases as source files (`canvas.json` + one `.dc.html` per board): `design-system/` (foundations, components, app shell, brand), `labs/` (decision labs, including the colour review), `prototypes/` (live product prototypes, the production vision). | `canvases/README.md` |
 | [`packages/aitoolbox-ui/`](packages/aitoolbox-ui/) | Angular workspace of `@aitoolbox/ui`: the component library (ng-packagr) and its showcase app. | `packages/aitoolbox-ui/README.md` |
+| [`packages/aitoolbox-react/`](packages/aitoolbox-react/) | `@aitoolbox/react`: the design system for React on ReUI (shadcn/ui primitives on Radix, Tailwind CSS v4), tokens 5.0.1, the AIToolbox components, and a gallery of every component in light and dark. | `packages/aitoolbox-react/README.md` |
 | [`architecture/`](architecture/) | `pages/archimate-notation.html`: the ArchiMate notation 2.0 reference page. | `design-system/archimate/README.md` |
 | [`docs/`](docs/) | Domain reference, architecture decisions and notes, design-system notes (colour review, feature marks), product notes, the Git model and release cycle, the artifact index. | `docs/README.md` |
 | [`backup/`](backup/) | History only: the pre-restart knowledge-base example (LikeC4, notation 1.x) and the pre-restart architecture pages. | `backup/README.md` |
@@ -19,7 +20,8 @@ product and architecture documents. The live versions are Claude artifacts (link
 ## Conventions
 
 - One source per thing: the design tokens live in `design-system/tokens.json`; `design-system/tokens.css`,
-  `brand/css/tokens.css`, the Angular themes and `packages/aitoolbox-ui` follow it.
+  `brand/css/tokens.css`, the Angular themes, `packages/aitoolbox-ui` and `packages/aitoolbox-react` follow it
+  (the React package generates its token CSS from `tokens.json` at build time).
 - No archives and no build output in the repository (`.gitignore`): build the library, the knowledge-base site and the
   standalone canvas pages locally.
 - Content in English (`docs/product/mcp-introduction-strategy.fr.md` is the French original).

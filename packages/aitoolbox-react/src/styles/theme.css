@@ -1,0 +1,243 @@
+/*
+ * AIToolbox theme for ReUI / shadcn (Tailwind v4).
+ * 1. shadcn and ReUI semantic variables are pointed at the AIToolbox roles (--md-sys-color-*, tokens.css).
+ * 2. Every AIToolbox role is also a Tailwind colour under its own name (bg-tertiary-container, text-on-ai-container…).
+ * 3. The shape scale has the 16 px ceiling: every rounded-* above lg resolves to 16 px; rounded-full stays for circles.
+ * 4. Utilities for the AIToolbox rules: ait-focus (2 px ring, 2 px gap), ait-state (state layer), ait-data (identifiers).
+ * Dark theme: put .dark or data-theme="dark" on <html> (or any subtree).
+ */
+@custom-variant dark (&:where(.dark, .dark *, [data-theme="dark"], [data-theme="dark"] *));
+
+@font-face {
+  font-family: 'BNPP Type';
+  src: url('../fonts/BNPPType-Regular.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root, .dark, [data-theme] {
+  /* shadcn/ui */
+  --background: var(--md-sys-color-surface);
+  --foreground: var(--md-sys-color-on-surface);
+  --card: var(--md-sys-color-surface-container-lowest);
+  --card-foreground: var(--md-sys-color-on-surface);
+  --popover: var(--md-sys-color-surface-container);
+  --popover-foreground: var(--md-sys-color-on-surface);
+  --primary: var(--md-sys-color-primary);
+  --primary-foreground: var(--md-sys-color-on-primary);
+  /* shadcn "secondary" is the tonal fill: the pale purple secondary-container, not the secondary role. */
+  --secondary: var(--md-sys-color-secondary-container);
+  --secondary-foreground: var(--md-sys-color-on-secondary-container);
+  --muted: var(--md-sys-color-surface-container-high);
+  --muted-foreground: var(--md-sys-color-on-surface-variant);
+  /* accent = hover on neutral surfaces: the primary at 6 % (never a grey layer). */
+  --accent: color-mix(in srgb, var(--md-sys-color-primary) 6%, transparent);
+  --accent-foreground: var(--md-sys-color-on-surface);
+  --destructive: var(--md-sys-color-error);
+  --border: var(--md-sys-color-outline-variant);
+  --input: var(--md-sys-color-outline);
+  --ring: var(--md-sys-color-primary);
+  --radius: 12px;
+  --chart-1: var(--md-sys-color-primary);
+  --chart-2: var(--md-sys-color-ai);
+  --chart-3: var(--md-sys-color-tertiary);
+  --chart-4: var(--md-sys-color-warning);
+  --chart-5: var(--md-sys-color-on-surface-variant);
+  --sidebar: var(--md-sys-color-nav-container);
+  --sidebar-foreground: var(--md-sys-color-on-surface);
+  --sidebar-primary: var(--md-sys-color-primary);
+  --sidebar-primary-foreground: var(--md-sys-color-on-primary);
+  --sidebar-accent: var(--md-sys-color-secondary-container);
+  --sidebar-accent-foreground: var(--md-sys-color-on-secondary-container);
+  --sidebar-border: var(--md-sys-color-outline-variant);
+  --sidebar-ring: var(--md-sys-color-primary);
+  /* ReUI extras: the solid role and the text used on its light tint. Info is the one status in primary. */
+  --destructive-foreground: var(--md-sys-color-on-error-container);
+  --success: var(--md-sys-color-success);
+  --success-foreground: var(--md-sys-color-on-success-container);
+  --info: var(--md-sys-color-primary);
+  --info-foreground: var(--md-sys-color-on-primary-container);
+  --warning: var(--md-sys-color-warning);
+  --warning-foreground: var(--md-sys-color-on-warning-container);
+  --invert: var(--md-sys-color-inverse-surface);
+  --invert-foreground: var(--md-sys-color-inverse-on-surface);
+  --focus: var(--md-sys-color-primary);
+  --focus-foreground: var(--md-sys-color-on-primary);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-info: var(--info);
+  --color-info-foreground: var(--info-foreground);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-invert: var(--invert);
+  --color-invert-foreground: var(--invert-foreground);
+  --color-focus: var(--focus);
+  --color-focus-foreground: var(--focus-foreground);
+
+  /* AIToolbox roles under their own names (secondary is the shadcn tonal fill above; the role is secondary-role). */
+  --color-on-primary: var(--md-sys-color-on-primary);
+  --color-primary-container: var(--md-sys-color-primary-container);
+  --color-on-primary-container: var(--md-sys-color-on-primary-container);
+  --color-secondary-role: var(--md-sys-color-secondary);
+  --color-on-secondary: var(--md-sys-color-on-secondary);
+  --color-secondary-container: var(--md-sys-color-secondary-container);
+  --color-on-secondary-container: var(--md-sys-color-on-secondary-container);
+  --color-tertiary: var(--md-sys-color-tertiary);
+  --color-on-tertiary: var(--md-sys-color-on-tertiary);
+  --color-tertiary-container: var(--md-sys-color-tertiary-container);
+  --color-on-tertiary-container: var(--md-sys-color-on-tertiary-container);
+  --color-error: var(--md-sys-color-error);
+  --color-on-error: var(--md-sys-color-on-error);
+  --color-error-container: var(--md-sys-color-error-container);
+  --color-on-error-container: var(--md-sys-color-on-error-container);
+  --color-on-success: var(--md-sys-color-on-success);
+  --color-success-container: var(--md-sys-color-success-container);
+  --color-on-success-container: var(--md-sys-color-on-success-container);
+  --color-on-warning: var(--md-sys-color-on-warning);
+  --color-warning-container: var(--md-sys-color-warning-container);
+  --color-on-warning-container: var(--md-sys-color-on-warning-container);
+  --color-ai: var(--md-sys-color-ai);
+  --color-on-ai: var(--md-sys-color-on-ai);
+  --color-ai-container: var(--md-sys-color-ai-container);
+  --color-on-ai-container: var(--md-sys-color-on-ai-container);
+  --color-surface: var(--md-sys-color-surface);
+  --color-on-surface: var(--md-sys-color-on-surface);
+  --color-on-surface-variant: var(--md-sys-color-on-surface-variant);
+  --color-surface-dim: var(--md-sys-color-surface-dim);
+  --color-surface-bright: var(--md-sys-color-surface-bright);
+  --color-nav-container: var(--md-sys-color-nav-container);
+  --color-surface-container-lowest: var(--md-sys-color-surface-container-lowest);
+  --color-surface-container-low: var(--md-sys-color-surface-container-low);
+  --color-surface-container: var(--md-sys-color-surface-container);
+  --color-surface-container-high: var(--md-sys-color-surface-container-high);
+  --color-surface-container-highest: var(--md-sys-color-surface-container-highest);
+  --color-outline: var(--md-sys-color-outline);
+  --color-outline-variant: var(--md-sys-color-outline-variant);
+  --color-inverse-surface: var(--md-sys-color-inverse-surface);
+  --color-inverse-on-surface: var(--md-sys-color-inverse-on-surface);
+  --color-inverse-primary: var(--md-sys-color-inverse-primary);
+  --color-scrim: var(--md-sys-color-scrim);
+  --color-logo-box: var(--md-sys-color-logo-box);
+  --color-on-logo-box: var(--md-sys-color-on-logo-box);
+  --color-logo-cursor: var(--md-sys-color-logo-cursor);
+  --color-logo-ai: var(--md-sys-color-logo-ai);
+  --color-on-logo-ai: var(--md-sys-color-on-logo-ai);
+
+  /* Shape: Material scale with the 16 px ceiling. */
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 16px;
+  --radius-2xl: 16px;
+  --radius-3xl: 16px;
+  --radius-4xl: 16px;
+
+  /* Elevation: only where Material asks for a shadow. */
+  --shadow-elevation-1: var(--md-sys-elevation-1);
+  --shadow-elevation-2: var(--md-sys-elevation-2);
+  --shadow-elevation-3: var(--md-sys-elevation-3);
+  --shadow-elevation-4: var(--md-sys-elevation-4);
+  --shadow-elevation-5: var(--md-sys-elevation-5);
+
+  /* Body is Open Sans; BNPP Type is the UI face (titles, labels, buttons, chips, navigation). No monospace face. */
+  --font-sans: var(--md-sys-typeface-body);
+  --font-ui: var(--md-sys-typeface-ui);
+  --font-mono: var(--md-sys-typeface-plain);
+
+  --ease-emphasized: cubic-bezier(0.2, 0, 0, 1);
+}
+
+/* Keyboard focus: 2 px primary ring with a 2 px gap; no layer, nothing after a mouse click. */
+@utility ait-focus {
+  outline: none;
+  &:focus-visible {
+    outline: 2px solid var(--md-sys-color-primary);
+    outline-offset: 2px;
+  }
+}
+
+/* State layer over any fill: content colour (currentColor) by default; neutral surfaces set --ait-layer to primary.
+   Hover 6 %, pressed 10 %. Drawn as a background-image so the background colour stays the role. */
+@utility ait-state {
+  --ait-layer-o: 0%;
+  background-image: linear-gradient(
+    color-mix(in srgb, var(--ait-layer, currentColor) var(--ait-layer-o), transparent),
+    color-mix(in srgb, var(--ait-layer, currentColor) var(--ait-layer-o), transparent)
+  );
+  &:hover:not(:disabled, [aria-disabled='true']) {
+    --ait-layer-o: 6%;
+  }
+  &:active:not(:disabled, [aria-disabled='true']),
+  &[data-state='open'] {
+    --ait-layer-o: 10%;
+  }
+}
+
+/* Keys, paths, IDs, timestamps, log output: Open Sans 600, never monospace. */
+@utility ait-data {
+  font-family: var(--md-sys-typeface-plain);
+  font-weight: 600;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font: var(--md-sys-typescale-body-medium);
+    letter-spacing: var(--md-sys-typescale-body-medium-tracking);
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--md-sys-typeface-ui);
+    font-weight: 500;
+  }
+  code, kbd, samp, pre {
+    font-family: var(--md-sys-typeface-plain);
+    font-weight: 600;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ait-motion, .ait-motion * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
