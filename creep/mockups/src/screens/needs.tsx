@@ -2,7 +2,7 @@ import { useCallback, useMemo } from "react"
 import { Plus } from "lucide-react"
 
 import { DataGridColumnHeader } from "@/components/reui/data-grid/data-grid-column-header"
-import { Button } from "@/components/ui/button"
+import { Button } from "@aitoolbox/react"
 import { Data, ServerGrid, StatusChip, count, type Column, type FilterDef, type Tone } from "@/app/ui"
 import { NEEDS, PROFILES, fmtDate, needCounts, type Need, type PageQuery } from "@/lib/data"
 

@@ -1,12 +1,10 @@
 import { useState } from "react"
-import { ArrowLeft, Check, Send } from "lucide-react"
+import { Check, Send } from "lucide-react"
 
-import { Stepper, StepperIndicator, StepperItem, StepperNav, StepperSeparator, StepperTitle, StepperTrigger } from "@/components/reui/stepper"
-import { Timeline, TimelineContent, TimelineDate, TimelineHeader, TimelineIndicator, TimelineItem, TimelineSeparator, TimelineTitle } from "@/components/reui/timeline"
-import { Button } from "@/components/ui/button"
-import { Textarea } from "@/components/ui/textarea"
+import { Button, Stepper, StepperIndicator, StepperItem, StepperNav, StepperSeparator, StepperTitle, StepperTrigger, Subheader, Textarea, Timeline, TimelineContent, TimelineDate, TimelineHeader, TimelineIndicator, TimelineItem, TimelineSeparator, TimelineTitle } from "@aitoolbox/react"
+
 import { Data, Panel, StatusChip, statusTone } from "@/app/ui"
-import { STAGES, SUBJECT_TO_TEST, fmtDate, proposal, type Application } from "@/lib/data"
+import { STAGES, SUBJECT_TO_TEST, fmtDate, proposal, submittedBy, type Application } from "@/lib/data"
 
 const STEPS = ["CV screening", "Technical test", "Interview", "Selection", "Offer"] as const
 const MESSAGES: Record<string, string> = {
@@ -40,16 +38,14 @@ export function ApplicationScreen({ a, onBack }: { a: Application; onBack: () =>
 
   return (
     <>
-      {/* Subheader: back, title, context and actions in one row */}
-      <div className="flex flex-wrap items-center gap-3">
-        <Button variant="ghost" size="icon" aria-label="Back to applications" onClick={onBack}><ArrowLeft /></Button>
-        <div className="min-w-48 flex-1">
-          <h1 className="m-0 truncate text-[22px] leading-7">{a.candidate}</h1>
-          <div className="text-muted-foreground truncate">{a.need.title} · <Data>{a.need.id}</Data> · {a.contract} · <Data>{a.id}</Data></div>
-        </div>
-        <StatusChip tone={statusTone(a.status)}>{a.stage === "Closed" ? a.status : `${a.stage} · ${a.status}`}</StatusChip>
-        {canSkipTest && tested && <Button variant="outline">Move to interview directly</Button>}
-      </div>
+      <Subheader
+        backLabel="Back to applications"
+        onBack={onBack}
+        title={a.candidate}
+        status={<StatusChip tone={statusTone(a.status)}>{a.stage === "Closed" ? a.status : `${a.stage} · ${a.status}`}</StatusChip>}
+        context={<>{a.need.title} · <Data>{a.need.id}</Data> · {a.contract} · <Data>{a.id}</Data></>}
+        actions={canSkipTest && tested ? <Button variant="outline">Move to interview directly</Button> : undefined}
+      />
 
       <div className="bg-card overflow-x-auto rounded-xl border p-4">
         <Stepper value={step} className="min-w-[560px]">
@@ -67,7 +63,7 @@ export function ApplicationScreen({ a, onBack }: { a: Application; onBack: () =>
         </Stepper>
       </div>
 
-      <div className="grid gap-4 xl:grid-cols-[minmax(0,1fr)_400px]">
+      <div className="grid gap-4 large:grid-cols-[minmax(0,1fr)_400px]">
         <div className="flex min-w-0 flex-col gap-4">
           <Panel title="CV screening">
             {screened ? (
@@ -80,7 +76,7 @@ export function ApplicationScreen({ a, onBack }: { a: Application; onBack: () =>
 
           <Panel title="Technical test">
             {!tested ? <p className="text-muted-foreground m-0">This profile is not subject to a technical test: once screening is validated, the candidate goes straight to interview.</p>
-              : a.testScore === undefined ? <p className="text-muted-foreground m-0">{reachedIdx >= 2 ? "Test sent automatically after screening was validated. The score will be retrieved from HackerRank." : "The matching test is sent automatically once screening is validated."}</p>
+              : a.testScore === undefined ? <p className="text-muted-foreground m-0">{reachedIdx >= 2 ? "Test triggered automatically after screening was validated; HackerRank sent the invitation. The score will be retrieved automatically." : "The matching test is triggered automatically once screening is validated; HackerRank sends the invitation."}</p>
               : (
                 <>
                   <div className="flex flex-wrap items-center justify-between gap-2">
@@ -91,7 +87,7 @@ export function ApplicationScreen({ a, onBack }: { a: Application; onBack: () =>
                     <div className="bg-secondary-foreground/70 h-full rounded-full" style={{ width: `${a.testScore}%` }} />
                     <div className="bg-primary absolute -top-1 h-[18px] w-0.5" style={{ left: `${a.threshold}%` }} />
                   </div>
-                  <p className="text-muted-foreground m-0">{a.profile} assessment on HackerRank. Sent and scored automatically; the score was retrieved by the platform.</p>
+                  <p className="text-muted-foreground m-0">{a.profile} assessment on HackerRank, which sent the invitation and scored the test; the score was retrieved by the platform.</p>
                 </>
               )}
           </Panel>
@@ -120,9 +116,9 @@ export function ApplicationScreen({ a, onBack }: { a: Application; onBack: () =>
           <Panel title="History">
             <Timeline defaultValue={5} className="w-full">
               {[
-                ["Application recorded", `Source: ${a.source}`, true],
-                ["Screening feedback recorded", "Engineer and portfolio member", screened],
-                ["Technical test sent", "Automatic, after screening was validated", tested && reachedIdx >= 2],
+                ["Application received", `Recorded by the scan of the recruitment mailbox · source: ${submittedBy(a) ?? a.source}`, true],
+                ["Screening completed", "Candidate information entered, duplicates checked, feedback recorded", screened],
+                ["Technical test triggered", "Automatic, after screening was validated; invitation sent by HackerRank", tested && reachedIdx >= 2],
                 ["Score retrieved", "Automatic, from HackerRank", a.testScore !== undefined],
                 ["Response proposed", "Waiting for the Recruitment Cell", toReview],
               ].filter(([, , shown]) => shown).map(([title, text], i) => (
