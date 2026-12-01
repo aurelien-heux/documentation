@@ -17,7 +17,7 @@ The ambition is held at entity level and sponsored by the Entity Head; it is not
 
 **Assumptions to validate**
 
-- The entity recruits IT profiles continuously for its own teams; enterprise functions (HR, DPO, IT department) are not actors of the platform.
+- The entity recruits IT profiles continuously for its own teams; enterprise functions (HR, DPO, IT department) are not actors of the platform. Candidates have no access to it either: every application and every exchange goes through the Recruitment Cell, via a monitored recruitment mailbox.
 - Engineering and members of the team's portfolios work together on CV screening, interviews and competency qualification. Engineering additionally standardizes the criteria and creates the technical test taken between screening and interview. Portfolio members contribute as a rotating role or an allocation across the week; no time figures are set to date.
 - Profiles cover employees and freelancers from the first release.
 - The target market is France and the European Union, so GDPR applies.
@@ -91,11 +91,11 @@ Six business principles frame the architecture choices to come.
 
 **High-level business requirements**
 
-- Track every need and every application end to end, with status and owner.
+- Record every application received in the recruitment mailbox, and track every need and every application end to end, with status and owner.
 - Build a talent pool, segment it by competency, and reactivate it.
 - Qualify competencies through CV screening, a technical test where the profile is subject to one, and an interview, against standardized criteria. Once the screening is validated, the platform sends the matching test and retrieves the score automatically; the Recruitment Cell can decide a direct move from screening to interview.
 - Schedule interviews and collect evaluator opinions.
-- Inform the candidate at each stage through responses proposed by the platform, then reviewed and sent by the Recruitment Cell; maintain the relationship between two opportunities.
+- Inform the candidate at each stage through responses proposed by the platform, then reviewed and sent by the Recruitment Cell from the recruitment mailbox; maintain the relationship between two opportunities.
 - Provide dashboards: volumes, time in each pipeline stage, conversion rates, source effectiveness.
 
 **Constraints**
@@ -112,14 +112,14 @@ The entity is organized around two cells under its head: the Recruitment Cell le
 | --- | --- | --- | --- |
 | Entity | Entity Head | Sponsor | Holds the ambition, arbitrates priorities and means |
 | Recruitment Cell | Cell lead | Recruitment Lead | Prioritizes needs, supervises qualifications, decides direct moves from screening to interview, follows indicators, oversees consent rules |
-| Recruitment Cell | Cell member | Recruiter | Sources, runs the process, reviews and sends the responses proposed by the platform, coordinates the offer |
+| Recruitment Cell | Cell member | Recruiter | Monitors the recruitment mailbox, records the applications it receives, sources, runs the process, reviews and sends the responses proposed by the platform, coordinates the offer |
 | Recruitment Cell | Cell member | Talent Pool Animator | Identifies, approaches and reactivates talent |
 | Platform/Engineering Cell and team portfolios (jointly) | Engineer, portfolio member | CV Screener | Screens CVs against the standardized criteria and records the feedback used to pre-generate the response |
 | Platform/Engineering Cell and team portfolios (jointly) | Engineer, portfolio member | Interviewer | Holds interviews, assesses competencies, gives a reasoned opinion |
 | Platform/Engineering Cell | Engineer | Criteria and Test Owner | Standardizes the qualification criteria, defines which profiles are subject to a test, creates and maintains the tests, and sets their pass thresholds in discussion with the portfolios and the Recruitment Cell |
 | Platform/Engineering Cell | Engineer | Platform Builder | Designs, builds and runs the platform |
 | Teams of the entity | Manager / lead | Requester | States the need, takes part in the final decision |
-| External | IT talent (employee or freelancer) | Candidate / Talent Pool Member | Applies, takes the technical test, updates the profile, gives feedback |
+| External | IT talent (employee or freelancer) | Candidate / Talent Pool Member | Applies and exchanges through the recruitment mailbox, takes the technical test; has no access to the platform |
 | External | Employee, partner | Referrer | Recommends profiles |
 | External | HackerRank | Technical Test Platform | Hosts the technical test and scores it automatically |
 
@@ -176,7 +176,7 @@ Seven business services are delivered to requesters, candidates and the entity's
 **Target process "Need to Onboarding"** (realizes the Acquire IT Talent value stream)
 
 1. The Requester states the need; the Recruiter qualifies it (competencies, seniority, timing, budget).
-2. The Recruiter searches the talent pool first, then launches external sourcing if needed.
+2. The Recruiter searches the talent pool first, then launches external sourcing if needed. Applications arrive in the recruitment mailbox, which the Recruitment Cell monitors; the Recruiter records them in the platform.
 3. Engineers and portfolio members screen the CVs together against the standardized criteria and record their feedback; the platform uses this feedback to pre-generate the response to each candidate, which the Recruitment Cell reviews and sends.
 4. Once the screening is validated, the path depends on the profile. If the profile is subject to a technical test, the platform automatically sends the matching test, created by Engineering on HackerRank, which scores it automatically; the platform retrieves the score, compares it with the pass threshold (a percentage set on the test by Engineering, in discussion with the portfolios and the Recruitment Cell) and proposes the matching pass or fail response, which the Recruitment Cell reviews and sends. Otherwise the candidate goes straight to interview. The Recruitment Cell can also decide to move a candidate from screening to interview directly, without the test.
 5. Engineers and portfolio members hold the interview and conclude the competency qualification, under the supervision of the Recruitment Cell; the Requester then decides with the Recruiter.
@@ -185,10 +185,10 @@ Seven business services are delivered to requesters, candidates and the entity's
 
 **Continuous process "Talent Pool Engagement"** (realizes the Engage Talent Pool value stream)
 
-1. Record the talent's profile and consent.
+1. Record the talent's profile and consent, both received through the recruitment mailbox.
 2. Segment the pool by competency, seniority and availability.
 3. Maintain the relationship: content, events, new opportunities.
-4. Refresh profiles (competencies, availability) at regular intervals.
+4. Refresh profiles (competencies, availability) at regular intervals, from exchanges with the talent.
 5. Propose a matching opportunity when a new need arises.
 6. Purge the profile or renew consent when the retention period ends.
 
@@ -206,7 +206,7 @@ Talent is the central concept: it exists independently of any application (princ
 | Interview | Scheduled exchange between a Talent and one or more participants | Attached to an Application |
 | Offer | Hiring or assignment proposal | Results from an Application, accepted or declined |
 | Talent Pool | Segmented set of Talents followed over time | Groups Talents |
-| Interaction | Any dated contact with a Talent | Attached to the Talent, optionally to an Application |
+| Interaction | Any dated contact with a Talent, through the recruitment mailbox | Attached to the Talent, optionally to an Application |
 | Consent | Talent's agreement on the use of personal data, with an expiry date | Conditions the retention of the Talent |
 | Source | Channel of origin (job board, referral, event, direct approach) | Qualifies an Application or a Talent |
 
@@ -240,6 +240,8 @@ Every goal is carried by at least one value stream and one capability: no busine
 - [ ] Which KPIs and baselines, within the expected families (volumes, time in each pipeline stage, conversion rates)?
 - [ ] Which model for portfolio members' contribution (rotating role or allocation across the week), and with what time budget? No figures to date.
 - [ ] Is the pass threshold adjusted with seniority? Possible, not clarified yet.
+- [ ] Does the platform read the recruitment mailbox itself and propose application records, or does the Recruitment Cell record each application by hand?
+- [ ] Are the automatic test invitations sent from the recruitment mailbox?
 
 **Next steps**
 
