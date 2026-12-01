@@ -1,0 +1,15 @@
+/*
+ * @aitoolbox/react — import once in your app's CSS entry:
+ *   @import "@aitoolbox/react/styles.css";
+ * It brings Tailwind v4, tw-animate-css, the AIToolbox tokens and the ReUI/shadcn theme, and tells Tailwind to scan the
+ * library's sources so the component classes are generated in your build.
+ */
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import './shadcn.css';
+@import './tokens.css';
+@import './typescale.css';
+@import './theme.css';
+@import './components.css';
+
+@source '../';
