@@ -74,7 +74,10 @@ export interface Need {
 export interface Application {
   id: string
   candidate: string
-  need: Need
+  /** What the candidate is considered for, e.g. "Senior Backend Engineer". */
+  role: string
+  /** An application is not necessarily linked to a need: candidates can be qualified ahead of one. */
+  need?: Need
   profile: Profile
   seniority: string
   contract: string
@@ -124,26 +127,30 @@ let applications: Application[] | undefined
 export function allApplications(): Application[] {
   if (applications) return applications
   const r = prng(42)
+  const link = prng(4242)
   const stageWeights: readonly (readonly [StageOrClosed, number])[] = [
     ["Sourced", 22], ["CV screening", 18], ["Technical test", 9], ["Interview", 6], ["Selection", 2], ["Offer", 1.5], ["Onboarding", 1], ["Closed", 40.5],
   ]
   applications = Array.from({ length: APPLICATION_COUNT }, (_, i) => {
-    const need = NEEDS[Math.floor(r() * r() * NEEDS.length)]
+    const like = NEEDS[Math.floor(r() * r() * NEEDS.length)] // gives the profile and seniority, linked or not
     const stage = weighted(r, stageWeights)
     const status = weighted(r, STATUS[stage])
     const reached: Stage = stage !== "Closed" ? stage
       : status === "Hired" ? "Onboarding"
       : weighted(r, [["Sourced", 30], ["CV screening", 38], ["Technical test", 18], ["Interview", 10], ["Selection", 3], ["Offer", 1]] as const)
     const reachedIdx = STAGES.indexOf(reached)
-    const threshold = THRESHOLDS[need.profile]
+    // Sample assumption: one application in five has no need yet, and none past the interview.
+    const need = reachedIdx > 3 || link() >= 0.2 ? like : undefined
+    const threshold = THRESHOLDS[like.profile]
     const scored = threshold > 0 && (reachedIdx > 2 || (reached === "Technical test" && status !== "Test sent"))
     const daysInStage = Math.floor(Math.pow(r(), 2) * (stage === "Closed" ? 200 : 28)) + 1
     return {
       id: `APP-${String(APPLICATION_COUNT - i).padStart(6, "0")}`,
       candidate: `${pick(r, FIRST)} ${pick(r, LAST)}`,
+      role: like.title,
       need,
-      profile: need.profile,
-      seniority: need.seniority,
+      profile: like.profile,
+      seniority: like.seniority,
       contract: weighted(r, [["Employee", 8], ["Freelancer", 2]] as const),
       stage,
       reached,
@@ -185,14 +192,14 @@ function page<T>(rows: T[], q: PageQuery, text: (row: T) => string, key: (row: T
 }
 
 const applicationKey = (a: Application, id: string): string | number =>
-  id === "need" ? a.need.id : id === "updatedAt" ? a.updatedAt.getTime() : id === "testScore" ? (a.testScore ?? -1) : (a[id as keyof Application] as string | number)
+  id === "need" ? (a.need?.id ?? "") : id === "linked" ? (a.need ? "Linked to a need" : "No need linked") : id === "updatedAt" ? a.updatedAt.getTime() : id === "testScore" ? (a.testScore ?? -1) : (a[id as keyof Application] as string | number)
 
 export const queryApplications = (q: PageQuery) =>
-  page(allApplications(), q, (a) => `${a.id} ${a.candidate} ${a.need.id} ${a.need.title}`, applicationKey)
+  page(allApplications(), q, (a) => `${a.id} ${a.candidate} ${a.need?.id ?? ""} ${a.role}`, applicationKey)
 
 /** Responses the platform has proposed and that wait for the Recruitment Cell to review and send. */
 export const queryReviewQueue = (q: PageQuery) =>
-  page(allApplications().filter((a) => a.status === "Response to review"), q, (a) => `${a.id} ${a.candidate} ${a.need.title}`, applicationKey)
+  page(allApplications().filter((a) => a.status === "Response to review"), q, (a) => `${a.id} ${a.candidate} ${a.role}`, applicationKey)
 
 /** Proposed response and its basis, derived from the screening feedback or from the score against the threshold. */
 export function proposal(a: Application): { response: string; basis: string; tone: "success" | "error" } {
@@ -248,6 +255,9 @@ export function pipeline() {
     fromPool: Math.round((apps.filter((a) => a.status === "Hired" && a.source === "Talent pool").length / Math.max(1, apps.filter((a) => a.status === "Hired").length)) * 100),
   }
 }
+
+/** Shown where a need id would be, for an application that has none. */
+export const NO_NEED = "No need linked"
 
 export function needCounts(need: Need) {
   const apps = allApplications().filter((a) => a.need === need)

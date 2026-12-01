@@ -14,7 +14,7 @@ Detailed Design (DD). They are not a product: the data is generated and nothing 
 | --- | --- | --- | --- |
 | Pipeline | All of Acquire IT Talent | Performance Analytics | The three expected KPI families: volumes, time in each stage, conversion rates |
 | Needs | Define Need | Demand Management | Needs raised by requesting managers, with the load each one carries |
-| Applications | Source Candidates to Onboard Talent | Application Management | One list for every application, built for volume |
+| Applications | Source Candidates to Onboard Talent | Application Management | One list for every application, built for volume; an application is not necessarily linked to a need, and the list can be filtered on that |
 | Application (detail) | Qualify Competencies | Competency Qualification | Screening feedback, test score against the pass threshold, proposed response, direct move to interview |
 | Screening | Qualify Competencies | Competency Qualification | Workbench of the CV Screener role (engineers and portfolio members): candidate information entered at screening, duplicates checked and related records linked, feedback against the standardized criteria |
 | Review | Qualify Competencies, Select Candidate | Application Management | Responses proposed by the platform; the Recruitment Cell reviews and sends each one |
