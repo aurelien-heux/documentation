@@ -18,7 +18,7 @@ The ambition is held at entity level and sponsored by the Entity Head; it is not
 **Assumptions to validate**
 
 - The entity recruits IT profiles continuously for its own teams; enterprise functions (HR, DPO, IT department) are not actors of the platform. Candidates have no access to it either: every application and every exchange goes through the Recruitment Cell, via a recruitment mailbox that the platform scans.
-- Engineering and members of the team's portfolios work together on CV screening, interviews and competency qualification. Engineering additionally standardizes the criteria and creates the technical test taken between screening and interview. Portfolio members contribute as a rotating role or an allocation across the week; no time figures are set to date.
+- Engineering and members of the team's portfolios work together on CV screening, interviews and competency qualification. Engineering additionally standardizes the criteria and creates the technical test taken between screening and interview. Portfolio members contribute as a rotating role or an allocation across the week; no time figures are set to date. Automated screening is planned for a later stage.
 - Profiles cover employees and freelancers from the first release.
 - The target market is France and the European Union, so GDPR applies.
 - KPIs and their targets are not defined yet; the expected families are volumes, time spent in each pipeline stage and conversion rates.
@@ -87,13 +87,13 @@ Six business principles frame the architecture choices to come.
 | P3 | Single source of truth | No more duplicates and spreadsheets | Every interaction is recorded in the platform |
 | P4 | Transparency towards the candidate | Attractiveness of the entity | Each stage produces dated feedback |
 | P5 | Compliance by design | GDPR, non-discrimination | Consent, retention period and right to erasure are built in |
-| P6 | Human decision, informed by data | Fairness and accountability | Outcome responses are never sent automatically: the platform proposes them (screening outcome, test result), and the Recruitment Cell reviews and acts on them. Only the scanning of the recruitment mailbox, the sending of tests after screening and the retrieval of scores are automated; assessment criteria are explicit |
+| P6 | Human decision, informed by data | Fairness and accountability | Outcome responses are never sent automatically: the platform proposes them (screening outcome, test result), and the Recruitment Cell reviews and acts on them. Only the scanning of the recruitment mailbox, the triggering of tests after screening and the retrieval of scores are automated; assessment criteria are explicit |
 
 **High-level business requirements**
 
-- Scan the recruitment mailbox and record every application it receives, and track every need and every application end to end, with status and owner.
+- Scan the recruitment mailbox and record every application it receives, and track every need and every application end to end, with status and owner; at screening, detect duplicates and link related records.
 - Build a talent pool, segment it by competency, and reactivate it.
-- Qualify competencies through CV screening, a technical test where the profile is subject to one, and an interview, against standardized criteria. Once the screening is validated, the platform sends the matching test and retrieves the score automatically; the Recruitment Cell can decide a direct move from screening to interview.
+- Qualify competencies through CV screening, a technical test where the profile is subject to one, and an interview, against standardized criteria. Once the screening is validated, the platform triggers the matching test on HackerRank, which sends the invitation, and retrieves the score automatically; the Recruitment Cell can decide a direct move from screening to interview.
 - Schedule interviews and collect evaluator opinions.
 - Inform the candidate at each stage through responses proposed by the platform, then reviewed and sent by the Recruitment Cell from the recruitment mailbox; maintain the relationship between two opportunities.
 - Provide dashboards: volumes, time in each pipeline stage, conversion rates, source effectiveness.
@@ -112,16 +112,16 @@ The entity is organized around two cells under its head: the Recruitment Cell le
 | --- | --- | --- | --- |
 | Entity | Entity Head | Sponsor | Holds the ambition, arbitrates priorities and means |
 | Recruitment Cell | Cell lead | Recruitment Lead | Prioritizes needs, supervises qualifications, decides direct moves from screening to interview, follows indicators, oversees consent rules |
-| Recruitment Cell | Cell member | Recruiter | Checks the applications the platform records from the recruitment mailbox, sources, runs the process, reviews and sends the responses proposed by the platform, coordinates the offer |
+| Recruitment Cell | Cell member | Recruiter | Follows the applications the platform records from the recruitment mailbox, sources, runs the process, reviews and sends the responses proposed by the platform, coordinates the offer |
 | Recruitment Cell | Cell member | Talent Pool Animator | Identifies, approaches and reactivates talent |
-| Platform/Engineering Cell and team portfolios (jointly) | Engineer, portfolio member | CV Screener | Screens CVs against the standardized criteria and records the feedback used to pre-generate the response |
+| Platform/Engineering Cell and team portfolios (jointly) | Engineer, portfolio member | CV Screener | Screens CVs against the standardized criteria, enters the candidate's information, checks for duplicates and links related records, and records the feedback used to pre-generate the response |
 | Platform/Engineering Cell and team portfolios (jointly) | Engineer, portfolio member | Interviewer | Holds interviews, assesses competencies, gives a reasoned opinion |
 | Platform/Engineering Cell | Engineer | Criteria and Test Owner | Standardizes the qualification criteria, defines which profiles are subject to a test, creates and maintains the tests, and sets their pass thresholds in discussion with the portfolios and the Recruitment Cell |
 | Platform/Engineering Cell | Engineer | Platform Builder | Designs, builds and runs the platform |
 | Teams of the entity | Manager / lead | Requester | States the need, takes part in the final decision |
 | External | IT talent (employee or freelancer) | Candidate / Talent Pool Member | Applies and exchanges through the recruitment mailbox, takes the technical test; has no access to the platform |
 | External | Employee, partner | Referrer | Recommends profiles |
-| External | HackerRank | Technical Test Platform | Hosts the technical test and scores it automatically |
+| External | HackerRank | Technical Test Platform | Hosts the technical test, sends the invitation and scores it automatically |
 
 ## 7. Business – Value streams
 
@@ -176,9 +176,9 @@ Seven business services are delivered to requesters, candidates and the entity's
 **Target process "Need to Onboarding"** (realizes the Acquire IT Talent value stream)
 
 1. The Requester states the need; the Recruiter qualifies it (competencies, seniority, timing, budget).
-2. The Recruiter searches the talent pool first, then launches external sourcing if needed. Applications arrive in the recruitment mailbox; the platform scans it and records them, and the Recruiter checks them.
-3. Engineers and portfolio members screen the CVs together against the standardized criteria and record their feedback; the platform uses this feedback to pre-generate the response to each candidate, which the Recruitment Cell reviews and sends.
-4. Once the screening is validated, the path depends on the profile. If the profile is subject to a technical test, the platform automatically sends the matching test, created by Engineering on HackerRank, which scores it automatically; the platform retrieves the score, compares it with the pass threshold (a percentage set on the test by Engineering, in discussion with the portfolios and the Recruitment Cell) and proposes the matching pass or fail response, which the Recruitment Cell reviews and sends. Otherwise the candidate goes straight to interview. The Recruitment Cell can also decide to move a candidate from screening to interview directly, without the test.
+2. The Recruiter searches the talent pool first, then launches external sourcing if needed. Applications arrive in the recruitment mailbox; the platform scans it and records every application.
+3. Engineers and portfolio members screen the CVs together against the standardized criteria. Screening is where the candidate's information is entered in the platform, duplicates are checked and related records are linked (for example the same candidate applying through several companies). They record their feedback; the platform uses this feedback to pre-generate the response to each candidate, which the Recruitment Cell reviews and sends.
+4. Once the screening is validated, the path depends on the profile. If the profile is subject to a technical test, the platform automatically triggers the matching test, created by Engineering on HackerRank; HackerRank sends the invitation and scores the test automatically; the platform retrieves the score, compares it with the pass threshold (a percentage set on the test by Engineering, in discussion with the portfolios and the Recruitment Cell) and proposes the matching pass or fail response, which the Recruitment Cell reviews and sends. Otherwise the candidate goes straight to interview. The Recruitment Cell can also decide to move a candidate from screening to interview directly, without the test.
 5. Engineers and portfolio members hold the interview and conclude the competency qualification, under the supervision of the Recruitment Cell; the Requester then decides with the Recruiter.
 6. The Recruiter issues the offer; on acceptance, the handover to onboarding starts.
 7. Every qualified candidate not hired joins the talent pool, with consent.
@@ -198,7 +198,7 @@ Talent is the central concept: it exists independently of any application (princ
 
 | Information concept | Definition | Main relationships |
 | --- | --- | --- |
-| Talent | IT person known to the entity, applying or not | Holds Competencies, belongs to the Talent Pool, gives Consents |
+| Talent | IT person known to the entity, applying or not; one record per person, with duplicates resolved at screening | Holds Competencies, belongs to the Talent Pool, gives Consents |
 | Competency | Skill from the IT framework, with a level | Required by a Need, held by a Talent |
 | Recruitment Need | Request for a profile, qualified and prioritized | Raised by a Requester, leads to Applications |
 | Application | Link between a Talent and a Need, with a status | Carries Qualifications, Interviews, an Offer |
@@ -208,7 +208,7 @@ Talent is the central concept: it exists independently of any application (princ
 | Talent Pool | Segmented set of Talents followed over time | Groups Talents |
 | Interaction | Any dated contact with a Talent, through the recruitment mailbox | Attached to the Talent, optionally to an Application |
 | Consent | Talent's agreement on the use of personal data, with an expiry date | Conditions the retention of the Talent |
-| Source | Channel of origin (job board, referral, event, direct approach) | Qualifies an Application or a Talent |
+| Source | Channel of origin (job board, referral, event, direct approach) and, where relevant, the company that submitted the candidate | Qualifies an Application or a Talent |
 
 ## 11. Traceability, risks and next steps
 
@@ -231,7 +231,7 @@ Every goal is carried by at least one value stream and one capability: no busine
 | Engineering capacity split between building the platform and qualifying candidates | Delayed releases or delayed qualifications | Explicit capacity split, arbitrated by the Entity Head |
 | Proposed responses sent without real review, or review becoming a bottleneck | Unfair rejections and legal exposure, or late feedback | Explicit criteria, mandatory review and send by the Recruitment Cell, review queue with reminders, compliance assessment before launch |
 | Dependency on the external test platform (HackerRank) | Test unavailable, scores not retrievable | Monitored integration, manual fallback for sending tests and entering scores |
-| Poor-quality talent pool | Unreliable searches | De-duplication rules, periodic profile refresh |
+| Poor-quality talent pool | Unreliable searches | Duplicate check and record linking at screening, periodic profile refresh |
 | GDPR non-compliance | Sanction, reputational damage | Consent rules held by the Recruitment Cell, automatic purge |
 | Over-solicitation of talent | Unsubscriptions | Capped contact frequency, preferences managed by the talent |
 
@@ -240,8 +240,6 @@ Every goal is carried by at least one value stream and one capability: no busine
 - [ ] Which KPIs and baselines, within the expected families (volumes, time in each pipeline stage, conversion rates)?
 - [ ] Which model for portfolio members' contribution (rotating role or allocation across the week), and with what time budget? No figures to date.
 - [ ] Is the pass threshold adjusted with seniority? Possible, not clarified yet.
-- [ ] Are applications found by the mailbox scan recorded directly, or confirmed by the Recruiter first?
-- [ ] Are the automatic test invitations sent from the recruitment mailbox?
 
 **Next steps**
 
