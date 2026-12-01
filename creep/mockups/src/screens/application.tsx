@@ -6,7 +6,7 @@ import { Timeline, TimelineContent, TimelineDate, TimelineHeader, TimelineIndica
 import { Button } from "@/components/ui/button"
 import { Textarea } from "@/components/ui/textarea"
 import { Data, Panel, StatusChip, statusTone } from "@/app/ui"
-import { STAGES, SUBJECT_TO_TEST, fmtDate, proposal, type Application } from "@/lib/data"
+import { STAGES, SUBJECT_TO_TEST, fmtDate, proposal, submittedBy, type Application } from "@/lib/data"
 
 const STEPS = ["CV screening", "Technical test", "Interview", "Selection", "Offer"] as const
 const MESSAGES: Record<string, string> = {
@@ -80,7 +80,7 @@ export function ApplicationScreen({ a, onBack }: { a: Application; onBack: () =>
 
           <Panel title="Technical test">
             {!tested ? <p className="text-muted-foreground m-0">This profile is not subject to a technical test: once screening is validated, the candidate goes straight to interview.</p>
-              : a.testScore === undefined ? <p className="text-muted-foreground m-0">{reachedIdx >= 2 ? "Test sent automatically after screening was validated. The score will be retrieved from HackerRank." : "The matching test is sent automatically once screening is validated."}</p>
+              : a.testScore === undefined ? <p className="text-muted-foreground m-0">{reachedIdx >= 2 ? "Test triggered automatically after screening was validated; HackerRank sent the invitation. The score will be retrieved automatically." : "The matching test is triggered automatically once screening is validated; HackerRank sends the invitation."}</p>
               : (
                 <>
                   <div className="flex flex-wrap items-center justify-between gap-2">
@@ -91,7 +91,7 @@ export function ApplicationScreen({ a, onBack }: { a: Application; onBack: () =>
                     <div className="bg-secondary-foreground/70 h-full rounded-full" style={{ width: `${a.testScore}%` }} />
                     <div className="bg-primary absolute -top-1 h-[18px] w-0.5" style={{ left: `${a.threshold}%` }} />
                   </div>
-                  <p className="text-muted-foreground m-0">{a.profile} assessment on HackerRank. Sent and scored automatically; the score was retrieved by the platform.</p>
+                  <p className="text-muted-foreground m-0">{a.profile} assessment on HackerRank, which sent the invitation and scored the test; the score was retrieved by the platform.</p>
                 </>
               )}
           </Panel>
@@ -120,9 +120,9 @@ export function ApplicationScreen({ a, onBack }: { a: Application; onBack: () =>
           <Panel title="History">
             <Timeline defaultValue={5} className="w-full">
               {[
-                ["Application recorded", `Source: ${a.source}`, true],
-                ["Screening feedback recorded", "Engineer and portfolio member", screened],
-                ["Technical test sent", "Automatic, after screening was validated", tested && reachedIdx >= 2],
+                ["Application received", `Recorded by the scan of the recruitment mailbox · source: ${submittedBy(a) ?? a.source}`, true],
+                ["Screening completed", "Candidate information entered, duplicates checked, feedback recorded", screened],
+                ["Technical test triggered", "Automatic, after screening was validated; invitation sent by HackerRank", tested && reachedIdx >= 2],
                 ["Score retrieved", "Automatic, from HackerRank", a.testScore !== undefined],
                 ["Response proposed", "Waiting for the Recruitment Cell", toReview],
               ].filter(([, , shown]) => shown).map(([title, text], i) => (

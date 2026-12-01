@@ -14,7 +14,7 @@ export const DESTINATIONS: Destination[] = [
   { route: "pipeline", label: "Pipeline", summary: "Volumes, time and conversion at each stage", icon: ChartNoAxesColumn },
   { route: "needs", label: "Needs", summary: "Recruitment needs raised by the entity's teams", icon: ClipboardList, search: "Search needs" },
   { route: "applications", label: "Applications", summary: "Every application, from sourcing to onboarding", icon: Users, search: "Search applications, candidates, needs" },
-  { route: "screening", label: "Screening", summary: "CVs waiting for your feedback", icon: FileSearch },
+  { route: "screening", label: "Screening", summary: "Applications waiting for your screening", icon: FileSearch },
   { route: "review", label: "Review", summary: "Proposed responses to review and send", icon: MailCheck, search: "Search responses" },
   { route: "talent-pool", label: "Talent pool", summary: "Talent followed over time, with consent", icon: Contact, search: "Search talent, competencies" },
   { route: "tests", label: "Tests", summary: "Technical tests and pass thresholds, by profile", icon: FlaskConical },
