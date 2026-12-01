@@ -1,14 +1,12 @@
 import { createContext, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react"
 import { useTable, type ColumnDef, type PaginationState, type RowData, type RowSelectionState, type SortingState } from "@tanstack/react-table"
-import { Check, Info, TriangleAlert, X } from "lucide-react"
 
-import { Badge } from "@/components/reui/badge"
+import { Badge, Card, CardAction, CardContent, CardFooter, CardHeader, CardTitle, Select, SelectContent, SelectItem, SelectTrigger, SelectValue, StatusChip as AitStatusChip, type AitState } from "@aitoolbox/react"
+
 import { DataGrid, dataGridFeatures, type DataGridFeatures } from "@/components/reui/data-grid/data-grid"
 import { DataGridPagination } from "@/components/reui/data-grid/data-grid-pagination"
 import { DataGridScrollArea } from "@/components/reui/data-grid/data-grid-scroll-area"
 import { DataGridTable } from "@/components/reui/data-grid/data-grid-table"
-import { Card, CardAction, CardContent, CardFooter, CardHeader, CardTitle } from "@/components/ui/card"
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import type { Page, PageQuery } from "@/lib/data"
 
 export type Column<T extends RowData> = ColumnDef<DataGridFeatures, T>
@@ -18,24 +16,12 @@ export const SearchContext = createContext("")
 export const useSearch = () => useContext(SearchContext)
 
 // ── Status chip ──────────────────────────────────────────────────────────────────────────────
-// AIToolbox: a status is a container fill, a glyph and a word — never colour alone.
-const TONES = {
-  success: { className: "bg-success-container text-on-success-container", Glyph: Check },
-  warning: { className: "bg-warning-container text-on-warning-container", Glyph: TriangleAlert },
-  error: { className: "bg-error-container text-on-error-container", Glyph: X },
-  info: { className: "bg-primary-container text-on-primary-container", Glyph: Info },
-  neutral: { className: "bg-secondary text-secondary-foreground", Glyph: null },
-} as const
-export type Tone = keyof typeof TONES
+// A status is the AIToolbox StatusChip (state mark and a word, never colour alone); a plain stage or
+// state that is not a feedback state is a tonal badge.
+export type Tone = AitState | "neutral"
 
 export function StatusChip({ tone = "neutral", children }: { tone?: Tone; children: ReactNode }) {
-  const { className, Glyph } = TONES[tone]
-  return (
-    <Badge size="lg" className={`border-transparent ${className}`}>
-      {Glyph && <Glyph aria-hidden="true" strokeWidth={2.5} />}
-      {children}
-    </Badge>
-  )
+  return tone === "neutral" ? <Badge variant="secondary" size="lg">{children}</Badge> : <AitStatusChip state={tone}>{children}</AitStatusChip>
 }
 
 export const statusTone = (status: string): Tone =>
@@ -139,7 +125,7 @@ export function ServerGrid<T extends RowData>({ title, columns, query, getRowId,
             {title}
             <Badge variant="secondary" size="lg" className="ait-data">{count(total)}</Badge>
           </CardTitle>
-          <CardAction className="flex flex-wrap items-center justify-end gap-2 max-sm:col-span-2 max-sm:col-start-1 max-sm:row-span-1 max-sm:row-start-2 max-sm:w-full max-sm:flex-nowrap max-sm:justify-start max-sm:justify-self-stretch max-sm:overflow-x-auto max-sm:pb-1">
+          <CardAction className="flex flex-wrap items-center justify-end gap-2 max-medium:col-span-2 max-medium:col-start-1 max-medium:row-span-1 max-medium:row-start-2 max-medium:w-full max-medium:flex-nowrap max-medium:justify-start max-medium:justify-self-stretch max-medium:overflow-x-auto max-medium:pb-1">
             {filterDefs.map((def) => (
               <FilterSelect key={def.id} def={def} value={filters[def.id]} onChange={(v) => { setFilters((f) => ({ ...f, [def.id]: v })); firstPage() }} />
             ))}
@@ -147,7 +133,7 @@ export function ServerGrid<T extends RowData>({ title, columns, query, getRowId,
           </CardAction>
         </CardHeader>
         <CardContent className="border-t p-0">
-          <DataGridScrollArea className="h-[max(18rem,calc(100dvh-296px))] max-sm:h-[max(18rem,calc(100dvh-420px))]">
+          <DataGridScrollArea className="h-[max(18rem,calc(100dvh-296px))] max-medium:h-[max(18rem,calc(100dvh-420px))]">
             <DataGridTable />
           </DataGridScrollArea>
         </CardContent>

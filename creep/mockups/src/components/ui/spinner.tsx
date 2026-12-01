@@ -1,22 +1,7 @@
-import { cn } from "cn"
+import type { ComponentProps } from "react"
+import { LoaderCircleIcon } from "lucide-react"
 
-import { IconPlaceholder } from "@/lib/icon-placeholder"
-
-function Spinner({ className, ...props }: React.ComponentProps<"svg">) {
-  return (
-    <IconPlaceholder
-      lucide="Loader2Icon"
-      tabler="IconLoader"
-      hugeicons="Loading03Icon"
-      phosphor="SpinnerIcon"
-      remixicon="RiLoaderLine"
-      data-slot="spinner"
-      role="status"
-      aria-label="Loading"
-      className={cn("size-4 animate-spin", className)}
-      {...props}
-    />
-  )
+/** Loading mark for the Data Grid; @aitoolbox/react has no spinner primitive yet. */
+export function Spinner({ className = "", ...props }: ComponentProps<"svg">) {
+  return <LoaderCircleIcon role="status" aria-label="Loading" className={`size-4 animate-spin motion-reduce:animate-none ${className}`} {...props} />
 }
-
-export { Spinner }

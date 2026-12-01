@@ -1,10 +1,10 @@
 import { useState } from "react"
 
-import { Badge } from "@/components/reui/badge"
-import { Button } from "@/components/ui/button"
-import { Card, CardAction, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
-import { Input } from "@/components/ui/input"
-import { Switch } from "@/components/ui/switch"
+import { Badge } from "@aitoolbox/react"
+import { Button } from "@aitoolbox/react"
+import { Card, CardAction, CardContent, CardDescription, CardHeader, CardTitle } from "@aitoolbox/react"
+import { Input } from "@aitoolbox/react"
+import { Switch } from "@aitoolbox/react"
 import { Panel } from "@/app/ui"
 import { PROFILES, THRESHOLDS, type Profile } from "@/lib/data"
 
@@ -18,7 +18,7 @@ export function TestsScreen() {
       <Card className="gap-0 py-0">
         <CardHeader className="items-center gap-1 px-4 py-3">
           <CardTitle>Technical tests</CardTitle>
-          <CardDescription>After screening is validated, the matching test is sent automatically. Profiles without a test go straight to interview.</CardDescription>
+          <CardDescription>After screening is validated, the matching test is triggered automatically and HackerRank sends the invitation. Profiles without a test go straight to interview.</CardDescription>
           <CardAction><Button disabled={!dirty} onClick={() => setDirty(false)}>Save changes</Button></CardAction>
         </CardHeader>
         <CardContent className="overflow-x-auto border-t p-0">
