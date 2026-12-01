@@ -9,7 +9,7 @@ import { Label } from "@aitoolbox/react"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@aitoolbox/react"
 import { Textarea } from "@aitoolbox/react"
 import { Data, Panel, StatusChip, count } from "@/app/ui"
-import { CONTRACTS, PROFILES, SENIORITIES, allApplications, possibleDuplicates, submittedBy, type Application } from "@/lib/data"
+import { CONTRACTS, NO_NEED, PROFILES, SENIORITIES, allApplications, possibleDuplicates, submittedBy, type Application } from "@/lib/data"
 
 const CRITERIA = ["Core competencies match the need", "Seniority matches the need", "Relevant project experience", "Availability fits the timing"]
 
@@ -56,7 +56,7 @@ function PossibleDuplicates({ a }: { a: Application }) {
         <div key={m.id} className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-t pt-3 first:border-t-0 first:pt-0">
           <div className="min-w-0">
             <div style={{ fontFamily: "var(--font-ui)", fontWeight: 500 }}>{m.candidate} · <Data>{m.id}</Data></div>
-            <div className="text-muted-foreground">{m.need.title} · {m.stage === "Closed" ? m.status : m.stage} · via {submittedBy(m) ?? m.source.toLowerCase()}</div>
+            <div className="text-muted-foreground">{m.role} · {m.stage === "Closed" ? m.status : m.stage} · via {submittedBy(m) ?? m.source.toLowerCase()}</div>
           </div>
           {decision[m.id] === "linked" ? <StatusChip tone="success">Linked</StatusChip>
             : decision[m.id] === "different" ? <StatusChip>Different person</StatusChip>
@@ -90,7 +90,7 @@ export function ScreeningScreen() {
             <li key={x.id}>
               <button type="button" onClick={() => { setSelectedId(x.id); setVerdict("") }} aria-current={x.id === a.id}
                 className={`flex w-full items-center justify-between gap-2 rounded-xl px-3 py-2 text-left ${x.id === a.id ? "bg-secondary text-secondary-foreground" : "hover:bg-primary/[0.06]"}`}>
-                <span className="min-w-0"><span className="block truncate">{x.candidate}</span><span className="text-muted-foreground block truncate text-xs font-normal" style={{ fontFamily: "var(--font-sans)" }}>{x.need.title}</span></span>
+                <span className="min-w-0"><span className="block truncate">{x.candidate}</span><span className="text-muted-foreground block truncate text-xs font-normal" style={{ fontFamily: "var(--font-sans)" }}>{x.role}</span></span>
                 {done.includes(x.id) ? <StatusChip tone="success">Done</StatusChip> : <Data className="text-muted-foreground shrink-0">{x.daysInStage} d</Data>}
               </button>
             </li>
@@ -103,7 +103,7 @@ export function ScreeningScreen() {
       <div key={a.id} className="flex min-w-0 flex-col gap-4">
         <div>
           <h1 className="m-0 text-[22px] leading-7">{a.candidate}</h1>
-          <div className="text-muted-foreground">{a.need.title} · <Data>{a.need.id}</Data> · <Data>{a.id}</Data> · source: {submittedBy(a) ?? a.source}</div>
+          <div className="text-muted-foreground">{a.role} · {a.need ? <Data>{a.need.id}</Data> : NO_NEED} · <Data>{a.id}</Data> · source: {submittedBy(a) ?? a.source}</div>
         </div>
         <div className="bg-muted text-muted-foreground flex h-32 items-center justify-center rounded-xl border border-dashed">CV preview</div>
         <CandidateInformation a={a} />
