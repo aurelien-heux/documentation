@@ -155,3 +155,7 @@ Short, specific, active. Buttons say what happens ("Create workspace", "Run pipe
 ## Angular Material
 
 The product is built on Angular Material. `angular-material.md` is the engineering companion: the version timeline (M2 theming on 21 today, `mat.theme` on 22), `angular/theme.m2.scss` and `angular/theme.m3.scss` generated from these tokens, `angular/mat-sys-bridge.css`, the role-to-slot mapping, and every Angular Material component mapped to its AIToolbox component with M2 and M3 notes. `component-rules.md` lists every component's design rules with the Angular Material tokens (same names under M2 and M3) and their AIToolbox values. Each component README ends with its Angular Material line.
+
+## React
+
+`packages/aitoolbox-react` (`@aitoolbox/react`) is the React binding: ReUI and shadcn/ui primitives (Radix, Tailwind CSS v4) themed from `tokens.json` — shadcn's `primary`, `secondary`, `muted`, `accent`, `border`, `ring` and ReUI's `success`, `warning`, `info`, `invert` point at the AIToolbox roles, every role is also a Tailwind colour under its own name, the shape scale stops at 16 px — and the primitives re-skinned to `component-rules.md`. The AIToolbox components (logo and feature marks, state marks, status chips, Run buttons, the Constructor progress family, banners, snackbar, text field, subheader, app header, navigation rail, Discussion, agent run) are built on top. Its README has the role mapping and the update steps.
