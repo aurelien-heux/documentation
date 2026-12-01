@@ -19,5 +19,10 @@ the Markdown file carries them as tables.
 ## Open questions
 
 Tracked in the scoping document: the KPI list and baselines, the model for the portfolios'
-contribution (rotating role or allocation across the week), and whether the pass threshold varies
-with seniority.
+contribution (rotating role or allocation across the week), whether the pass threshold varies
+with seniority, and how the recruitment mailbox feeds the platform.
+
+## Candidate entry point
+
+Candidates have no access to the platform. Every application and every exchange goes through the
+Recruitment Cell, via a monitored recruitment mailbox; the mockups are therefore internal screens only.
