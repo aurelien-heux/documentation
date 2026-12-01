@@ -25,4 +25,4 @@ with seniority, and how the recruitment mailbox feeds the platform.
 ## Candidate entry point
 
 Candidates have no access to the platform. Every application and every exchange goes through the
-Recruitment Cell, via a monitored recruitment mailbox; the mockups are therefore internal screens only.
+Recruitment Cell, via a recruitment mailbox that the platform scans; the mockups are therefore internal screens only.
