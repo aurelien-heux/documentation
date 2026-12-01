@@ -83,7 +83,7 @@ Six business principles frame the architecture choices to come.
 | # | Principle | Rationale | Implication |
 | --- | --- | --- | --- |
 | P1 | Talent first | The relationship outlasts a single position | The talent profile is the central object, not the application |
-| P2 | Continuous recruitment | The talent pool is an asset | Every qualified candidate not hired stays tracked and can be reactivated |
+| P2 | Continuous recruitment | The talent pool is an asset | Every qualified candidate not hired stays tracked and can be reactivated; a candidate can be in the pipeline without being linked to a need |
 | P3 | Single source of truth | No more duplicates and spreadsheets | Every interaction is recorded in the platform |
 | P4 | Transparency towards the candidate | Attractiveness of the entity | Each stage produces dated feedback |
 | P5 | Compliance by design | GDPR, non-discrimination | Consent, retention period and right to erasure are built in |
@@ -176,7 +176,7 @@ Seven business services are delivered to requesters, candidates and the entity's
 **Target process "Need to Onboarding"** (realizes the Acquire IT Talent value stream)
 
 1. The Requester states the need; the Recruiter qualifies it (competencies, seniority, timing, budget).
-2. The Recruiter searches the talent pool first, then launches external sourcing if needed. Applications arrive in the recruitment mailbox; the platform scans it and records every application.
+2. The Recruiter searches the talent pool first, then launches external sourcing if needed. Applications arrive in the recruitment mailbox; the platform scans it and records every application. An application is not necessarily linked to a need: a candidate can be qualified ahead of any need and linked to one later.
 3. Engineers and portfolio members screen the CVs together against the standardized criteria. Screening is where the candidate's information is entered in the platform, duplicates are checked and related records are linked (for example the same candidate applying through several companies). They record their feedback; the platform uses this feedback to pre-generate the response to each candidate, which the Recruitment Cell reviews and sends.
 4. Once the screening is validated, the path depends on the profile. If the profile is subject to a technical test, the platform automatically triggers the matching test, created by Engineering on HackerRank; HackerRank sends the invitation and scores the test automatically; the platform retrieves the score, compares it with the pass threshold (a percentage set on the test by Engineering, in discussion with the portfolios and the Recruitment Cell) and proposes the matching pass or fail response, which the Recruitment Cell reviews and sends. Otherwise the candidate goes straight to interview. The Recruitment Cell can also decide to move a candidate from screening to interview directly, without the test.
 5. Engineers and portfolio members hold the interview and conclude the competency qualification, under the supervision of the Recruitment Cell; the Requester then decides with the Recruiter.
@@ -200,8 +200,8 @@ Talent is the central concept: it exists independently of any application (princ
 | --- | --- | --- |
 | Talent | IT person known to the entity, applying or not; one record per person, with duplicates resolved at screening | Holds Competencies, belongs to the Talent Pool, gives Consents |
 | Competency | Skill from the IT framework, with a level | Required by a Need, held by a Talent |
-| Recruitment Need | Request for a profile, qualified and prioritized | Raised by a Requester, leads to Applications |
-| Application | Link between a Talent and a Need, with a status | Carries Qualifications, Interviews, an Offer |
+| Recruitment Need | Request for a profile, qualified and prioritized | Raised by a Requester; Applications can be linked to it |
+| Application | A Talent's progress through the pipeline, with a status; linked to a Need when there is one, which is not required | Carries Qualifications, Interviews, an Offer |
 | Qualification | Reasoned competency assessment of an Application against standardized criteria, built from the screening feedback, the test score against its pass threshold, and the interview | Given jointly by engineers and portfolio members |
 | Interview | Scheduled exchange between a Talent and one or more participants | Attached to an Application |
 | Offer | Hiring or assignment proposal | Results from an Application, accepted or declined |
@@ -240,6 +240,7 @@ Every goal is carried by at least one value stream and one capability: no busine
 - [ ] Which KPIs and baselines, within the expected families (volumes, time in each pipeline stage, conversion rates)?
 - [ ] Which model for portfolio members' contribution (rotating role or allocation across the week), and with what time budget? No figures to date.
 - [ ] Is the pass threshold adjusted with seniority? Possible, not clarified yet.
+- [ ] By which stage must an application be linked to a need, if at all?
 
 **Topics for a later scoping**
 

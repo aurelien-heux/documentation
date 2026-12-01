@@ -2,12 +2,13 @@ import { useMemo } from "react"
 
 import { DataGridColumnHeader } from "@/components/reui/data-grid/data-grid-column-header"
 import { Data, ServerGrid, StatusChip, statusTone, type Column, type FilterDef } from "@/app/ui"
-import { CONTRACTS, PROFILES, STAGES, fmtDate, queryApplications, type Application } from "@/lib/data"
+import { CONTRACTS, NO_NEED, PROFILES, STAGES, fmtDate, queryApplications, type Application } from "@/lib/data"
 
 const FILTERS: FilterDef[] = [
   { id: "stage", label: "Stages", options: [...STAGES, "Closed"] },
   { id: "profile", label: "Profiles", options: PROFILES },
   { id: "contract", label: "Contracts", options: CONTRACTS },
+  { id: "linked", label: "Links", options: ["Linked to a need", NO_NEED] },
 ]
 
 /** Test score against the threshold of the profile; profiles not subject to a test say so. */
@@ -22,8 +23,8 @@ export function ApplicationsScreen({ stage, onOpen }: { stage?: string; onOpen: 
   const columns = useMemo<Column<Application>[]>(() => [
     { accessorKey: "candidate", id: "candidate", header: ({ column }) => <DataGridColumnHeader title="Candidate" column={column} />, size: 200,
       cell: ({ row }) => <div><div className="text-foreground">{row.original.candidate}</div><Data className="text-muted-foreground !text-xs">{row.original.id}</Data></div> },
-    { accessorKey: "need", id: "need", header: ({ column }) => <DataGridColumnHeader title="Need" column={column} />, size: 240,
-      cell: ({ row }) => <div><div className="truncate">{row.original.need.title}</div><Data className="text-muted-foreground !text-xs">{row.original.need.id}</Data></div> },
+    { accessorKey: "need", id: "need", header: ({ column }) => <DataGridColumnHeader title="Role and need" column={column} />, size: 240,
+      cell: ({ row }) => <div><div className="truncate">{row.original.role}</div>{row.original.need ? <Data className="text-muted-foreground !text-xs">{row.original.need.id}</Data> : <span className="text-muted-foreground text-xs">{NO_NEED}</span>}</div> },
     { accessorKey: "stage", id: "stage", header: ({ column }) => <DataGridColumnHeader title="Stage" column={column} />, size: 140 },
     { accessorKey: "status", id: "status", header: ({ column }) => <DataGridColumnHeader title="Status" column={column} />, size: 190,
       cell: ({ row }) => <StatusChip tone={statusTone(row.original.status)}>{row.original.status}</StatusChip> },

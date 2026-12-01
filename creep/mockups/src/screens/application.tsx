@@ -4,7 +4,7 @@ import { Check, Send } from "lucide-react"
 import { Button, Stepper, StepperIndicator, StepperItem, StepperNav, StepperSeparator, StepperTitle, StepperTrigger, Subheader, Textarea, Timeline, TimelineContent, TimelineDate, TimelineHeader, TimelineIndicator, TimelineItem, TimelineSeparator, TimelineTitle } from "@aitoolbox/react"
 
 import { Data, Panel, StatusChip, statusTone } from "@/app/ui"
-import { STAGES, SUBJECT_TO_TEST, fmtDate, proposal, submittedBy, type Application } from "@/lib/data"
+import { NO_NEED, STAGES, SUBJECT_TO_TEST, fmtDate, proposal, submittedBy, type Application } from "@/lib/data"
 
 const STEPS = ["CV screening", "Technical test", "Interview", "Selection", "Offer"] as const
 const MESSAGES: Record<string, string> = {
@@ -43,7 +43,7 @@ export function ApplicationScreen({ a, onBack }: { a: Application; onBack: () =>
         onBack={onBack}
         title={a.candidate}
         status={<StatusChip tone={statusTone(a.status)}>{a.stage === "Closed" ? a.status : `${a.stage} · ${a.status}`}</StatusChip>}
-        context={<>{a.need.title} · <Data>{a.need.id}</Data> · {a.contract} · <Data>{a.id}</Data></>}
+        context={<>{a.role} · {a.need ? <Data>{a.need.id}</Data> : NO_NEED} · {a.contract} · <Data>{a.id}</Data></>}
         actions={canSkipTest && tested ? <Button variant="outline">Move to interview directly</Button> : undefined}
       />
 
