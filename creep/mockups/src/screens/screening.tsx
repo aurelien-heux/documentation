@@ -1,13 +1,13 @@
 import { useMemo, useState, type ReactNode } from "react"
 import { Link2 } from "lucide-react"
 
-import { Badge } from "@/components/reui/badge"
-import { Button } from "@/components/ui/button"
-import { Checkbox } from "@/components/ui/checkbox"
-import { Input } from "@/components/ui/input"
-import { Label } from "@/components/ui/label"
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
-import { Textarea } from "@/components/ui/textarea"
+import { Badge } from "@aitoolbox/react"
+import { Button } from "@aitoolbox/react"
+import { Checkbox } from "@aitoolbox/react"
+import { Input } from "@aitoolbox/react"
+import { Label } from "@aitoolbox/react"
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@aitoolbox/react"
+import { Textarea } from "@aitoolbox/react"
 import { Data, Panel, StatusChip, count } from "@/app/ui"
 import { CONTRACTS, PROFILES, SENIORITIES, allApplications, possibleDuplicates, submittedBy, type Application } from "@/lib/data"
 
@@ -21,7 +21,7 @@ function Choice({ id, value, options }: { id: string; value: string; options: re
   const [v, setV] = useState(value)
   return (
     <Select value={v} onValueChange={setV}>
-      <SelectTrigger id={id} className="!h-10 w-full"><SelectValue /></SelectTrigger>
+      <SelectTrigger id={id} className="w-full"><SelectValue /></SelectTrigger>
       <SelectContent>{options.map((o) => <SelectItem key={o} value={o}>{o}</SelectItem>)}</SelectContent>
     </Select>
   )
@@ -31,7 +31,7 @@ function Choice({ id, value, options }: { id: string; value: string; options: re
 function CandidateInformation({ a }: { a: Application }) {
   return (
     <Panel title="Candidate information">
-      <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+      <div className="grid gap-3 medium:grid-cols-2 large:grid-cols-3">
         <Field id="name" label="Name"><Input id="name" defaultValue={a.candidate} /></Field>
         <Field id="email" label="E-mail"><Input id="email" type="email" placeholder="From the CV" /></Field>
         <Field id="phone" label="Phone"><Input id="phone" type="tel" placeholder="From the CV" /></Field>
@@ -83,7 +83,7 @@ export function ScreeningScreen() {
   const a = mine.find((x) => x.id === selectedId) ?? mine[0]
 
   return (
-    <div className="grid gap-4 lg:grid-cols-[320px_minmax(0,1fr)]">
+    <div className="grid gap-4 large:grid-cols-[320px_minmax(0,1fr)]">
       <Panel title="Assigned to you" action={<Badge variant="secondary" size="lg" className="ait-data">{mine.length - done.length} of {count(queue.length)}</Badge>}>
         <ul className="m-0 flex list-none flex-col gap-1 p-0">
           {mine.map((x) => (
@@ -115,10 +115,10 @@ export function ScreeningScreen() {
               <div key={c} className="flex items-center gap-3"><Checkbox id={`c${i}`} /><Label htmlFor={`c${i}`} className="font-normal" style={{ fontFamily: "var(--font-sans)" }}>{c}</Label></div>
             ))}
           </fieldset>
-          <div className="grid gap-3 sm:grid-cols-[220px_minmax(0,1fr)]">
+          <div className="grid gap-3 medium:grid-cols-[220px_minmax(0,1fr)]">
             <Field id="verdict" label="Recommendation">
               <Select value={verdict} onValueChange={setVerdict}>
-                <SelectTrigger id="verdict" className="!h-10 w-full"><SelectValue placeholder="Choose" /></SelectTrigger>
+                <SelectTrigger id="verdict" className="w-full"><SelectValue placeholder="Choose" /></SelectTrigger>
                 <SelectContent><SelectItem value="Advance">Advance</SelectItem><SelectItem value="Decline">Decline</SelectItem></SelectContent>
               </Select>
             </Field>

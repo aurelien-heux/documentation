@@ -1,6 +1,6 @@
 import { useMemo } from "react"
 
-import { Badge } from "@/components/reui/badge"
+import { Badge } from "@aitoolbox/react"
 import { DataGridColumnHeader } from "@/components/reui/data-grid/data-grid-column-header"
 import { Data, ServerGrid, StatusChip, type Column, type FilterDef, type Tone } from "@/app/ui"
 import { PROFILES, fmtDate, queryTalents, type Talent } from "@/lib/data"

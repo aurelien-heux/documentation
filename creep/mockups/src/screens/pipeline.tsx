@@ -1,6 +1,6 @@
 import { useMemo } from "react"
 
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@aitoolbox/react"
 import { Data, StatusChip, count } from "@/app/ui"
 import { pipeline, type Stage } from "@/lib/data"
 
@@ -21,7 +21,7 @@ export function PipelineScreen({ onOpenStage, onOpenReview }: { onOpenStage: (st
   const p = useMemo(pipeline, [])
   return (
     <>
-      <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+      <div className="grid grid-cols-2 gap-4 @3xl:grid-cols-4">
         <Kpi label="Open needs" value={count(p.openNeeds)} hint="Raised by the entity's teams" />
         <Kpi label="Active applications" value={count(p.active)} hint="Across all stages" />
         <Kpi label="Responses to review" value={count(p.toReview)} hint="Proposed, waiting for the Recruitment Cell" />

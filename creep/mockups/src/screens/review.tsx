@@ -1,16 +1,15 @@
-import { useMemo, useState } from "react"
+import { useMemo } from "react"
 import { Send } from "lucide-react"
+
+import { Button } from "@aitoolbox/react"
 
 import { DataGridColumnHeader } from "@/components/reui/data-grid/data-grid-column-header"
 import { DataGridTableRowSelect, DataGridTableRowSelectAll } from "@/components/reui/data-grid/data-grid-table"
-import { Button } from "@/components/ui/button"
-import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { Data, ServerGrid, StatusChip, type Column } from "@/app/ui"
 import { proposal, queryReviewQueue, type Application } from "@/lib/data"
 
 /** Responses proposed by the platform. Nothing leaves without the Recruitment Cell reviewing and sending it. */
 export function ReviewScreen({ onOpen }: { onOpen: (a: Application) => void }) {
-  const [trigger, setTrigger] = useState("all")
   const columns = useMemo<Column<Application>[]>(() => [
     { id: "select", header: () => <DataGridTableRowSelectAll />, cell: ({ row }) => <DataGridTableRowSelect row={row} />, enableSorting: false, size: 44 },
     { accessorKey: "candidate", id: "candidate", header: ({ column }) => <DataGridColumnHeader title="Candidate" column={column} />, size: 200,
@@ -28,18 +27,9 @@ export function ReviewScreen({ onOpen }: { onOpen: (a: Application) => void }) {
   ], [onOpen])
   return (
     <>
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <Tabs value={trigger} onValueChange={setTrigger}>
-          <TabsList>
-            <TabsTrigger value="all">All</TabsTrigger>
-            <TabsTrigger value="CV screening">After screening</TabsTrigger>
-            <TabsTrigger value="Technical test">After test</TabsTrigger>
-          </TabsList>
-        </Tabs>
-        <p className="text-muted-foreground m-0 text-sm">Nothing is sent automatically. Each response is reviewed and sent by the Recruitment Cell.</p>
-      </div>
+      <p className="text-muted-foreground m-0 text-sm">Nothing is sent automatically. Each response is reviewed and sent by the Recruitment Cell.</p>
       <ServerGrid title="Responses to review" columns={columns} query={queryReviewQueue} getRowId={(a) => a.id} selectable
-        fixedFilters={{ stage: trigger }}
+        filterDefs={[{ id: "stage", label: "Outcomes", options: ["CV screening", "Technical test"] }]}
         actions={(selected) => (
           <Button disabled={selected.length === 0}><Send aria-hidden="true" />{selected.length ? `Send ${selected.length} selected` : "Send selected"}</Button>
         )} />
