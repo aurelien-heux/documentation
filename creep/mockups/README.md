@@ -16,12 +16,15 @@ Detailed Design (DD). They are not a product: the data is generated and nothing 
 | Needs | Define Need | Demand Management | Needs raised by requesting managers, with the load each one carries |
 | Applications | Source Candidates to Onboard Talent | Application Management | One list for every application, built for volume |
 | Application (detail) | Qualify Competencies | Competency Qualification | Screening feedback, test score against the pass threshold, proposed response, direct move to interview |
-| Screening | Qualify Competencies | Competency Qualification | Workbench of the CV Screener role (engineers and portfolio members) |
+| Screening | Qualify Competencies | Competency Qualification | Workbench of the CV Screener role (engineers and portfolio members): candidate information entered at screening, duplicates checked and related records linked, feedback against the standardized criteria |
 | Review | Qualify Competencies, Select Candidate | Application Management | Responses proposed by the platform; the Recruitment Cell reviews and sends each one |
 | Talent pool | Engage Talent Pool | Talent Pool Management, Consent Management | Talent followed over time, with consent and its expiry |
 | Tests | Qualify Competencies | Competency Framework | Which profiles take a test and the pass threshold, owned by Engineering |
 
 Not mocked yet: interview scheduling, offer, onboarding handover, talent engagement campaigns.
+
+There is no candidate-facing screen: candidates have no access to the platform. Applications are
+recorded by the scan of the recruitment mailbox, and the technical test invitation is sent by HackerRank.
 
 ## Designed for volume
 

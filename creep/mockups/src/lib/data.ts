@@ -1,6 +1,7 @@
 // Sample data for the framing mockups. Everything here is generated: no real person, need or score.
 // The volumes are deliberately large so the screens are judged at the scale the process will reach.
 // queryApplications / queryTalents stand in for server endpoints: the grid only ever holds one page.
+// In the target platform, applications are recorded by the scan of the recruitment mailbox.
 
 export const TODAY = new Date("2026-12-01T09:00:00Z")
 
@@ -206,6 +207,15 @@ export function proposal(a: Application): { response: string; basis: string; ton
   return advance
     ? { response: next, basis: "Feedback: 2 advance, 0 decline", tone: "success" }
     : { response: "Decline after screening", basis: "Feedback: 0 advance, 2 decline", tone: "error" }
+}
+
+/** Company that submitted the candidate, when the application came through one. */
+export const submittedBy = (a: Application) =>
+  a.source === "Agency" ? `Partner company ${"ABCDE"[Number(a.id.slice(-2)) % 5]}` : undefined
+
+/** Records that may be the same person: same name, profile and seniority. Checked at screening. */
+export function possibleDuplicates(a: Application): Application[] {
+  return allApplications().filter((x) => x !== a && x.candidate === a.candidate && x.profile === a.profile && x.seniority === a.seniority).slice(0, 2)
 }
 
 // ── Pipeline figures, all computed from the sample applications ──────────────────────────────
