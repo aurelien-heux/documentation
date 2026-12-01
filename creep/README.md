@@ -1,0 +1,23 @@
+# CREEP · Continuous Recruitment Engine & Engagement Platform
+
+A web platform that tracks the continuous recruitment of IT talent for the entity. It is a product of
+its own, built with the AIToolbox design system; it is not part of the AIToolbox product.
+
+The work follows the TOGAF ADM. What is here covers Phase A (Architecture Vision) and Phase B
+(Business Architecture), and serves the framing of the project before the Architecture Building
+Blocks (ABB), the Solution Building Blocks (SBB) and the Detailed Design (DD).
+
+| Folder | What it holds | Live version |
+|---|---|---|
+| [`architecture/`](architecture/) | `scoping-motivation-business.md`: stakeholders, drivers, goals, principles, organization and roles, the two value streams (Acquire IT Talent, Engage Talent Pool), the capability map, business services and processes, information concepts, risks and open questions. | https://claude.ai/artifact/UkdcBDuSCtkoZvNuzBrPzJ |
+| [`mockups/`](mockups/) | React mockups on ReUI with the AIToolbox colours and type: eight screens that illustrate the scoping, built for large data volumes, on generated sample data. | https://claude.ai/artifact/3zMu1B6c52CSg5kgKHUAAq |
+
+The live versions are Claude artifacts, private to their owner until shared; this folder is their
+source of record. The value stream and capability diagrams exist in the live scoping document only;
+the Markdown file carries them as tables.
+
+## Open questions
+
+Tracked in the scoping document: the KPI list and baselines, the model for the portfolios'
+contribution (rotating role or allocation across the week), and whether the pass threshold varies
+with seniority.
