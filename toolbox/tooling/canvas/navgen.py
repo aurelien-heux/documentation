@@ -36,10 +36,10 @@ def mark(key, t, size=24):
                 f'<path d="M52 15.5c1.53 6.97 1.53 6.97 8.5 8.5-6.97 1.53-6.97 1.53-8.5 8.5-1.53-6.97-1.53-6.97-8.5-8.5 6.97-1.53 6.97-1.53 8.5-8.5z" fill="{t["g"]}"/>'
                 f'<path d="M56 39c.72 3.28.72 3.28 4 4-3.28.72-3.28.72-4 4-.72-3.28-.72-3.28-4-4 3.28-.72 3.28-.72 4-4z" fill="{t["a"]}"/></svg>')
     if key == 'catalog':
-        # Catalog · four tiles: three filled (primary, ai, tertiary) and one open slot with a plus: pieces you add to your toolbox
+        # Catalog · the feature mark adopted 2026-12-14: three tiles and a magnifier in the fourth cell
         return (f'<svg width="{size}" height="{size}" viewBox="0 0 64 64" aria-hidden="true" style="overflow:visible; flex: none">'
-                f'<rect x="8" y="8" width="22" height="22" rx="6" fill="{t["p"]}"/><rect x="34" y="8" width="22" height="22" rx="6" fill="{t["a"]}"/><rect x="8" y="34" width="22" height="22" rx="6" fill="{t["g"]}"/>'
-                f'<rect x="35.5" y="35.5" width="19" height="19" rx="5" fill="none" stroke="{t["p"]}" stroke-width="3" stroke-dasharray="4 3"/><path d="M45 40v10M40 45h10" stroke="{t["p"]}" stroke-width="3.2" stroke-linecap="round"/></svg>')
+                f'<rect x="6" y="6" width="23" height="23" rx="5" fill="{t["p"]}"/><rect x="35" y="6" width="23" height="23" rx="5" fill="{t["p"]}"/><rect x="6" y="35" width="23" height="23" rx="5" fill="{t["a"]}"/>'
+                f'<circle cx="44.2" cy="44.2" r="7" fill="none" stroke="{t["g"]}" stroke-width="4.8"/><path d="M50 50l5.4 5.4" stroke="{t["g"]}" stroke-width="5.4" stroke-linecap="round"/></svg>')
     raise KeyError(key)
 
 STROKE = 'fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"'

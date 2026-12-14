@@ -106,6 +106,32 @@ export const FEATURE_SVG = {
    }
   }
  },
+ "catalog": {
+  "light": {
+   "static": {
+    "viewBox": "0 0 64 64",
+    "cls": "fm-catalog",
+    "body": "<rect class=\"ct-t1\" x=\"6\" y=\"6\" width=\"23\" height=\"23\" rx=\"5\" fill=\"#39235F\"/><rect class=\"ct-t2\" x=\"35\" y=\"6\" width=\"23\" height=\"23\" rx=\"5\" fill=\"#39235F\"/><rect class=\"ct-t3\" x=\"6\" y=\"35\" width=\"23\" height=\"23\" rx=\"5\" fill=\"#278383\"/><g class=\"ct-m\"><circle cx=\"44.2\" cy=\"44.2\" r=\"7\" fill=\"none\" stroke=\"#00A56B\" stroke-width=\"4.8\"/><path d=\"M50 50l5.4 5.4\" stroke=\"#00A56B\" stroke-width=\"5.4\" stroke-linecap=\"round\"/></g>"
+   },
+   "loop": {
+    "viewBox": "0 0 64 64",
+    "cls": "fm-catalog loop",
+    "body": "<style>@keyframes ctmloop{0%,6%{transform:translate(0,0)}20%,30%{transform:translate(0,-29px)}44%,54%{transform:translate(-29px,-29px)}68%,78%{transform:translate(-29px,0)}92%,100%{transform:translate(0,0)}}\n@keyframes ct2loop{0%,18%{opacity:1}22%,28%{opacity:.45}32%,100%{opacity:1}}\n@keyframes ct1loop{0%,42%{opacity:1}46%,52%{opacity:.45}56%,100%{opacity:1}}\n@keyframes ct3loop{0%,66%{opacity:1}70%,76%{opacity:.45}80%,100%{opacity:1}}\n.fm-catalog.loop .ct-m{animation:ctmloop 3.2s cubic-bezier(.2,0,0,1) infinite}\n.fm-catalog.loop .ct-t1{animation:ct1loop 3.2s cubic-bezier(.2,0,0,1) infinite}\n.fm-catalog.loop .ct-t2{animation:ct2loop 3.2s cubic-bezier(.2,0,0,1) infinite}\n.fm-catalog.loop .ct-t3{animation:ct3loop 3.2s cubic-bezier(.2,0,0,1) infinite}\n@media (prefers-reduced-motion: reduce){.fm-catalog.loop *{animation:none!important}}</style><rect class=\"ct-t1\" x=\"6\" y=\"6\" width=\"23\" height=\"23\" rx=\"5\" fill=\"#39235F\"/><rect class=\"ct-t2\" x=\"35\" y=\"6\" width=\"23\" height=\"23\" rx=\"5\" fill=\"#39235F\"/><rect class=\"ct-t3\" x=\"6\" y=\"35\" width=\"23\" height=\"23\" rx=\"5\" fill=\"#278383\"/><g class=\"ct-m\"><circle cx=\"44.2\" cy=\"44.2\" r=\"7\" fill=\"none\" stroke=\"#00A56B\" stroke-width=\"4.8\"/><path d=\"M50 50l5.4 5.4\" stroke=\"#00A56B\" stroke-width=\"5.4\" stroke-linecap=\"round\"/></g>"
+   }
+  },
+  "dark": {
+   "static": {
+    "viewBox": "0 0 64 64",
+    "cls": "fm-catalog",
+    "body": "<rect class=\"ct-t1\" x=\"6\" y=\"6\" width=\"23\" height=\"23\" rx=\"5\" fill=\"#A6A2F8\"/><rect class=\"ct-t2\" x=\"35\" y=\"6\" width=\"23\" height=\"23\" rx=\"5\" fill=\"#A6A2F8\"/><rect class=\"ct-t3\" x=\"6\" y=\"35\" width=\"23\" height=\"23\" rx=\"5\" fill=\"#80D5D4\"/><g class=\"ct-m\"><circle cx=\"44.2\" cy=\"44.2\" r=\"7\" fill=\"none\" stroke=\"#00F29E\" stroke-width=\"4.8\"/><path d=\"M50 50l5.4 5.4\" stroke=\"#00F29E\" stroke-width=\"5.4\" stroke-linecap=\"round\"/></g>"
+   },
+   "loop": {
+    "viewBox": "0 0 64 64",
+    "cls": "fm-catalog loop",
+    "body": "<style>@keyframes ctmloop{0%,6%{transform:translate(0,0)}20%,30%{transform:translate(0,-29px)}44%,54%{transform:translate(-29px,-29px)}68%,78%{transform:translate(-29px,0)}92%,100%{transform:translate(0,0)}}\n@keyframes ct2loop{0%,18%{opacity:1}22%,28%{opacity:.45}32%,100%{opacity:1}}\n@keyframes ct1loop{0%,42%{opacity:1}46%,52%{opacity:.45}56%,100%{opacity:1}}\n@keyframes ct3loop{0%,66%{opacity:1}70%,76%{opacity:.45}80%,100%{opacity:1}}\n.fm-catalog.loop .ct-m{animation:ctmloop 3.2s cubic-bezier(.2,0,0,1) infinite}\n.fm-catalog.loop .ct-t1{animation:ct1loop 3.2s cubic-bezier(.2,0,0,1) infinite}\n.fm-catalog.loop .ct-t2{animation:ct2loop 3.2s cubic-bezier(.2,0,0,1) infinite}\n.fm-catalog.loop .ct-t3{animation:ct3loop 3.2s cubic-bezier(.2,0,0,1) infinite}\n@media (prefers-reduced-motion: reduce){.fm-catalog.loop *{animation:none!important}}</style><rect class=\"ct-t1\" x=\"6\" y=\"6\" width=\"23\" height=\"23\" rx=\"5\" fill=\"#A6A2F8\"/><rect class=\"ct-t2\" x=\"35\" y=\"6\" width=\"23\" height=\"23\" rx=\"5\" fill=\"#A6A2F8\"/><rect class=\"ct-t3\" x=\"6\" y=\"35\" width=\"23\" height=\"23\" rx=\"5\" fill=\"#80D5D4\"/><g class=\"ct-m\"><circle cx=\"44.2\" cy=\"44.2\" r=\"7\" fill=\"none\" stroke=\"#00F29E\" stroke-width=\"4.8\"/><path d=\"M50 50l5.4 5.4\" stroke=\"#00F29E\" stroke-width=\"5.4\" stroke-linecap=\"round\"/></g>"
+   }
+  }
+ },
  "architecture": {
   "light": {
    "static": {
