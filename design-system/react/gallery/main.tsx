@@ -255,7 +255,7 @@ const THREADS: DiscussionThread[] = [
   },
   { id: "t2", author: "Inès Petit", initials: "IP", tone: "success", date: "3 days ago", body: "Will the React library ship the brand loader?", replies: [] },
   { id: "t3", author: "Leo Bernard", initials: "LB", tone: "secondary", date: "4 days ago", body: "Is there a dense text field for tables?", replies: [{ id: "t3r1", author: "Platform team", initials: "PT", tone: "ai", role: "platform", date: "4 days ago", body: "Not yet: tables use the 40 px select size." }] },
-  { id: "t4", author: "Nora Lambert", initials: "NL", tone: "warning", date: "5 days ago", body: "Can we get the Catalog mark in the rail?", replies: [] },
+  { id: "t4", author: "Nora Lambert", initials: "NL", tone: "warning", date: "5 days ago", body: "The Catalog mark is in the rail now: a grid with a magnifier.", replies: [] },
 ]
 
 function Gallery() {
@@ -566,7 +566,7 @@ function Gallery() {
             <Logo variant="stacked" size={88} />
             <Logo variant="mark" size={40} />
             <Logo variant="mark-plain" size={24} />
-            {(["sweep", "environments", "docs", "architecture", "notifications"] as const).map((f) => (
+            {(["sweep", "environments", "docs", "catalog", "architecture", "notifications"] as const).map((f) => (
               <FeatureMark key={f} feature={f} size={40} label={f} />
             ))}
             <ChatbotMark size={40} label="Assistant" />

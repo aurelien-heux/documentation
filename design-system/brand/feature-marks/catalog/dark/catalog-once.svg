@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="fm-catalog run" width="64" height="64" viewBox="0 0 64 64" role="img" aria-label="Catalog" style="overflow:visible"><style>@keyframes ct1once{0%,0%{transform:scale(0)}16%{transform:scale(1.14)}26%,100%{transform:scale(1)}}
+@keyframes ct2once{0%,12%{transform:scale(0)}28%{transform:scale(1.14)}38%,100%{transform:scale(1)}}
+@keyframes ct3once{0%,24%{transform:scale(0)}40%{transform:scale(1.14)}50%,100%{transform:scale(1)}}
+@keyframes ctmonce{0%,44%{transform:translate(10px,-12px) rotate(-40deg) scale(.3);opacity:0}70%{transform:translate(0,0) rotate(8deg) scale(1.1);opacity:1}84%{transform:rotate(-3deg) scale(1);opacity:1}100%{transform:none;opacity:1}}
+.fm-catalog.run .ct-t1{transform-box:fill-box;transform-origin:center;animation:ct1once 1.6s cubic-bezier(.2,0,0,1) 1 both}
+.fm-catalog.run .ct-t2{transform-box:fill-box;transform-origin:center;animation:ct2once 1.6s cubic-bezier(.2,0,0,1) 1 both}
+.fm-catalog.run .ct-t3{transform-box:fill-box;transform-origin:center;animation:ct3once 1.6s cubic-bezier(.2,0,0,1) 1 both}
+.fm-catalog.run .ct-m{transform-box:fill-box;transform-origin:center;animation:ctmonce 1.6s cubic-bezier(.2,0,0,1) 1 both}
+@media (prefers-reduced-motion: reduce){.fm-catalog.run *{animation:none!important}}</style><rect class="ct-t1" x="6" y="6" width="23" height="23" rx="5" fill="#A6A2F8"/><rect class="ct-t2" x="35" y="6" width="23" height="23" rx="5" fill="#A6A2F8"/><rect class="ct-t3" x="6" y="35" width="23" height="23" rx="5" fill="#80D5D4"/><g class="ct-m"><circle cx="44.2" cy="44.2" r="7" fill="none" stroke="#00F29E" stroke-width="4.8"/><path d="M50 50l5.4 5.4" stroke="#00F29E" stroke-width="5.4" stroke-linecap="round"/></g></svg>
