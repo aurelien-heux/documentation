@@ -1,6 +1,6 @@
 # Features
 
-Feature marks kept in the design system. Today: **Architecture**; the marks of Sweep, Docs, Environments and Notifications are in the brand package (`design-system/brand/feature-marks/`), the Chatbot in `assets/Chatbot`.
+Feature marks kept in the design system. Today: **Architecture**; the marks of Sweep, Docs, Environments, Catalog and Notifications are in the brand package (`design-system/brand/feature-marks/`), the Chatbot in `assets/Chatbot`.
 
 ## Architecture
 
