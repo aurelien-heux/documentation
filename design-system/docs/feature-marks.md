@@ -61,7 +61,7 @@ img.src = img.src.split('?')[0] + '?r=' + Date.now();   // play a "once" file ag
 
 ## Rules
 
-- **Catalog (adopted 2026-12-14):** chosen in the Catalog feature mark lab (option N of fifteen) because it reads at first sight as "look through what exists". The three tiles are the items (two in primary, one in teal), the green magnifier takes the cell of the fourth. Built by `design-system/tooling/brand/build_catalog_mark.py`. At 16 px the lens closes: prefer 24 px and up.
+- **Catalog (adopted 2026-12-14):** chosen in the Catalog feature mark lab (option N of fifteen) because it reads at first sight as "look through what exists". The three tiles are the items (two in primary, one in teal), the green magnifier takes the cell of the fourth. Built by `design-system/tooling/brand/build_catalog_mark.py`. At 16 px the lens is one pixel wide (thinner and pixel-fitted rings were tried on 2026-12-14 and read worse): it holds, but prefer 24 px and up.
 
 - The marks identify the features (navigation drawer and rail items, feature headers, empty states, the docs site, release notes). The AIToolbox logo stays the product brand; never place the two marks side by side as equals.
 - In the app header the bell is drawn without its dot (`bell_icon`): an `error` count badge sits on it instead (1–9, 9+ … 99+); the loop runs once when a new notification arrives.

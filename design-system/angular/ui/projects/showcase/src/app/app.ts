@@ -22,7 +22,7 @@ export class App {
   protected readonly assistantOpen = signal(false);
 
   protected readonly nav: AitNavItem[] = [
-    { label: 'Catalog', icon: 'ait:grid', href: '#catalog' },
+    { label: 'Catalog', icon: 'ait:catalog', href: '#catalog' },
     { label: 'Documentation', icon: 'ait:book', href: '#docs' },
     { label: 'Design System', icon: 'ait:swatch', route: '/components', bar: true },
     { label: 'Environments', icon: 'ait:environments', href: '#environments', badge: 2, bar: true },
