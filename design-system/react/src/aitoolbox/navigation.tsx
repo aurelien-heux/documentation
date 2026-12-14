@@ -1,5 +1,5 @@
 import * as React from "react"
-import { BlocksIcon, ChevronDownIcon, CircleHelpIcon, CookieIcon, MenuIcon, SearchIcon, ShieldIcon, UsersIcon } from "lucide-react"
+import { ChevronDownIcon, CircleHelpIcon, CookieIcon, MenuIcon, SearchIcon, ShieldIcon, UsersIcon } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { Avatar, AvatarFallback } from "@/components/ui/avatar"
 import { Kbd } from "@/components/ui/kbd"
@@ -19,8 +19,8 @@ export const AIT_DESTINATIONS: NavDestination[] = [
   { id: "sweep", label: "Sweep", feature: "sweep" },
   { id: "environments", label: "Envs", feature: "environments" },
   { id: "docs", label: "Docs", feature: "docs" },
-  // Catalog and Community have no feature mark yet: outlined icons in on-surface-variant until they do.
-  { id: "catalog", label: "Catalog", icon: <BlocksIcon className="size-6 text-on-surface-variant" /> },
+  { id: "catalog", label: "Catalog", feature: "catalog" },
+  // Community has no feature mark yet: an outlined icon in on-surface-variant until it does.
   { id: "community", label: "Community", icon: <UsersIcon className="size-6 text-on-surface-variant" /> },
 ]
 
