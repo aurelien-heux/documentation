@@ -48,7 +48,7 @@ Recruitment has no feature mark yet; it takes an outlined icon on the rail, like
 ## Stack
 
 - React 19, Vite, Tailwind CSS 4, TanStack Table 9.
-- [`@aitoolbox/react`](../../packages/aitoolbox-react/): the shell (AppShell, AppHeader, NavigationRail,
+- [`@aitoolbox/react`](../../design-system/react/): the shell (AppShell, AppHeader, NavigationRail,
   Subheader), the primitives, StatusChip, Stepper, Timeline, the tokens, type and theme. The mockups
   carry no token or theme of their own: `src/styles/app.css` is one import.
 - ReUI Data Grid (https://reui.io, MIT), which the package does not ship yet. It is copied into
@@ -65,7 +65,7 @@ proposed responses are AI-generated.
 ## Run
 
 ```
-cd ../../packages/aitoolbox-react && npm install && npm run build:lib   # the design system, once
+cd ../../design-system/react && npm install && npm run build:lib   # the design system, once
 cd ../../creep/mockups && npm install
 npm run dev      # or: npm run build → dist/index.html, one self-contained file (not committed)
 ```
