@@ -129,7 +129,7 @@ CSS = r"""
 .sw-q input{flex:1;min-width:0;border:0;outline:0;background:transparent;font:400 15px/22px 'Open Sans',system-ui,sans-serif;color:#1C1B1E}
 .sw-q:focus-within{border-color:#35307E;box-shadow:inset 0 0 0 1px #35307E}
 .sw-sel{height:48px;min-width:180px;border-radius:12px}
-.sw-new{background:#1D1A27!important;justify-content:center;min-width:132px}
+.sw-new{background:#DCEAB4!important;color:#39235F!important;justify-content:center;min-width:132px}
 .sw-tbl{width:100%;border-collapse:collapse;table-layout:fixed}
 .sw-tbl .td{vertical-align:middle}
 .sw-key{background:transparent;border:0;padding:0;font:700 14px/20px Manrope,'Segoe UI',system-ui,sans-serif;color:#35307E;cursor:pointer;text-align:left}
