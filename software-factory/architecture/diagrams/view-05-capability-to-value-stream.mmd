@@ -1,0 +1,43 @@
+flowchart LR
+  subgraph L_strategy["Strategy"]
+    direction TB
+    C01@{ shape: rounded, label: "<b>C01</b><br>IT Strategy & Governance" }
+    C02@{ shape: rounded, label: "<b>C02</b><br>Portfolio Management" }
+    C03@{ shape: rounded, label: "<b>C03</b><br>Enterprise Architecture" }
+    C04@{ shape: rounded, label: "<b>C04</b><br>Product Management" }
+    C05@{ shape: rounded, label: "<b>C05</b><br>Requirements Management" }
+    C06@{ shape: rounded, label: "<b>C06</b><br>Solution Architecture" }
+    C07@{ shape: rounded, label: "<b>C07</b><br>Detailed Design" }
+    C08@{ shape: rounded, label: "<b>C08</b><br>Software Engineering" }
+    C11@{ shape: rounded, label: "<b>C11</b><br>IT Service Management" }
+    C12@{ shape: rounded, label: "<b>C12</b><br>IT Operations" }
+    C13@{ shape: rounded, label: "<b>C13</b><br>Knowledge Management" }
+    VS01@{ shape: rounded, label: "<b>VS01</b><br>Strategy to Investment" }
+    VS02@{ shape: rounded, label: "<b>VS02</b><br>Need to Solution" }
+    VS03@{ shape: rounded, label: "<b>VS03</b><br>Solution to Production" }
+    VS04@{ shape: rounded, label: "<b>VS04</b><br>Request to Fulfillment" }
+    VS05@{ shape: rounded, label: "<b>VS05</b><br>Detect to Restore" }
+    VS06@{ shape: rounded, label: "<b>VS06</b><br>Insight to Improvement" }
+  end
+  C01 ---|association| VS01
+  C02 ---|association| VS01
+  C03 ---|association| VS01
+  C04 ---|association| VS01
+  C04 ---|association| VS02
+  C04 ---|association| VS06
+  C05 ---|association| VS02
+  C06 ---|association| VS02
+  C07 ---|association| VS03
+  C08 ---|association| VS03
+  C08 ---|association| VS06
+  C11 ---|association| VS04
+  C11 ---|association| VS05
+  C12 ---|association| VS04
+  C12 ---|association| VS05
+  C12 ---|association| VS06
+  C13 ---|association| VS02
+  C13 ---|association| VS03
+  C13 ---|association| VS05
+  C13 ---|association| VS06
+  class C01,C02,C03,C04,C05,C06,C07,C08,C11,C12,C13,VS01,VS02,VS03,VS04,VS05,VS06 strategy
+  class L_strategy layer

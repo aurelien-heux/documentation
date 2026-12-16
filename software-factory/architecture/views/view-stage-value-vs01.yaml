@@ -1,0 +1,13 @@
+id: view-stage-value-vs01
+kind: layered
+archimate: Value produced per stage
+title: Value produced per stage — VS01 Strategy to Investment
+renderer: plantuml
+direction: LR
+elements: [VS01-1, VS01-2, VS01-3, SV01, SV02, SV03]
+relations:
+  - {type: triggering, from: VS01-1, to: VS01-2}
+  - {type: triggering, from: VS01-2, to: VS01-3}
+  - {type: association, from: VS01-1, to: SV01}
+  - {type: association, from: VS01-2, to: SV02}
+  - {type: association, from: VS01-3, to: SV03}

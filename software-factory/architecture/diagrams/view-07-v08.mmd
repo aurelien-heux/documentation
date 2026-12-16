@@ -1,0 +1,13 @@
+flowchart LR
+  subgraph L_motivation["Motivation"]
+    direction TB
+    ST07@{ shape: notch-rect, label: "<b>ST07</b><br>IT Management" }
+    V08@{ shape: stadium, label: "<b>V08</b><br>Know where the estate<br>stands against the CIB<br>maturity index and which<br>axis to fund next" }
+    R08@{ shape: notch-rect, label: "<b>R08</b><br>AI SDLC maturity" }
+    G07@{ shape: notch-rect, label: "<b>G07</b><br>Measure and raise AI SDLC<br>maturity" }
+  end
+  ST07 ---|association| V08
+  V08 ---|association| R08
+  R08 -.->|influence| G07
+  class ST07,V08,R08,G07 motivation
+  class L_motivation layer

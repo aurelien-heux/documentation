@@ -1,0 +1,19 @@
+id: view-01-g03
+kind: layered
+archimate: 01 IT Motivation
+title: IT Motivation — G03 Master IT complexity
+renderer: plantuml
+direction: LR
+elements: [ITST02, ITST04, ITST05, D03, A03, A09, A10, G03, O03, G00]
+relations:
+  - {type: association, from: ITST02, to: D03}
+  - {type: association, from: ITST04, to: D03}
+  - {type: association, from: ITST05, to: D03}
+  - {type: association, from: D03, to: A03}
+  - {type: influence, from: A03, to: G03}
+  - {type: association, from: D03, to: A09}
+  - {type: influence, from: A09, to: G03}
+  - {type: association, from: D03, to: A10}
+  - {type: influence, from: A10, to: G03}
+  - {type: realization, from: O03, to: G03}
+  - {type: aggregation, from: G00, to: G03}

@@ -1,0 +1,16 @@
+# Software Factory blueprint — model elements: product
+# short: label used on diagrams when the name is long. detail: description from the catalogue.
+- {id: P01, type: principle, name: Knowledge-driven, detail: Use governed enterprise knowledge as context; preserve source and version traceability.}
+- {id: P02, type: principle, name: End-to-end digitalization, detail: Connect workflows and artifacts across IT value stages; minimize manual handoffs.}
+- {id: P03, type: principle, name: AI-native by design, detail: Redesign workflows for human/agent collaboration rather than replicate existing tasks with AI.}
+- {id: P04, type: principle, name: Human-centric & accountable, detail: Assign clear decision rights; make risk-based human approvals explicit.}
+- {id: P05, type: principle, name: Trust by design, detail: 'Embed security, compliance, quality and evidence across the lifecycle.'}
+- {id: P06, type: principle, name: Interoperability & reuse, detail: Expose reusable services; integrate existing platforms rather than duplicate them.}
+- {id: P07, type: principle, name: 'Maturity-driven, risk-based autonomy', detail: Score D/G/C/S per repo against the CIB maturity index; expand autonomy and scope only as the weaker axis in each pair is unlocked. Tool access is never gated by the score.}
+- {id: PG00, type: goal, name: 'Enable IT teams to deliver trusted business change through an end-to-end digital, knowledge-driven and AI-native solution lifecycle', short: 'Trusted business change through a digital, knowledge-driven, AI-native lifecycle'}
+- {id: PG01, type: goal, name: Deliver connected IT workflows}
+- {id: PG02, type: goal, name: 'Provide trustworthy, actionable knowledge'}
+- {id: PG03, type: goal, name: Enable contextualized agentic execution}
+- {id: PG04, type: goal, name: 'Provide verifiable, controlled delivery'}
+- {id: PG05, type: goal, name: Improve IT practitioner experience}
+- {id: PG06, type: goal, name: Measure and raise AI SDLC maturity to the highest sustainable level}

@@ -1,0 +1,9 @@
+# Software Factory blueprint — model elements: operating-model
+# short: label used on diagrams when the name is long. detail: description from the catalogue.
+- {id: GR01, type: role, name: Executive Sponsor, detail: 'Strategic sponsorship, funding and escalated decisions.'}
+- {id: GR02, type: role, name: Software Factory Lead, detail: 'Overall transformation, governance and alignment with IT leadership.'}
+- {id: GR03, type: role, name: Product Manager, detail: 'Product vision, strategy, value, service coherence and cross-domain prioritization.'}
+- {id: GR04, type: role, name: Project Manager, detail: 'Planning, dependencies, delivery tracking and reporting.'}
+- {id: GR05, type: role, name: Domain POs, detail: Framing; Solution Design; Detailed Design; Engineering; Quality; Release/Run.}
+- {id: GR06, type: role, name: Platform POs (as needed), detail: Knowledge (Discovery and Management); AI; Workflow/Integration.}
+- {id: GR07, type: role, name: Architecture / process / risk owners, detail: 'Architecture integrity, business process accountability, risk and control decisions.'}

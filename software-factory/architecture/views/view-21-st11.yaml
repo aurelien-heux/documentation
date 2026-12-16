@@ -1,0 +1,10 @@
+id: view-21-st11
+kind: layered
+archimate: 21 Stakeholder → Requirement → Goal
+title: Stakeholder, requirement, goal — Factory team / agent eng.
+renderer: plantuml
+direction: LR
+elements: [ST11, R19, G04]
+relations:
+  - {type: association, from: ST11, to: R19}
+  - {type: influence, from: R19, to: G04}

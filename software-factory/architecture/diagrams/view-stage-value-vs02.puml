@@ -1,0 +1,23 @@
+@startuml
+!include ../../../design-system/notation/theme/aitoolbox.puml
+hide stereotype
+left to right direction
+title Value produced per stage — VS02 Need to Solution
+
+AX_Layer(L_motivation, "Motivation")
+  AX_Value(SV04, "<b>SV04</b>\nClear, traceable need with\nunderstood scope")
+  AX_Value(SV05, "<b>SV05</b>\nUnderstood impacts, de-\nrisking the solution")
+  AX_Value(SV06, "<b>SV06</b>\nValidated, reviewable\nsolution ready to build")
+AX_End()
+AX_Layer(L_strategy, "Strategy")
+  AX_ValueStream(VS02_1, "<b>VS02-1</b>\nFrame need")
+  AX_ValueStream(VS02_2, "<b>VS02-2</b>\nassess impacts")
+  AX_ValueStream(VS02_3, "<b>VS02-3</b>\ndefine & validate solution")
+AX_End()
+
+AX_RelTriggering(VS02_1, VS02_2)
+AX_RelTriggering(VS02_2, VS02_3)
+AX_RelAssociation(VS02_1, SV04)
+AX_RelAssociation(VS02_2, SV05)
+AX_RelAssociation(VS02_3, SV06)
+@enduml

@@ -1,0 +1,12 @@
+id: view-09-target-tp07
+kind: layered
+archimate: 09 Target IT Process & Service Map
+title: Target IT Process & Service Map — TP07 Operate & improve
+renderer: plantuml
+direction: TB
+elements: [C12, TP06, TP07, AS07]
+relations:
+  - {type: triggering, from: TP06, to: TP07}
+  - {type: realization, from: TP07, to: C12}
+  - {type: association, from: AS07, to: C12, label: supports}
+  - {type: serving, from: AS07, to: TP07}

@@ -1,0 +1,11 @@
+flowchart LR
+  subgraph L_application["Application"]
+    direction TB
+    AC04@{ shape: rect, label: "<b>AC04</b><br>AI Platform (logical)" }
+    AF12@{ shape: rounded, label: "<b>AF12</b><br>Agent execution &<br>evaluation" }
+    AS12@{ shape: rounded, label: "<b>AS12</b><br>Agent execution &<br>evaluation" }
+  end
+  AC04 -->|assignment| AF12
+  AF12 -.->|realization| AS12
+  class AC04,AF12,AS12 application
+  class L_application layer

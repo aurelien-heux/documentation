@@ -1,0 +1,50 @@
+flowchart TB
+  subgraph L_motivation["Motivation"]
+    direction LR
+    D01@{ shape: notch-rect, label: "<b>D01</b><br>Business agility" }
+    A01@{ shape: notch-rect, label: "<b>A01</b><br>Manual handovers, slow<br>feedback" }
+    G01@{ shape: notch-rect, label: "<b>G01</b><br>Accelerate IT delivery" }
+    O01@{ shape: notch-rect, label: "<b>O01</b><br>Reduced lead time" }
+    PG00@{ shape: notch-rect, label: "<b>PG00</b><br>Trusted business change<br>through a digital,<br>knowledge-driven, AI-<br>native lifecycle" }
+  end
+  subgraph L_strategy["Strategy"]
+    direction LR
+    S01@{ shape: rounded, label: "<b>S01</b><br>Digitalize IT workflows" }
+    C08@{ shape: rounded, label: "<b>C08</b><br>Software Engineering" }
+  end
+  subgraph L_business["Business"]
+    direction LR
+    TP04@{ shape: rounded, label: "<b>TP04</b><br>Build solution" }
+  end
+  subgraph L_application["Application"]
+    direction LR
+    AS04@{ shape: rounded, label: "<b>AS04</b><br>Code generation & change<br>preparation" }
+  end
+  subgraph L_implementation["Implementation & migration"]
+    direction LR
+    GAP06@{ shape: rect, label: "<b>GAP06</b><br>Engineering evolution" }
+    WP03@{ shape: rounded, label: "<b>WP03</b><br>Engineering integration" }
+  end
+  D01 ---|association| A01
+  A01 -.->|influence| G01
+  O01 -.->|realization| G01
+  S01 -.->|realization| G01
+  S01 ---|association| PG00
+  C08 -.->|realization| S01
+  TP04 -.->|realization| C08
+  AS04 ---|association: supports| C08
+  AS04 -->|serving| TP04
+  GAP06 ---|association| AS04
+  GAP06 ---|association| O01
+  WP03 ---|association| AS04
+  WP03 ---|association| GAP06
+  class D01,A01,G01,O01,PG00 motivation
+  class L_motivation layer
+  class S01,C08 strategy
+  class L_strategy layer
+  class TP04 business
+  class L_business layer
+  class AS04 application
+  class L_application layer
+  class GAP06,WP03 implementation
+  class L_implementation layer

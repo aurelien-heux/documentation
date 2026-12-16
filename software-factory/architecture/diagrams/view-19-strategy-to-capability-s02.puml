@@ -1,0 +1,18 @@
+@startuml
+!include ../../../design-system/notation/theme/aitoolbox.puml
+hide stereotype
+title Strategy to Capability — S02 Establish knowledge-driven IT
+
+AX_Layer(L_strategy, "Strategy")
+  AX_CourseOfAction(S02, "<b>S02</b>\nEstablish knowledge-driven\nIT")
+  AX_CourseOfAction(S03, "<b>S03</b>\nTransition to AI-native IT")
+  AX_Capability(C02, "<b>C02</b>\nPortfolio Management")
+  AX_Capability(C03, "<b>C03</b>\nEnterprise Architecture")
+  AX_Capability(C04, "<b>C04</b>\nProduct Management")
+  AX_Capability(C13, "<b>C13</b>\nKnowledge Management")
+AX_End()
+
+AX_RelRealization(C03, S02)
+AX_RelRealization(C13, S02)
+AX_RelRealization(C13, S03)
+@enduml

@@ -1,0 +1,25 @@
+flowchart LR
+  subgraph L_motivation["Motivation"]
+    direction TB
+    ITST01@{ shape: notch-rect, label: "<b>ITST01</b><br>Business sponsors" }
+    ITST02@{ shape: notch-rect, label: "<b>ITST02</b><br>IT management" }
+    ITST03@{ shape: notch-rect, label: "<b>ITST03</b><br>IT delivery teams" }
+    ITST04@{ shape: notch-rect, label: "<b>ITST04</b><br>Architects" }
+    ITST05@{ shape: notch-rect, label: "<b>ITST05</b><br>Operations" }
+    D04@{ shape: notch-rect, label: "<b>D04</b><br>Quality expectations" }
+    A04@{ shape: notch-rect, label: "<b>A04</b><br>Inconsistent req-to-code<br>traceability" }
+    G04@{ shape: notch-rect, label: "<b>G04</b><br>Improve solution quality" }
+    O04@{ shape: notch-rect, label: "<b>O04</b><br>Reduced defects / rework" }
+    G00@{ shape: notch-rect, label: "<b>G00</b><br>Maximize sustainable<br>business value" }
+  end
+  ITST01 ---|association| D04
+  ITST02 ---|association| D04
+  ITST03 ---|association| D04
+  ITST04 ---|association| D04
+  ITST05 ---|association| D04
+  D04 ---|association| A04
+  A04 -.->|influence| G04
+  O04 -.->|realization| G04
+  G00 -->|aggregation| G04
+  class ITST01,ITST02,ITST03,ITST04,ITST05,D04,A04,G04,O04,G00 motivation
+  class L_motivation layer

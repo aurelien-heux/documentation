@@ -1,0 +1,15 @@
+@startuml
+!include ../../../design-system/notation/theme/aitoolbox.puml
+hide stereotype
+left to right direction
+title Stakeholder, requirement, goal — Application owner
+
+AX_Layer(L_motivation, "Motivation")
+  AX_Stakeholder(ST08, "<b>ST08</b>\nApplication owner")
+  AX_Requirement(R20, "<b>R20</b>\nOnboarding pipeline")
+  AX_Goal(G02, "<b>G02</b>\nIncrease IT efficiency")
+AX_End()
+
+AX_RelAssociation(ST08, R20)
+AX_RelInfluence(R20, G02)
+@enduml

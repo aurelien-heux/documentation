@@ -1,0 +1,15 @@
+flowchart TB
+  subgraph L_strategy["Strategy"]
+    direction LR
+    VS02@{ shape: rounded, label: "<b>VS02</b><br>Need to Solution" }
+    VS02_1@{ shape: rounded, label: "<b>VS02-1</b><br>Frame need" }
+    VS02_2@{ shape: rounded, label: "<b>VS02-2</b><br>assess impacts" }
+    VS02_3@{ shape: rounded, label: "<b>VS02-3</b><br>define & validate solution" }
+  end
+  VS02 -->|composition| VS02_1
+  VS02 -->|composition| VS02_2
+  VS02 -->|composition| VS02_3
+  VS02_1 ==>|triggering| VS02_2
+  VS02_2 ==>|triggering| VS02_3
+  class VS02,VS02_1,VS02_2,VS02_3 strategy
+  class L_strategy layer

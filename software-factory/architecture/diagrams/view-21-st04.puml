@@ -1,0 +1,15 @@
+@startuml
+!include ../../../design-system/notation/theme/aitoolbox.puml
+hide stereotype
+left to right direction
+title Stakeholder, requirement, goal — Tester / QA
+
+AX_Layer(L_motivation, "Motivation")
+  AX_Stakeholder(ST04, "<b>ST04</b>\nTester / QA")
+  AX_Requirement(R14, "<b>R14</b>\nPR gates")
+  AX_Goal(G05, "<b>G05</b>\nStrengthen risk management")
+AX_End()
+
+AX_RelAssociation(ST04, R14)
+AX_RelInfluence(R14, G05)
+@enduml

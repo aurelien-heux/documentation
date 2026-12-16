@@ -1,0 +1,35 @@
+@startuml
+!include ../../../design-system/notation/theme/aitoolbox.puml
+hide stereotype
+title IT Business Capability Map — L1 (proposed)
+
+AX_Layer(L_strategy, "Strategy")
+  AX_Group(GRP_1, "Strategic")
+  AX_Capability(C01, "<b>C01</b>\nIT Strategy & Governance")
+  AX_Capability(C02, "<b>C02</b>\nPortfolio Management")
+  AX_Capability(C03, "<b>C03</b>\nEnterprise Architecture")
+  AX_Capability(C04, "<b>C04</b>\nProduct Management")
+  AX_End()
+  AX_Group(GRP_2, "Core delivery & service")
+  AX_Capability(C05, "<b>C05</b>\nRequirements Management")
+  AX_Capability(C06, "<b>C06</b>\nSolution Architecture")
+  AX_Capability(C07, "<b>C07</b>\nDetailed Design")
+  AX_Capability(C08, "<b>C08</b>\nSoftware Engineering")
+  AX_Capability(C09, "<b>C09</b>\nQuality Assurance")
+  AX_Capability(C10, "<b>C10</b>\nRelease & Deployment")
+  AX_Capability(C11, "<b>C11</b>\nIT Service Management")
+  AX_Capability(C12, "<b>C12</b>\nIT Operations")
+  AX_End()
+  AX_Group(GRP_3, "Supporting")
+  AX_Capability(C13, "<b>C13</b>\nKnowledge Management")
+  AX_Capability(C14, "<b>C14</b>\nIT Risk & Compliance")
+  AX_Capability(C15, "<b>C15</b>\nCybersecurity Management")
+  AX_Capability(C16, "<b>C16</b>\nIT Financial Management")
+  AX_Capability(C17, "<b>C17</b>\nAsset & Configuration\nManagement")
+  AX_Capability(C18, "<b>C18</b>\nInfrastructure & Platform\nManagement")
+  AX_Capability(C19, "<b>C19</b>\nVendor Management")
+  AX_Capability(C20, "<b>C20</b>\nWorkforce & Skills\nManagement")
+  AX_End()
+AX_End()
+
+@enduml

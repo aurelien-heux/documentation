@@ -1,0 +1,10 @@
+id: view-11-ac04-ai-platform
+kind: layered
+archimate: 11 Logical Application Architecture
+title: Logical Application Architecture — AC04 AI Platform
+renderer: plantuml
+direction: LR
+elements: [AC04, AF12, AS12]
+relations:
+  - {type: assignment, from: AC04, to: AF12}
+  - {type: realization, from: AF12, to: AS12}

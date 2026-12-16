@@ -1,0 +1,112 @@
+flowchart LR
+  subgraph L_motivation["Motivation"]
+    direction TB
+    O01@{ shape: notch-rect, label: "<b>O01</b><br>Reduced lead time" }
+    O02@{ shape: notch-rect, label: "<b>O02</b><br>Reduced cost of change" }
+    O03@{ shape: notch-rect, label: "<b>O03</b><br>Architecture coverage" }
+    O04@{ shape: notch-rect, label: "<b>O04</b><br>Reduced defects / rework" }
+    O05@{ shape: notch-rect, label: "<b>O05</b><br>Traceability & evidence" }
+    O06@{ shape: notch-rect, label: "<b>O06</b><br>Employee experience" }
+    O07@{ shape: notch-rect, label: "<b>O07</b><br>% estate at target<br>maturity" }
+  end
+  subgraph L_application["Application"]
+    direction TB
+    AS01@{ shape: rounded, label: "<b>AS01</b><br>Contextual framing &<br>impact analysis" }
+    AS02@{ shape: rounded, label: "<b>AS02</b><br>Solution design assistance" }
+    AS03@{ shape: rounded, label: "<b>AS03</b><br>Detailed design generation<br>& validation" }
+    AS04@{ shape: rounded, label: "<b>AS04</b><br>Code generation & change<br>preparation" }
+    AS05@{ shape: rounded, label: "<b>AS05</b><br>Test & control automation" }
+    AS06@{ shape: rounded, label: "<b>AS06</b><br>Release & deployment<br>coordination" }
+    AS07@{ shape: rounded, label: "<b>AS07</b><br>Operational insight &<br>impact analysis" }
+    AS08@{ shape: rounded, label: "<b>AS08</b><br>Knowledge discovery &<br>ingestion" }
+    AS09@{ shape: rounded, label: "<b>AS09</b><br>Knowledge model &<br>lifecycle management" }
+    AS10@{ shape: rounded, label: "<b>AS10</b><br>Contextual knowledge<br>access" }
+    AS11@{ shape: rounded, label: "<b>AS11</b><br>Workflow execution &<br>integration" }
+    AS12@{ shape: rounded, label: "<b>AS12</b><br>Agent execution &<br>evaluation" }
+    AS13@{ shape: rounded, label: "<b>AS13</b><br>AI SDLC maturity scoring &<br>reporting" }
+  end
+  subgraph L_implementation["Implementation & migration"]
+    direction TB
+    GAP01@{ shape: rect, label: "<b>GAP01</b><br>Knowledge baseline" }
+    GAP02@{ shape: rect, label: "<b>GAP02</b><br>Context discontinuity" }
+    GAP03@{ shape: rect, label: "<b>GAP03</b><br>Delivery traceability" }
+    GAP04@{ shape: rect, label: "<b>GAP04</b><br>Governance evidence" }
+    GAP05@{ shape: rect, label: "<b>GAP05</b><br>Design workflow" }
+    GAP06@{ shape: rect, label: "<b>GAP06</b><br>Engineering evolution" }
+    GAP07@{ shape: rect, label: "<b>GAP07</b><br>Quality automation" }
+    GAP08@{ shape: rect, label: "<b>GAP08</b><br>Lifecycle coverage" }
+    GAP09@{ shape: rect, label: "<b>GAP09</b><br>Delivery maturity<br>unlockers (D2–D4)" }
+    GAP10@{ shape: rect, label: "<b>GAP10</b><br>Governance evidence &<br>policy-as-code (G3–G4)" }
+    GAP11@{ shape: rect, label: "<b>GAP11</b><br>Machine-retrievable<br>context & agent tooling<br>(C3–C4)" }
+    GAP12@{ shape: rect, label: "<b>GAP12</b><br>Machine-readable &<br>generative specification<br>(S3–S4)" }
+    GAP13@{ shape: rect, label: "<b>GAP13</b><br>No maturity measurement &<br>scoring service" }
+  end
+  AS08 ---|association| GAP01
+  AS09 ---|association| GAP01
+  AS10 ---|association| GAP01
+  GAP01 ---|association| O03
+  GAP01 ---|association| O05
+  AS03 ---|association| GAP02
+  AS04 ---|association| GAP02
+  AS10 ---|association| GAP02
+  GAP02 ---|association| O02
+  GAP02 ---|association| O04
+  AS01 ---|association| GAP03
+  AS02 ---|association| GAP03
+  AS03 ---|association| GAP03
+  AS04 ---|association| GAP03
+  AS05 ---|association| GAP03
+  AS11 ---|association| GAP03
+  GAP03 ---|association| O04
+  GAP03 ---|association| O05
+  AS05 ---|association| GAP04
+  AS11 ---|association| GAP04
+  AS12 ---|association| GAP04
+  GAP04 ---|association| O05
+  AS01 ---|association| GAP05
+  AS02 ---|association| GAP05
+  AS03 ---|association| GAP05
+  GAP05 ---|association| O01
+  GAP05 ---|association| O02
+  AS04 ---|association| GAP06
+  AS12 ---|association| GAP06
+  GAP06 ---|association| O01
+  GAP06 ---|association| O02
+  AS05 ---|association| GAP07
+  GAP07 ---|association| O04
+  GAP07 ---|association| O05
+  AS06 ---|association| GAP08
+  AS07 ---|association| GAP08
+  GAP08 ---|association| O01
+  GAP08 ---|association| O03
+  AS04 ---|association| GAP09
+  AS05 ---|association| GAP09
+  AS06 ---|association| GAP09
+  GAP09 ---|association| O01
+  GAP09 ---|association| O02
+  GAP09 ---|association| O04
+  AS05 ---|association| GAP10
+  AS11 ---|association| GAP10
+  AS12 ---|association| GAP10
+  GAP10 ---|association| O05
+  AS09 ---|association| GAP11
+  AS10 ---|association| GAP11
+  AS12 ---|association| GAP11
+  GAP11 ---|association| O02
+  GAP11 ---|association| O03
+  GAP11 ---|association| O04
+  AS01 ---|association| GAP12
+  AS02 ---|association| GAP12
+  GAP12 ---|association| O01
+  GAP12 ---|association| O02
+  GAP12 ---|association| O04
+  AS13 ---|association| GAP13
+  GAP13 ---|association| O03
+  GAP13 ---|association| O05
+  GAP13 ---|association| O07
+  class AS01,AS02,AS03,AS04,AS05,AS06,AS07,AS08,AS09,AS10,AS11,AS12,AS13 application
+  class L_application layer
+  class GAP01,GAP02,GAP03,GAP04,GAP05,GAP06,GAP07,GAP08,GAP09,GAP10,GAP11,GAP12,GAP13 implementation
+  class L_implementation layer
+  class O01,O02,O03,O04,O05,O06,O07 motivation
+  class L_motivation layer

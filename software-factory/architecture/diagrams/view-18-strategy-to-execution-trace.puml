@@ -1,0 +1,41 @@
+@startuml
+!include ../../../design-system/notation/theme/aitoolbox.puml
+hide stereotype
+title Strategy to Execution Trace
+
+AX_Layer(L_motivation, "Motivation")
+  AX_Driver(D01, "<b>D01</b>\nBusiness agility")
+  AX_Assessment(A01, "<b>A01</b>\nManual handovers, slow\nfeedback")
+  AX_Goal(G01, "<b>G01</b>\nAccelerate IT delivery")
+  AX_Outcome(O01, "<b>O01</b>\nReduced lead time")
+  AX_Goal(PG00, "<b>PG00</b>\nTrusted business change\nthrough a digital,\nknowledge-driven, AI-\nnative lifecycle")
+AX_End()
+AX_Layer(L_strategy, "Strategy")
+  AX_CourseOfAction(S01, "<b>S01</b>\nDigitalize IT workflows")
+  AX_Capability(C08, "<b>C08</b>\nSoftware Engineering")
+AX_End()
+AX_Layer(L_business, "Business")
+  AX_BusinessProcess(TP04, "<b>TP04</b>\nBuild solution")
+AX_End()
+AX_Layer(L_application, "Application")
+  AX_ApplicationService(AS04, "<b>AS04</b>\nCode generation & change\npreparation")
+AX_End()
+AX_Layer(L_implementation, "Implementation & migration")
+  AX_Gap(GAP06, "<b>GAP06</b>\nEngineering evolution")
+  AX_WorkPackage(WP03, "<b>WP03</b>\nEngineering integration")
+AX_End()
+
+AX_RelAssociation(D01, A01)
+AX_RelInfluence(A01, G01)
+AX_RelRealization(O01, G01)
+AX_RelRealization(S01, G01, "", "up")
+AX_RelAssociation(S01, PG00, "", "up")
+AX_RelRealization(C08, S01)
+AX_RelRealization(TP04, C08, "", "up")
+AX_RelAssociation(AS04, C08, "supports", "up")
+AX_RelServing(AS04, TP04, "", "up")
+AX_RelAssociation(GAP06, AS04, "", "up")
+AX_RelAssociation(GAP06, O01, "", "up")
+AX_RelAssociation(WP03, AS04, "", "up")
+AX_RelAssociation(WP03, GAP06)
+@enduml

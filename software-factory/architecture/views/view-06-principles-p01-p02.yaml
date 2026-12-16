@@ -1,0 +1,10 @@
+id: view-06-principles-p01-p02
+kind: layered
+archimate: 06 Software Factory Product Vision
+title: Product Vision — P01 Knowledge-driven, P02 End-to-end digitalization
+renderer: plantuml
+direction: LR
+elements: [P01, P02, PG00]
+relations:
+  - {type: influence, from: P01, to: PG00}
+  - {type: influence, from: P02, to: PG00}

@@ -1,0 +1,17 @@
+@startuml
+!include ../../../design-system/notation/theme/aitoolbox.puml
+hide stereotype
+left to right direction
+title Product Value Proposition — V07 IT Management
+
+AX_Layer(L_motivation, "Motivation")
+  AX_Stakeholder(ST07, "<b>ST07</b>\nIT Management")
+  AX_Value(V07, "<b>V07</b>\nVisibility into value,\nadoption and risks")
+  AX_Requirement(R07, "<b>R07</b>\nFlow/cost/control KPIs")
+  AX_Goal(G02, "<b>G02</b>\nIncrease IT efficiency")
+AX_End()
+
+AX_RelAssociation(ST07, V07)
+AX_RelAssociation(V07, R07)
+AX_RelInfluence(R07, G02)
+@enduml

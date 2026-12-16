@@ -1,0 +1,72 @@
+id: view-14-gap-analysis
+kind: layered
+archimate: 14 Gap Analysis
+title: Gap Analysis — gaps, services and outcomes
+renderer: plantuml
+direction: LR
+note: O06 is on the source view without a relation.
+elements: [AS01, AS02, AS03, AS04, AS05, AS06, AS07, AS08, AS09, AS10, AS11, AS12, AS13, GAP01, GAP02, GAP03, GAP04, GAP05, GAP06, GAP07, GAP08, GAP09, GAP10, GAP11, GAP12, GAP13, O01, O02, O03, O04, O05, O06, O07]
+relations:
+  - {type: association, from: AS08, to: GAP01}
+  - {type: association, from: AS09, to: GAP01}
+  - {type: association, from: AS10, to: GAP01}
+  - {type: association, from: GAP01, to: O03}
+  - {type: association, from: GAP01, to: O05}
+  - {type: association, from: AS03, to: GAP02}
+  - {type: association, from: AS04, to: GAP02}
+  - {type: association, from: AS10, to: GAP02}
+  - {type: association, from: GAP02, to: O02}
+  - {type: association, from: GAP02, to: O04}
+  - {type: association, from: AS01, to: GAP03}
+  - {type: association, from: AS02, to: GAP03}
+  - {type: association, from: AS03, to: GAP03}
+  - {type: association, from: AS04, to: GAP03}
+  - {type: association, from: AS05, to: GAP03}
+  - {type: association, from: AS11, to: GAP03}
+  - {type: association, from: GAP03, to: O04}
+  - {type: association, from: GAP03, to: O05}
+  - {type: association, from: AS05, to: GAP04}
+  - {type: association, from: AS11, to: GAP04}
+  - {type: association, from: AS12, to: GAP04}
+  - {type: association, from: GAP04, to: O05}
+  - {type: association, from: AS01, to: GAP05}
+  - {type: association, from: AS02, to: GAP05}
+  - {type: association, from: AS03, to: GAP05}
+  - {type: association, from: GAP05, to: O01}
+  - {type: association, from: GAP05, to: O02}
+  - {type: association, from: AS04, to: GAP06}
+  - {type: association, from: AS12, to: GAP06}
+  - {type: association, from: GAP06, to: O01}
+  - {type: association, from: GAP06, to: O02}
+  - {type: association, from: AS05, to: GAP07}
+  - {type: association, from: GAP07, to: O04}
+  - {type: association, from: GAP07, to: O05}
+  - {type: association, from: AS06, to: GAP08}
+  - {type: association, from: AS07, to: GAP08}
+  - {type: association, from: GAP08, to: O01}
+  - {type: association, from: GAP08, to: O03}
+  - {type: association, from: AS04, to: GAP09}
+  - {type: association, from: AS05, to: GAP09}
+  - {type: association, from: AS06, to: GAP09}
+  - {type: association, from: GAP09, to: O01}
+  - {type: association, from: GAP09, to: O02}
+  - {type: association, from: GAP09, to: O04}
+  - {type: association, from: AS05, to: GAP10}
+  - {type: association, from: AS11, to: GAP10}
+  - {type: association, from: AS12, to: GAP10}
+  - {type: association, from: GAP10, to: O05}
+  - {type: association, from: AS09, to: GAP11}
+  - {type: association, from: AS10, to: GAP11}
+  - {type: association, from: AS12, to: GAP11}
+  - {type: association, from: GAP11, to: O02}
+  - {type: association, from: GAP11, to: O03}
+  - {type: association, from: GAP11, to: O04}
+  - {type: association, from: AS01, to: GAP12}
+  - {type: association, from: AS02, to: GAP12}
+  - {type: association, from: GAP12, to: O01}
+  - {type: association, from: GAP12, to: O02}
+  - {type: association, from: GAP12, to: O04}
+  - {type: association, from: AS13, to: GAP13}
+  - {type: association, from: GAP13, to: O03}
+  - {type: association, from: GAP13, to: O05}
+  - {type: association, from: GAP13, to: O07}

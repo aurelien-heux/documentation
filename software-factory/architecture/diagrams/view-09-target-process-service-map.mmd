@@ -1,0 +1,52 @@
+flowchart LR
+  subgraph L_strategy["Strategy"]
+    direction TB
+    C05@{ shape: rounded, label: "<b>C05</b><br>Requirements Management" }
+    C06@{ shape: rounded, label: "<b>C06</b><br>Solution Architecture" }
+    C07@{ shape: rounded, label: "<b>C07</b><br>Detailed Design" }
+    C08@{ shape: rounded, label: "<b>C08</b><br>Software Engineering" }
+    C09@{ shape: rounded, label: "<b>C09</b><br>Quality Assurance" }
+  end
+  subgraph L_business["Business"]
+    direction TB
+    TP01@{ shape: rounded, label: "<b>TP01</b><br>Frame business need" }
+    TP02@{ shape: rounded, label: "<b>TP02</b><br>Define solution" }
+    TP03@{ shape: rounded, label: "<b>TP03</b><br>Detail solution" }
+    TP04@{ shape: rounded, label: "<b>TP04</b><br>Build solution" }
+    TP05@{ shape: rounded, label: "<b>TP05</b><br>Verify solution" }
+    TP06@{ shape: rounded, label: "<b>TP06</b><br>Deploy & release" }
+  end
+  subgraph L_application["Application"]
+    direction TB
+    AS01@{ shape: rounded, label: "<b>AS01</b><br>Contextual framing &<br>impact analysis" }
+    AS02@{ shape: rounded, label: "<b>AS02</b><br>Solution design assistance" }
+    AS03@{ shape: rounded, label: "<b>AS03</b><br>Detailed design generation<br>& validation" }
+    AS04@{ shape: rounded, label: "<b>AS04</b><br>Code generation & change<br>preparation" }
+    AS05@{ shape: rounded, label: "<b>AS05</b><br>Test & control automation" }
+  end
+  TP01 -.->|realization| C05
+  TP02 -.->|realization| C06
+  TP03 -.->|realization| C07
+  TP04 -.->|realization| C08
+  TP05 -.->|realization| C09
+  TP01 ==>|triggering| TP02
+  TP02 ==>|triggering| TP03
+  TP03 ==>|triggering| TP04
+  TP04 ==>|triggering| TP05
+  TP05 ==>|triggering| TP06
+  AS01 ---|association: supports| C05
+  AS01 -->|serving| TP01
+  AS02 ---|association: supports| C06
+  AS02 -->|serving| TP02
+  AS03 ---|association: supports| C07
+  AS03 -->|serving| TP03
+  AS04 ---|association: supports| C08
+  AS04 -->|serving| TP04
+  AS05 ---|association: supports| C09
+  AS05 -->|serving| TP05
+  class C05,C06,C07,C08,C09 strategy
+  class L_strategy layer
+  class TP01,TP02,TP03,TP04,TP05,TP06 business
+  class L_business layer
+  class AS01,AS02,AS03,AS04,AS05 application
+  class L_application layer

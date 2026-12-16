@@ -1,0 +1,27 @@
+id: view-02-strategy
+kind: layered
+archimate: 02 IT Transformation Strategy
+title: IT Transformation Strategy
+renderer: plantuml
+direction: TB
+elements: [S01, S02, S03, S04, S05, G01, G02, G03, G04, G05, G06, G07]
+relations:
+  - {type: realization, from: S01, to: G01}
+  - {type: realization, from: S01, to: G02}
+  - {type: realization, from: S01, to: G05}
+  - {type: realization, from: S02, to: G03}
+  - {type: realization, from: S02, to: G04}
+  - {type: realization, from: S02, to: G05}
+  - {type: realization, from: S03, to: G01}
+  - {type: realization, from: S03, to: G02}
+  - {type: realization, from: S03, to: G06}
+  - {type: realization, from: S04, to: G01}
+  - {type: realization, from: S04, to: G02}
+  - {type: realization, from: S04, to: G04}
+  - {type: realization, from: S05, to: G04}
+  - {type: realization, from: S05, to: G05}
+  - {type: association, from: S01, to: G07}
+  - {type: association, from: S02, to: G07}
+  - {type: association, from: S03, to: G07}
+  - {type: association, from: S04, to: G07}
+  - {type: association, from: S05, to: G07}

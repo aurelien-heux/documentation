@@ -1,0 +1,15 @@
+@startuml
+!include ../../../design-system/notation/theme/aitoolbox.puml
+hide stereotype
+left to right direction
+title Logical Application Architecture — AC03 Workflow & Integration Platform
+
+AX_Layer(L_application, "Application")
+  AX_ApplicationComponent(AC03, "<b>AC03</b>\nWorkflow & Integration\nPlatform (logical)")
+  AX_ApplicationFunction(AF11, "<b>AF11</b>\nWorkflow execution &\nintegration")
+  AX_ApplicationService(AS11, "<b>AS11</b>\nWorkflow execution &\nintegration")
+AX_End()
+
+AX_RelAssignment(AC03, AF11)
+AX_RelRealization(AF11, AS11)
+@enduml

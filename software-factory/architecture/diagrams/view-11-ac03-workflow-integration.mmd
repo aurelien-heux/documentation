@@ -1,0 +1,11 @@
+flowchart LR
+  subgraph L_application["Application"]
+    direction TB
+    AC03@{ shape: rect, label: "<b>AC03</b><br>Workflow & Integration<br>Platform (logical)" }
+    AF11@{ shape: rounded, label: "<b>AF11</b><br>Workflow execution &<br>integration" }
+    AS11@{ shape: rounded, label: "<b>AS11</b><br>Workflow execution &<br>integration" }
+  end
+  AC03 -->|assignment| AF11
+  AF11 -.->|realization| AS11
+  class AC03,AF11,AS11 application
+  class L_application layer

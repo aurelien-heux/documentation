@@ -1,0 +1,35 @@
+flowchart TB
+  subgraph L_strategy["Strategy"]
+    direction LR
+    subgraph GRP_1["Strategic"]
+    C01@{ shape: rounded, label: "<b>C01</b><br>IT Strategy & Governance" }
+    C02@{ shape: rounded, label: "<b>C02</b><br>Portfolio Management" }
+    C03@{ shape: rounded, label: "<b>C03</b><br>Enterprise Architecture" }
+    C04@{ shape: rounded, label: "<b>C04</b><br>Product Management" }
+    end
+    subgraph GRP_2["Core delivery & service"]
+    C05@{ shape: rounded, label: "<b>C05</b><br>Requirements Management" }
+    C06@{ shape: rounded, label: "<b>C06</b><br>Solution Architecture" }
+    C07@{ shape: rounded, label: "<b>C07</b><br>Detailed Design" }
+    C08@{ shape: rounded, label: "<b>C08</b><br>Software Engineering" }
+    C09@{ shape: rounded, label: "<b>C09</b><br>Quality Assurance" }
+    C10@{ shape: rounded, label: "<b>C10</b><br>Release & Deployment" }
+    C11@{ shape: rounded, label: "<b>C11</b><br>IT Service Management" }
+    C12@{ shape: rounded, label: "<b>C12</b><br>IT Operations" }
+    end
+    subgraph GRP_3["Supporting"]
+    C13@{ shape: rounded, label: "<b>C13</b><br>Knowledge Management" }
+    C14@{ shape: rounded, label: "<b>C14</b><br>IT Risk & Compliance" }
+    C15@{ shape: rounded, label: "<b>C15</b><br>Cybersecurity Management" }
+    C16@{ shape: rounded, label: "<b>C16</b><br>IT Financial Management" }
+    C17@{ shape: rounded, label: "<b>C17</b><br>Asset & Configuration<br>Management" }
+    C18@{ shape: rounded, label: "<b>C18</b><br>Infrastructure & Platform<br>Management" }
+    C19@{ shape: rounded, label: "<b>C19</b><br>Vendor Management" }
+    C20@{ shape: rounded, label: "<b>C20</b><br>Workforce & Skills<br>Management" }
+    end
+  end
+  class C01,C02,C03,C04,C05,C06,C07,C08,C09,C10,C11,C12,C13,C14,C15,C16,C17,C18,C19,C20 strategy
+  class L_strategy layer
+  class GRP_1 grouping
+  class GRP_2 grouping
+  class GRP_3 grouping

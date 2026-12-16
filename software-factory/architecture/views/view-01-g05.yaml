@@ -1,0 +1,17 @@
+id: view-01-g05
+kind: layered
+archimate: 01 IT Motivation
+title: IT Motivation — G05 Strengthen risk management
+renderer: plantuml
+direction: LR
+elements: [ITST02, ITST05, ITST06, D05, A05, A11, G05, O05, G00]
+relations:
+  - {type: association, from: ITST02, to: D05}
+  - {type: association, from: ITST05, to: D05}
+  - {type: association, from: ITST06, to: D05}
+  - {type: association, from: D05, to: A05}
+  - {type: influence, from: A05, to: G05}
+  - {type: association, from: D05, to: A11}
+  - {type: influence, from: A11, to: G05}
+  - {type: realization, from: O05, to: G05}
+  - {type: aggregation, from: G00, to: G05}

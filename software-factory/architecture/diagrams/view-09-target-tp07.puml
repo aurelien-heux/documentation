@@ -1,0 +1,21 @@
+@startuml
+!include ../../../design-system/notation/theme/aitoolbox.puml
+hide stereotype
+title Target IT Process & Service Map — TP07 Operate & improve
+
+AX_Layer(L_strategy, "Strategy")
+  AX_Capability(C12, "<b>C12</b>\nIT Operations")
+AX_End()
+AX_Layer(L_business, "Business")
+  AX_BusinessProcess(TP06, "<b>TP06</b>\nDeploy & release")
+  AX_BusinessProcess(TP07, "<b>TP07</b>\nOperate & improve")
+AX_End()
+AX_Layer(L_application, "Application")
+  AX_ApplicationService(AS07, "<b>AS07</b>\nOperational insight &\nimpact analysis")
+AX_End()
+
+AX_RelTriggering(TP06, TP07)
+AX_RelRealization(TP07, C12, "", "up")
+AX_RelAssociation(AS07, C12, "supports", "up")
+AX_RelServing(AS07, TP07, "", "up")
+@enduml

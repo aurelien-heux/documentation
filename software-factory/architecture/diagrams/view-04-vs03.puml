@@ -1,0 +1,21 @@
+@startuml
+!include ../../../design-system/notation/theme/aitoolbox.puml
+hide stereotype
+title IT Value Streams — VS03 Solution to Production
+
+AX_Layer(L_strategy, "Strategy")
+  AX_ValueStream(VS03, "<b>VS03</b>\nSolution to Production")
+  AX_ValueStream(VS03_1, "<b>VS03-1</b>\nDetail design")
+  AX_ValueStream(VS03_2, "<b>VS03-2</b>\nbuild")
+  AX_ValueStream(VS03_3, "<b>VS03-3</b>\nverify")
+  AX_ValueStream(VS03_4, "<b>VS03-4</b>\ndeploy & release")
+AX_End()
+
+AX_RelComposition(VS03, VS03_1)
+AX_RelComposition(VS03, VS03_2)
+AX_RelComposition(VS03, VS03_3)
+AX_RelComposition(VS03, VS03_4)
+AX_RelTriggering(VS03_1, VS03_2)
+AX_RelTriggering(VS03_2, VS03_3)
+AX_RelTriggering(VS03_3, VS03_4)
+@enduml

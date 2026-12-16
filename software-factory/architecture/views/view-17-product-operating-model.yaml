@@ -1,0 +1,9 @@
+id: view-17-product-operating-model
+kind: layered
+archimate: 17 Product Operating Model
+title: Product Operating Model — governance roles
+renderer: plantuml
+direction: TB
+note: The source view holds the seven roles without relations; the decisions are in the RACI matrix.
+elements: [GR01, GR02, GR03, GR04, GR05, GR06, GR07]
+relations: []

@@ -1,0 +1,35 @@
+flowchart LR
+  subgraph L_application["Application"]
+    direction TB
+    AC01@{ shape: rect, label: "<b>AC01</b><br>Software Factory (logical<br>application)" }
+    AF01@{ shape: rounded, label: "<b>AF01</b><br>Contextual framing &<br>impact analysis" }
+    AF02@{ shape: rounded, label: "<b>AF02</b><br>Solution design" }
+    AF03@{ shape: rounded, label: "<b>AF03</b><br>Detailed design generation<br>& validation" }
+    AF04@{ shape: rounded, label: "<b>AF04</b><br>Code generation & change<br>preparation" }
+    AF05@{ shape: rounded, label: "<b>AF05</b><br>Test & control automation" }
+    AF06@{ shape: rounded, label: "<b>AF06</b><br>Release & deployment" }
+    AF07@{ shape: rounded, label: "<b>AF07</b><br>Operational insight &<br>impact analysis" }
+    AS01@{ shape: rounded, label: "<b>AS01</b><br>Contextual framing &<br>impact analysis" }
+    AS02@{ shape: rounded, label: "<b>AS02</b><br>Solution design assistance" }
+    AS03@{ shape: rounded, label: "<b>AS03</b><br>Detailed design generation<br>& validation" }
+    AS04@{ shape: rounded, label: "<b>AS04</b><br>Code generation & change<br>preparation" }
+    AS05@{ shape: rounded, label: "<b>AS05</b><br>Test & control automation" }
+    AS06@{ shape: rounded, label: "<b>AS06</b><br>Release & deployment<br>coordination" }
+    AS07@{ shape: rounded, label: "<b>AS07</b><br>Operational insight &<br>impact analysis" }
+  end
+  AC01 -->|assignment| AF01
+  AC01 -->|assignment| AF02
+  AC01 -->|assignment| AF03
+  AC01 -->|assignment| AF04
+  AC01 -->|assignment| AF05
+  AC01 -->|assignment| AF06
+  AC01 -->|assignment| AF07
+  AF01 -.->|realization| AS01
+  AF02 -.->|realization| AS02
+  AF03 -.->|realization| AS03
+  AF04 -.->|realization| AS04
+  AF05 -.->|realization| AS05
+  AF06 -.->|realization| AS06
+  AF07 -.->|realization| AS07
+  class AC01,AF01,AF02,AF03,AF04,AF05,AF06,AF07,AS01,AS02,AS03,AS04,AS05,AS06,AS07 application
+  class L_application layer

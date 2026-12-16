@@ -1,0 +1,18 @@
+flowchart TB
+  subgraph L_strategy["Strategy"]
+    direction LR
+    VS03@{ shape: rounded, label: "<b>VS03</b><br>Solution to Production" }
+    VS03_1@{ shape: rounded, label: "<b>VS03-1</b><br>Detail design" }
+    VS03_2@{ shape: rounded, label: "<b>VS03-2</b><br>build" }
+    VS03_3@{ shape: rounded, label: "<b>VS03-3</b><br>verify" }
+    VS03_4@{ shape: rounded, label: "<b>VS03-4</b><br>deploy & release" }
+  end
+  VS03 -->|composition| VS03_1
+  VS03 -->|composition| VS03_2
+  VS03 -->|composition| VS03_3
+  VS03 -->|composition| VS03_4
+  VS03_1 ==>|triggering| VS03_2
+  VS03_2 ==>|triggering| VS03_3
+  VS03_3 ==>|triggering| VS03_4
+  class VS03,VS03_1,VS03_2,VS03_3,VS03_4 strategy
+  class L_strategy layer

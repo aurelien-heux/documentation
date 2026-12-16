@@ -1,0 +1,33 @@
+@startuml
+!include ../../../design-system/notation/theme/aitoolbox.puml
+hide stereotype
+left to right direction
+title Product Vision — product goals PG01 to PG04 and IT outcomes
+
+AX_Layer(L_motivation, "Motivation")
+  AX_Goal(PG00, "<b>PG00</b>\nTrusted business change\nthrough a digital,\nknowledge-driven, AI-\nnative lifecycle")
+  AX_Goal(PG01, "<b>PG01</b>\nDeliver connected IT\nworkflows")
+  AX_Goal(PG02, "<b>PG02</b>\nProvide trustworthy,\nactionable knowledge")
+  AX_Goal(PG03, "<b>PG03</b>\nEnable contextualized\nagentic execution")
+  AX_Goal(PG04, "<b>PG04</b>\nProvide verifiable,\ncontrolled delivery")
+  AX_Outcome(O01, "<b>O01</b>\nReduced lead time")
+  AX_Outcome(O02, "<b>O02</b>\nReduced cost of change")
+  AX_Outcome(O03, "<b>O03</b>\nArchitecture coverage")
+  AX_Outcome(O04, "<b>O04</b>\nReduced defects / rework")
+  AX_Outcome(O05, "<b>O05</b>\nTraceability & evidence")
+AX_End()
+
+AX_RelAggregation(PG00, PG01)
+AX_RelAggregation(PG00, PG02)
+AX_RelAggregation(PG00, PG03)
+AX_RelAggregation(PG00, PG04)
+AX_RelInfluence(PG01, O01)
+AX_RelInfluence(PG01, O02)
+AX_RelInfluence(PG02, O03)
+AX_RelInfluence(PG02, O05)
+AX_RelInfluence(PG03, O01)
+AX_RelInfluence(PG03, O02)
+AX_RelInfluence(PG03, O04)
+AX_RelInfluence(PG04, O04)
+AX_RelInfluence(PG04, O05)
+@enduml

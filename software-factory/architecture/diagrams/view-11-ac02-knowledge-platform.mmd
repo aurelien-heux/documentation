@@ -1,0 +1,21 @@
+flowchart LR
+  subgraph L_application["Application"]
+    direction TB
+    AC02@{ shape: rect, label: "<b>AC02</b><br>Knowledge Platform<br>(logical)" }
+    AF08@{ shape: rounded, label: "<b>AF08</b><br>Knowledge discovery &<br>ingestion" }
+    AF09@{ shape: rounded, label: "<b>AF09</b><br>Knowledge model &<br>lifecycle management" }
+    AF10@{ shape: rounded, label: "<b>AF10</b><br>Contextual knowledge<br>access" }
+    AS08@{ shape: rounded, label: "<b>AS08</b><br>Knowledge discovery &<br>ingestion" }
+    AS09@{ shape: rounded, label: "<b>AS09</b><br>Knowledge model &<br>lifecycle management" }
+    AS10@{ shape: rounded, label: "<b>AS10</b><br>Contextual knowledge<br>access" }
+  end
+  AC02 -->|assignment| AF08
+  AC02 -->|assignment| AF09
+  AC02 -->|assignment| AF10
+  AF08 -.->|realization| AS08
+  AF08 -.->|flow| AF09
+  AF09 -.->|realization| AS09
+  AF09 -.->|flow| AF10
+  AF10 -.->|realization| AS10
+  class AC02,AF08,AF09,AF10,AS08,AS09,AS10 application
+  class L_application layer

@@ -1,0 +1,15 @@
+@startuml
+!include ../../../design-system/notation/theme/aitoolbox.puml
+hide stereotype
+left to right direction
+title Stakeholder, requirement, goal — Risk & Compliance
+
+AX_Layer(L_motivation, "Motivation")
+  AX_Stakeholder(ST06, "<b>ST06</b>\nRisk & Compliance")
+  AX_Requirement(R17, "<b>R17</b>\nIdentity/audit/kill-switch")
+  AX_Goal(G05, "<b>G05</b>\nStrengthen risk management")
+AX_End()
+
+AX_RelAssociation(ST06, R17)
+AX_RelInfluence(R17, G05)
+@enduml

@@ -1,0 +1,11 @@
+flowchart LR
+  subgraph L_motivation["Motivation"]
+    direction TB
+    P05@{ shape: notch-rect, label: "<b>P05</b><br>Trust by design" }
+    P06@{ shape: notch-rect, label: "<b>P06</b><br>Interoperability & reuse" }
+    PG00@{ shape: notch-rect, label: "<b>PG00</b><br>Trusted business change<br>through a digital,<br>knowledge-driven, AI-<br>native lifecycle" }
+  end
+  P05 -.->|influence| PG00
+  P06 -.->|influence| PG00
+  class P05,P06,PG00 motivation
+  class L_motivation layer

@@ -1,0 +1,39 @@
+@startuml
+!include ../../../design-system/notation/theme/aitoolbox.puml
+hide stereotype
+title Knowledge Discovery & Lifecycle
+
+AX_Layer(L_business, "Business")
+  AX_BusinessProcess(TP08, "<b>TP08</b>\nDiscover and ingest\nknowledge")
+  AX_BusinessProcess(TP09, "<b>TP09</b>\nReconcile and validate\nknowledge")
+  AX_BusinessProcess(TP10, "<b>TP10</b>\nRetrieve governed context")
+AX_End()
+AX_Layer(L_application, "Application")
+  AX_ApplicationService(AS08, "<b>AS08</b>\nKnowledge discovery &\ningestion")
+  AX_ApplicationService(AS09, "<b>AS09</b>\nKnowledge model &\nlifecycle management")
+  AX_ApplicationService(AS10, "<b>AS10</b>\nContextual knowledge\naccess")
+  AX_ApplicationFunction(AF08, "<b>AF08</b>\nKnowledge discovery &\ningestion")
+  AX_ApplicationFunction(AF09, "<b>AF09</b>\nKnowledge model &\nlifecycle management")
+  AX_ApplicationFunction(AF10, "<b>AF10</b>\nContextual knowledge\naccess")
+  AX_ApplicationComponent(KC01, "<b>KC01</b>\nKnowledge Base")
+  AX_DataObject(KO01, "<b>KO01</b>\nBusiness documentation")
+  AX_DataObject(KO02, "<b>KO02</b>\nSource code repositories")
+  AX_DataObject(KO03, "<b>KO03</b>\nArchitecture baseline")
+AX_End()
+
+AX_RelAssociation(KC01, KO03)
+AX_RelRealization(AF08, AS08)
+AX_RelAccess(AF08, KO01)
+AX_RelAccess(AF08, KO02)
+AX_RelFlow(AF08, AF09)
+AX_RelRealization(AF09, AS09)
+AX_RelAccess(AF09, KO03)
+AX_RelFlow(AF09, AF10)
+AX_RelRealization(AF10, AS10)
+AX_RelAccess(AF10, KO03)
+AX_RelServing(AS08, TP08, "", "up")
+AX_RelServing(AS09, TP09, "", "up")
+AX_RelServing(AS10, TP10, "", "up")
+AX_RelTriggering(TP08, TP09)
+AX_RelTriggering(TP09, TP10)
+@enduml

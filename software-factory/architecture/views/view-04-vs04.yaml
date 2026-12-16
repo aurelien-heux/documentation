@@ -1,0 +1,15 @@
+id: view-04-vs04
+kind: layered
+archimate: 04 IT Value Streams
+title: IT Value Streams — VS04 Request to Fulfillment
+renderer: plantuml
+direction: TB
+elements: [VS04, VS04-1, VS04-2, VS04-3, VS04-4]
+relations:
+  - {type: composition, from: VS04, to: VS04-1}
+  - {type: composition, from: VS04, to: VS04-2}
+  - {type: composition, from: VS04, to: VS04-3}
+  - {type: composition, from: VS04, to: VS04-4}
+  - {type: triggering, from: VS04-1, to: VS04-2}
+  - {type: triggering, from: VS04-2, to: VS04-3}
+  - {type: triggering, from: VS04-3, to: VS04-4}

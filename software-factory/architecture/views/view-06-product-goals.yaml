@@ -1,0 +1,21 @@
+id: view-06-product-goals
+kind: layered
+archimate: 06 Software Factory Product Vision
+title: Product Vision — product goals PG01 to PG04 and IT outcomes
+renderer: plantuml
+direction: LR
+elements: [PG00, PG01, PG02, PG03, PG04, O01, O02, O03, O04, O05]
+relations:
+  - {type: aggregation, from: PG00, to: PG01}
+  - {type: aggregation, from: PG00, to: PG02}
+  - {type: aggregation, from: PG00, to: PG03}
+  - {type: aggregation, from: PG00, to: PG04}
+  - {type: influence, from: PG01, to: O01}
+  - {type: influence, from: PG01, to: O02}
+  - {type: influence, from: PG02, to: O03}
+  - {type: influence, from: PG02, to: O05}
+  - {type: influence, from: PG03, to: O01}
+  - {type: influence, from: PG03, to: O02}
+  - {type: influence, from: PG03, to: O04}
+  - {type: influence, from: PG04, to: O04}
+  - {type: influence, from: PG04, to: O05}

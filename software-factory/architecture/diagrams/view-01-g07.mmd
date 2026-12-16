@@ -1,0 +1,18 @@
+flowchart LR
+  subgraph L_motivation["Motivation"]
+    direction TB
+    D07@{ shape: notch-rect, label: "<b>D07</b><br>AI SDLC maturity mandate" }
+    A07@{ shape: notch-rect, label: "<b>A07</b><br>No per-repo maturity<br>measurement" }
+    A13@{ shape: notch-rect, label: "<b>A13</b><br>Two unreconciled maturity<br>frameworks" }
+    G07@{ shape: notch-rect, label: "<b>G07</b><br>Measure and raise AI SDLC<br>maturity" }
+    O07@{ shape: notch-rect, label: "<b>O07</b><br>% estate at target<br>maturity" }
+    G00@{ shape: notch-rect, label: "<b>G00</b><br>Maximize sustainable<br>business value" }
+  end
+  D07 ---|association| A07
+  A07 -.->|influence| G07
+  D07 ---|association| A13
+  A13 -.->|influence| G07
+  O07 -.->|realization| G07
+  G00 -->|aggregation| G07
+  class D07,A07,A13,G07,O07,G00 motivation
+  class L_motivation layer

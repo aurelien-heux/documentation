@@ -1,0 +1,15 @@
+flowchart TB
+  subgraph L_strategy["Strategy"]
+    direction LR
+    S02@{ shape: rounded, label: "<b>S02</b><br>Establish knowledge-driven<br>IT" }
+    S03@{ shape: rounded, label: "<b>S03</b><br>Transition to AI-native IT" }
+    C02@{ shape: rounded, label: "<b>C02</b><br>Portfolio Management" }
+    C03@{ shape: rounded, label: "<b>C03</b><br>Enterprise Architecture" }
+    C04@{ shape: rounded, label: "<b>C04</b><br>Product Management" }
+    C13@{ shape: rounded, label: "<b>C13</b><br>Knowledge Management" }
+  end
+  C03 -.->|realization| S02
+  C13 -.->|realization| S02
+  C13 -.->|realization| S03
+  class S02,S03,C02,C03,C04,C13 strategy
+  class L_strategy layer

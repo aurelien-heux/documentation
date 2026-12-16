@@ -1,0 +1,10 @@
+id: view-06-product-goal-pg05
+kind: layered
+archimate: 06 Software Factory Product Vision
+title: Product Vision — PG05 Improve IT practitioner experience
+renderer: plantuml
+direction: LR
+elements: [PG00, PG05, O06]
+relations:
+  - {type: aggregation, from: PG00, to: PG05}
+  - {type: influence, from: PG05, to: O06}

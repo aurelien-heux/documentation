@@ -1,0 +1,15 @@
+@startuml
+!include ../../../design-system/notation/theme/aitoolbox.puml
+hide stereotype
+left to right direction
+title Product Vision — PG05 Improve IT practitioner experience
+
+AX_Layer(L_motivation, "Motivation")
+  AX_Goal(PG00, "<b>PG00</b>\nTrusted business change\nthrough a digital,\nknowledge-driven, AI-\nnative lifecycle")
+  AX_Goal(PG05, "<b>PG05</b>\nImprove IT practitioner\nexperience")
+  AX_Outcome(O06, "<b>O06</b>\nEmployee experience")
+AX_End()
+
+AX_RelAggregation(PG00, PG05)
+AX_RelInfluence(PG05, O06)
+@enduml

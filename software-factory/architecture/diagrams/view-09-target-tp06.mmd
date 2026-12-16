@@ -1,0 +1,22 @@
+flowchart TB
+  subgraph L_strategy["Strategy"]
+    direction LR
+    C10@{ shape: rounded, label: "<b>C10</b><br>Release & Deployment" }
+  end
+  subgraph L_business["Business"]
+    direction LR
+    TP06@{ shape: rounded, label: "<b>TP06</b><br>Deploy & release" }
+  end
+  subgraph L_application["Application"]
+    direction LR
+    AS06@{ shape: rounded, label: "<b>AS06</b><br>Release & deployment<br>coordination" }
+  end
+  TP06 -.->|realization| C10
+  AS06 ---|association: supports| C10
+  AS06 -->|serving| TP06
+  class C10 strategy
+  class L_strategy layer
+  class TP06 business
+  class L_business layer
+  class AS06 application
+  class L_application layer

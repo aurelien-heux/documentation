@@ -1,0 +1,15 @@
+@startuml
+!include ../../../design-system/notation/theme/aitoolbox.puml
+hide stereotype
+left to right direction
+title Stakeholder, requirement, goal — Factory team / agent eng.
+
+AX_Layer(L_motivation, "Motivation")
+  AX_Stakeholder(ST11, "<b>ST11</b>\nFactory team / agent eng.")
+  AX_Requirement(R19, "<b>R19</b>\nNo silent regression")
+  AX_Goal(G04, "<b>G04</b>\nImprove solution quality")
+AX_End()
+
+AX_RelAssociation(ST11, R19)
+AX_RelInfluence(R19, G04)
+@enduml

@@ -1,0 +1,15 @@
+id: view-stage-value-vs05
+kind: layered
+archimate: Value produced per stage
+title: Value produced per stage — VS05 Detect to Restore
+renderer: plantuml
+direction: LR
+elements: [VS05-1, VS05-2, VS05-3, VS05-4, SV15, SV16, SV17, SV18]
+relations:
+  - {type: triggering, from: VS05-1, to: VS05-2}
+  - {type: triggering, from: VS05-2, to: VS05-3}
+  - {type: triggering, from: VS05-3, to: VS05-4}
+  - {type: association, from: VS05-1, to: SV15}
+  - {type: association, from: VS05-2, to: SV16}
+  - {type: association, from: VS05-3, to: SV17}
+  - {type: association, from: VS05-4, to: SV18}

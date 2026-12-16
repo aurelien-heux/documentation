@@ -1,0 +1,23 @@
+@startuml
+!include ../../../design-system/notation/theme/aitoolbox.puml
+hide stereotype
+left to right direction
+title IT Motivation — G01 Accelerate IT delivery
+
+AX_Layer(L_motivation, "Motivation")
+  AX_Stakeholder(ITST01, "<b>ITST01</b>\nBusiness sponsors")
+  AX_Stakeholder(ITST02, "<b>ITST02</b>\nIT management")
+  AX_Driver(D01, "<b>D01</b>\nBusiness agility")
+  AX_Assessment(A01, "<b>A01</b>\nManual handovers, slow\nfeedback")
+  AX_Goal(G01, "<b>G01</b>\nAccelerate IT delivery")
+  AX_Outcome(O01, "<b>O01</b>\nReduced lead time")
+  AX_Goal(G00, "<b>G00</b>\nMaximize sustainable\nbusiness value")
+AX_End()
+
+AX_RelAssociation(ITST01, D01)
+AX_RelAssociation(ITST02, D01)
+AX_RelAssociation(D01, A01)
+AX_RelInfluence(A01, G01)
+AX_RelRealization(O01, G01)
+AX_RelAggregation(G00, G01)
+@enduml

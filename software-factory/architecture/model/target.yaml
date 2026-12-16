@@ -1,0 +1,55 @@
+# Software Factory blueprint — model elements: target
+# short: label used on diagrams when the name is long. detail: description from the catalogue.
+- {id: TP01, type: process, name: Frame business need}
+- {id: TP02, type: process, name: Define solution}
+- {id: TP03, type: process, name: Detail solution}
+- {id: TP04, type: process, name: Build solution}
+- {id: TP05, type: process, name: Verify solution}
+- {id: TP06, type: process, name: Deploy & release}
+- {id: TP07, type: process, name: Operate & improve}
+- {id: TP08, type: process, name: Discover and ingest knowledge}
+- {id: TP09, type: process, name: Reconcile and validate knowledge}
+- {id: TP10, type: process, name: Retrieve governed context}
+- {id: AS01, type: application-service, name: Contextual framing & impact analysis, detail: PO / BA — frame and assess need | Requirements Management}
+- {id: AS02, type: application-service, name: Solution design assistance, detail: Architect — define options / design | Solution Architecture}
+- {id: AS03, type: application-service, name: Detailed design generation & validation, detail: BA / designers — specify solution | Detailed Design}
+- {id: AS04, type: application-service, name: Code generation & change preparation, detail: Developers — build and review | Software Engineering}
+- {id: AS05, type: application-service, name: Test & control automation, detail: QA / control owners — verify | Quality Assurance; IT Risk & Compliance}
+- {id: AS06, type: application-service, name: Release & deployment coordination, detail: Release teams — coordinate rollout | Release & Deployment}
+- {id: AS07, type: application-service, name: Operational insight & impact analysis, detail: Operations — diagnose and improve | IT Operations}
+- {id: AS08, type: application-service, name: Knowledge discovery & ingestion, detail: Knowledge curators — extract existing knowledge | Knowledge Management}
+- {id: AS09, type: application-service, name: Knowledge model & lifecycle management, detail: 'Experts — reconcile, validate, version | Knowledge Management; Enterprise Architecture'}
+- {id: AS10, type: application-service, name: Contextual knowledge access, detail: Users and agents — retrieve governed context | Knowledge Management; cross-domain}
+- {id: AS11, type: application-service, name: Workflow execution & integration, detail: All lifecycle actors — orchestrate and connect | Cross-domain enablement}
+- {id: AS12, type: application-service, name: Agent execution & evaluation, detail: Domain teams — invoke and assess agents | Cross-domain enablement}
+- {id: AS13, type: application-service, name: AI SDLC maturity scoring & reporting, detail: Management — score and report maturity (O07) | Measurement & Control}
+- {id: AS14, type: application-service, name: Application onboarding & readiness governance, detail: Factory operations — onboard and ready an application | Factory Operating Model}
+- {id: AS15, type: application-service, name: Team scope migration & transition, detail: Factory operations — migrate a team's scope | Factory Operating Model}
+- {id: AS16, type: application-service, name: Agent governance & security controls, detail: Security / platform — govern agent identity and controls | Agent Governance}
+- {id: AS17, type: application-service, name: 'Value, cost & baseline measurement', detail: 'Management — measure value, cost and baseline (O01–O06) | Measurement & Control'}
+- {id: AS18, type: application-service, name: Cockpit & human-in-the-loop interaction, detail: All human roles — supervise via scoped cockpit | Human Interaction}
+- {id: AS19, type: application-service, name: Compliance & audit evidence reporting, detail: Compliance / audit — produce EU AI Act register and evidence | Measurement & Control}
+- {id: AF01, type: application-function, name: Contextual framing & impact analysis}
+- {id: AF02, type: application-function, name: Solution design}
+- {id: AF03, type: application-function, name: Detailed design generation & validation}
+- {id: AF04, type: application-function, name: Code generation & change preparation}
+- {id: AF05, type: application-function, name: Test & control automation}
+- {id: AF06, type: application-function, name: Release & deployment}
+- {id: AF07, type: application-function, name: Operational insight & impact analysis}
+- {id: AF08, type: application-function, name: Knowledge discovery & ingestion}
+- {id: AF09, type: application-function, name: Knowledge model & lifecycle management}
+- {id: AF10, type: application-function, name: Contextual knowledge access}
+- {id: AF11, type: application-function, name: Workflow execution & integration}
+- {id: AF12, type: application-function, name: Agent execution & evaluation}
+- {id: AF13, type: application-function, name: AI SDLC maturity scoring & reporting}
+- {id: AC01, type: application-component, name: Software Factory (logical application)}
+- {id: AC02, type: application-component, name: Knowledge Platform (logical)}
+- {id: AC03, type: application-component, name: Workflow & Integration Platform (logical)}
+- {id: AC04, type: application-component, name: AI Platform (logical)}
+- {id: KC01, type: application-component, name: Knowledge Base}
+- {id: KO01, type: data-object, name: Business documentation}
+- {id: KO02, type: data-object, name: Source code repositories}
+- {id: KO03, type: data-object, name: Architecture baseline}
+- {id: KO04, type: data-object, name: Validated detailed design}
+- {id: KO05, type: data-object, name: Review and test evidence}
+- {id: PRD, type: product, name: Software Factory}

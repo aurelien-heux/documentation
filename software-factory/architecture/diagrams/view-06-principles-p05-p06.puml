@@ -1,0 +1,15 @@
+@startuml
+!include ../../../design-system/notation/theme/aitoolbox.puml
+hide stereotype
+left to right direction
+title Product Vision — P05 Trust by design, P06 Interoperability & reuse
+
+AX_Layer(L_motivation, "Motivation")
+  AX_Principle(P05, "<b>P05</b>\nTrust by design")
+  AX_Principle(P06, "<b>P06</b>\nInteroperability & reuse")
+  AX_Goal(PG00, "<b>PG00</b>\nTrusted business change\nthrough a digital,\nknowledge-driven, AI-\nnative lifecycle")
+AX_End()
+
+AX_RelInfluence(P05, PG00)
+AX_RelInfluence(P06, PG00)
+@enduml

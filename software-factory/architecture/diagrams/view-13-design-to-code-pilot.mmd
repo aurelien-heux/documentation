@@ -1,0 +1,34 @@
+flowchart TB
+  subgraph L_business["Business"]
+    direction LR
+    TP03@{ shape: rounded, label: "<b>TP03</b><br>Detail solution" }
+    TP04@{ shape: rounded, label: "<b>TP04</b><br>Build solution" }
+    TP05@{ shape: rounded, label: "<b>TP05</b><br>Verify solution" }
+  end
+  subgraph L_application["Application"]
+    direction LR
+    AS03@{ shape: rounded, label: "<b>AS03</b><br>Detailed design generation<br>& validation" }
+    AS04@{ shape: rounded, label: "<b>AS04</b><br>Code generation & change<br>preparation" }
+    AS05@{ shape: rounded, label: "<b>AS05</b><br>Test & control automation" }
+    AF03@{ shape: rounded, label: "<b>AF03</b><br>Detailed design generation<br>& validation" }
+    AF04@{ shape: rounded, label: "<b>AF04</b><br>Code generation & change<br>preparation" }
+    AF05@{ shape: rounded, label: "<b>AF05</b><br>Test & control automation" }
+    KO03@{ shape: div-rect, label: "<b>KO03</b><br>Architecture baseline" }
+    KO04@{ shape: div-rect, label: "<b>KO04</b><br>Validated detailed design" }
+    KO05@{ shape: div-rect, label: "<b>KO05</b><br>Review and test evidence" }
+  end
+  AF03 -.->|realization| AS03
+  AF03 -.->|access| KO04
+  AF04 -.->|realization| AS04
+  AF04 -.->|access| KO04
+  AF05 -.->|realization| AS05
+  AF05 -.->|access| KO05
+  AS03 -->|serving| TP03
+  AS04 -->|serving| TP04
+  AS05 -->|serving| TP05
+  TP03 ==>|triggering| TP04
+  TP04 ==>|triggering| TP05
+  class TP03,TP04,TP05 business
+  class L_business layer
+  class AS03,AS04,AS05,AF03,AF04,AF05,KO03,KO04,KO05 application
+  class L_application layer

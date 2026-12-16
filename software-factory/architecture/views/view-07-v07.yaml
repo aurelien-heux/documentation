@@ -1,0 +1,11 @@
+id: view-07-v07
+kind: layered
+archimate: 07 Product Value Proposition
+title: Product Value Proposition — V07 IT Management
+renderer: plantuml
+direction: LR
+elements: [ST07, V07, R07, G02]
+relations:
+  - {type: association, from: ST07, to: V07}
+  - {type: association, from: V07, to: R07}
+  - {type: influence, from: R07, to: G02}

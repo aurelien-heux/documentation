@@ -1,0 +1,15 @@
+@startuml
+!include ../../../design-system/notation/theme/aitoolbox.puml
+hide stereotype
+left to right direction
+title Product Vision — P03 AI-native by design, P04 Human-centric & accountable
+
+AX_Layer(L_motivation, "Motivation")
+  AX_Principle(P03, "<b>P03</b>\nAI-native by design")
+  AX_Principle(P04, "<b>P04</b>\nHuman-centric &\naccountable")
+  AX_Goal(PG00, "<b>PG00</b>\nTrusted business change\nthrough a digital,\nknowledge-driven, AI-\nnative lifecycle")
+AX_End()
+
+AX_RelInfluence(P03, PG00)
+AX_RelInfluence(P04, PG00)
+@enduml

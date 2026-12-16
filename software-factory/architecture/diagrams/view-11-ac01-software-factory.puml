@@ -1,0 +1,39 @@
+@startuml
+!include ../../../design-system/notation/theme/aitoolbox.puml
+hide stereotype
+left to right direction
+title Logical Application Architecture — AC01 Software Factory
+
+AX_Layer(L_application, "Application")
+  AX_ApplicationComponent(AC01, "<b>AC01</b>\nSoftware Factory (logical\napplication)")
+  AX_ApplicationFunction(AF01, "<b>AF01</b>\nContextual framing &\nimpact analysis")
+  AX_ApplicationFunction(AF02, "<b>AF02</b>\nSolution design")
+  AX_ApplicationFunction(AF03, "<b>AF03</b>\nDetailed design generation\n& validation")
+  AX_ApplicationFunction(AF04, "<b>AF04</b>\nCode generation & change\npreparation")
+  AX_ApplicationFunction(AF05, "<b>AF05</b>\nTest & control automation")
+  AX_ApplicationFunction(AF06, "<b>AF06</b>\nRelease & deployment")
+  AX_ApplicationFunction(AF07, "<b>AF07</b>\nOperational insight &\nimpact analysis")
+  AX_ApplicationService(AS01, "<b>AS01</b>\nContextual framing &\nimpact analysis")
+  AX_ApplicationService(AS02, "<b>AS02</b>\nSolution design assistance")
+  AX_ApplicationService(AS03, "<b>AS03</b>\nDetailed design generation\n& validation")
+  AX_ApplicationService(AS04, "<b>AS04</b>\nCode generation & change\npreparation")
+  AX_ApplicationService(AS05, "<b>AS05</b>\nTest & control automation")
+  AX_ApplicationService(AS06, "<b>AS06</b>\nRelease & deployment\ncoordination")
+  AX_ApplicationService(AS07, "<b>AS07</b>\nOperational insight &\nimpact analysis")
+AX_End()
+
+AX_RelAssignment(AC01, AF01)
+AX_RelAssignment(AC01, AF02)
+AX_RelAssignment(AC01, AF03)
+AX_RelAssignment(AC01, AF04)
+AX_RelAssignment(AC01, AF05)
+AX_RelAssignment(AC01, AF06)
+AX_RelAssignment(AC01, AF07)
+AX_RelRealization(AF01, AS01)
+AX_RelRealization(AF02, AS02)
+AX_RelRealization(AF03, AS03)
+AX_RelRealization(AF04, AS04)
+AX_RelRealization(AF05, AS05)
+AX_RelRealization(AF06, AS06)
+AX_RelRealization(AF07, AS07)
+@enduml

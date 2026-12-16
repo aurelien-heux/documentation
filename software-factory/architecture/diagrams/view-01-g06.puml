@@ -1,0 +1,26 @@
+@startuml
+!include ../../../design-system/notation/theme/aitoolbox.puml
+hide stereotype
+left to right direction
+title IT Motivation — G06 Empower IT teams
+
+AX_Layer(L_motivation, "Motivation")
+  AX_Stakeholder(ITST02, "<b>ITST02</b>\nIT management")
+  AX_Stakeholder(ITST03, "<b>ITST03</b>\nIT delivery teams")
+  AX_Driver(D06, "<b>D06</b>\nSkills & work experience")
+  AX_Assessment(A06, "<b>A06</b>\nLow-value manual work")
+  AX_Assessment(A12, "<b>A12</b>\nNo role-transition path")
+  AX_Goal(G06, "<b>G06</b>\nEmpower IT teams")
+  AX_Outcome(O06, "<b>O06</b>\nEmployee experience")
+  AX_Goal(G00, "<b>G00</b>\nMaximize sustainable\nbusiness value")
+AX_End()
+
+AX_RelAssociation(ITST02, D06)
+AX_RelAssociation(ITST03, D06)
+AX_RelAssociation(D06, A06)
+AX_RelInfluence(A06, G06)
+AX_RelAssociation(D06, A12)
+AX_RelInfluence(A12, G06)
+AX_RelRealization(O06, G06)
+AX_RelAggregation(G00, G06)
+@enduml

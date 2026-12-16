@@ -1,0 +1,25 @@
+@startuml
+!include ../../../design-system/notation/theme/aitoolbox.puml
+hide stereotype
+left to right direction
+title Logical Application Architecture — AC02 Knowledge Platform
+
+AX_Layer(L_application, "Application")
+  AX_ApplicationComponent(AC02, "<b>AC02</b>\nKnowledge Platform\n(logical)")
+  AX_ApplicationFunction(AF08, "<b>AF08</b>\nKnowledge discovery &\ningestion")
+  AX_ApplicationFunction(AF09, "<b>AF09</b>\nKnowledge model &\nlifecycle management")
+  AX_ApplicationFunction(AF10, "<b>AF10</b>\nContextual knowledge\naccess")
+  AX_ApplicationService(AS08, "<b>AS08</b>\nKnowledge discovery &\ningestion")
+  AX_ApplicationService(AS09, "<b>AS09</b>\nKnowledge model &\nlifecycle management")
+  AX_ApplicationService(AS10, "<b>AS10</b>\nContextual knowledge\naccess")
+AX_End()
+
+AX_RelAssignment(AC02, AF08)
+AX_RelAssignment(AC02, AF09)
+AX_RelAssignment(AC02, AF10)
+AX_RelRealization(AF08, AS08)
+AX_RelFlow(AF08, AF09)
+AX_RelRealization(AF09, AS09)
+AX_RelFlow(AF09, AF10)
+AX_RelRealization(AF10, AS10)
+@enduml

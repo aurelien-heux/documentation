@@ -1,0 +1,28 @@
+id: view-09-target-process-service-map
+kind: layered
+archimate: 09 Target IT Process & Service Map
+title: Target IT Process & Service Map — TP01 to TP06
+renderer: plantuml
+direction: LR
+elements: [C05, C06, C07, C08, C09, TP01, TP02, TP03, TP04, TP05, TP06, AS01, AS02, AS03, AS04, AS05]
+relations:
+  - {type: realization, from: TP01, to: C05}
+  - {type: realization, from: TP02, to: C06}
+  - {type: realization, from: TP03, to: C07}
+  - {type: realization, from: TP04, to: C08}
+  - {type: realization, from: TP05, to: C09}
+  - {type: triggering, from: TP01, to: TP02}
+  - {type: triggering, from: TP02, to: TP03}
+  - {type: triggering, from: TP03, to: TP04}
+  - {type: triggering, from: TP04, to: TP05}
+  - {type: triggering, from: TP05, to: TP06}
+  - {type: association, from: AS01, to: C05, label: supports}
+  - {type: serving, from: AS01, to: TP01}
+  - {type: association, from: AS02, to: C06, label: supports}
+  - {type: serving, from: AS02, to: TP02}
+  - {type: association, from: AS03, to: C07, label: supports}
+  - {type: serving, from: AS03, to: TP03}
+  - {type: association, from: AS04, to: C08, label: supports}
+  - {type: serving, from: AS04, to: TP04}
+  - {type: association, from: AS05, to: C09, label: supports}
+  - {type: serving, from: AS05, to: TP05}
