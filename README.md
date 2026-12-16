@@ -44,7 +44,8 @@ reads tokens and brand files from `design-system/core` and `design-system/brand`
 
 ## History
 
-- 2026-12-16: added the cockpit mockup of the Software Factory (`software-factory/mockups/cockpit/`).
+- 2026-12-16: added the cockpit mockup of the Software Factory (`software-factory/mockups/cockpit/`), then restyled it
+  with the AIToolbox design system and shell (`software-factory/tooling/restyle-cockpit.py`).
 - 2026-12-16: added the product folder `software-factory/` (software factory and artifact versioning) as an empty
   skeleton.
 - 2026-12-14: reorganised by design system and by product. Moves: `packages/aitoolbox-ui` → `design-system/angular/ui`,
