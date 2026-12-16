@@ -1,4 +1,4 @@
-# Feature marks · Sweep, Docs, Environments, Catalog, Chatbot, Notifications
+# Feature marks · Sweep, Docs, Environments, Catalog, Factory, Chatbot, Notifications
 
 Marks for the AIToolbox features, separate from the product logo. One folder per feature, then `light/` and `dark/`, like the rest of the brand package. Open `index.html` for a live preview (with a button to play the once versions again).
 
@@ -22,6 +22,7 @@ Each mark comes in three versions — they are **different animations**, not the
 | **Docs** · documentation · shelf | 1.5 s: the books slide up onto the shelf in turn; the last lands upright, then leans | 3.0 s: the first two books lift in turn; the leaning one straightens and falls back |
 | **Environments** · environment management · promotion | 1.8 s: the path draws, each node pops as it is reached, the check draws on prod | 2.8 s: a release token travels dev → staging → prod; nodes pulse; the check redraws |
 | **Catalog** · skills, tools and MCP servers · library grid with a magnifier in the fourth cell | 1.6 s: the three tiles pop in turn, the magnifier drops into the fourth cell and settles | 3.2 s (browsing, searching): the magnifier visits each tile, which dims under it, then comes home |
+| **Factory** · software factory: build chain and artifact versions · conveyor with a checked package | 1.6 s: the belt pops, the rollers follow, the two packages ride in from the left, the check draws on the last one | 3.0 s (building): the rollers turn over in a chase, the small package nudges forward, the check redraws |
 | **Chatbot** · assistant · brace box `{ >_ }` | 1.4 s: the bubble pops out of its tail, the prompt fades in, the cursor blinks once | 2.8 s (typing): the prompt gives way to three bouncing dots, then comes back |
 | **Notifications** · notification centre · bell | 1.6 s: the bell drops in and swings to rest; the green unread dot pops last | 2.6 s (new notification): the bell rings, the clapper follows, then the dot pulses |
 
@@ -60,6 +61,8 @@ img.src = img.src.split('?')[0] + '?r=' + Date.now();   // play a "once" file ag
 ```
 
 ## Rules
+
+- **Factory (adopted 2026-12-16):** proposal B "Conveyor" of eight (`design-system/docs/factory-mark-proposals.png`), the mark of the Software Factory. The belt is the build chain (primary), the small package is work in progress (teal), the large one is the checked, versioned artifact that leaves the line (green, check knocked out in the surface colour). Chosen over the train and the factory building because it stays readable at 24 px. Built by `design-system/tooling/brand/build_factory_mark.py`. At 16 px the rollers merge with the belt: prefer 24 px and up.
 
 - **Catalog (adopted 2026-12-14):** chosen in the Catalog feature mark lab (option N of fifteen) because it reads at first sight as "look through what exists". The three tiles are the items (two in primary, one in teal), the green magnifier takes the cell of the fourth. Built by `design-system/tooling/brand/build_catalog_mark.py`. At 16 px the lens is one pixel wide (thinner and pixel-fitted rings were tried on 2026-12-14 and read worse): it holds, but prefer 24 px and up.
 
