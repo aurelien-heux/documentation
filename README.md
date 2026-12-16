@@ -44,6 +44,8 @@ reads tokens and brand files from `design-system/core` and `design-system/brand`
 
 ## History
 
+- 2026-12-16: Software Factory cockpit in React, slice 1 (`software-factory/mockups/cockpit-react/`); `StepTrack`,
+  `DataList` and `List` added to `@aitoolbox/react`.
 - 2026-12-16: Factory feature mark (`design-system/brand/feature-marks/factory/`, the conveyor), in the React and
   Angular packages and on the rail of the Software Factory cockpit.
 - 2026-12-16: added the cockpit mockup of the Software Factory (`software-factory/mockups/cockpit/`), then restyled it

@@ -18,7 +18,9 @@
     "components/StatusChip/README.md",
     "components/TextField/README.md",
     "tokens.css",
-    "components/Subheader/README.md"
+    "components/Subheader/README.md",
+    "components/StepTrack/README.md",
+    "components/DataList/README.md"
   ],
   "libraries": [],
   "components": [
@@ -86,6 +88,16 @@
       "name": "Subheader",
       "group": "Navigation",
       "summary": "The first row of a page under another one: back arrow named by where it goes, the page's title, one status, its context in body-small and its actions, in one row. Replaces back buttons on their own row."
+    },
+    {
+      "name": "StepTrack",
+      "group": "Progress",
+      "summary": "The steps of a piece of work, each done by an agent or by a person: agents are teal squares, people primary circles, a small check marks a person's approval, the current step has an outline. Full (tile and label per step, selectable) or compact (a strip for list rows)."
+    },
+    {
+      "name": "DataList",
+      "group": "Data display",
+      "summary": "Facts as label and value rows: label in on-surface-variant at the start, value at the end, a 1 px rule between rows. A description list, for the facts of a decision, the details of a rule or a report."
     }
   ],
   "assetGroups": [
