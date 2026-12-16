@@ -59,7 +59,7 @@ fm = lambda f: both('design-system/brand/feature-marks/' + f + '/%s/' + f + '.sv
 ico = lambda d: '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="%s" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>' % d
 dest = [('Sweep', fm('sweep'), 0), ('Envs', fm('environments'), 0), ('Docs', fm('docs'), 0), ('Catalog', fm('catalog'), 0),
         ('Community', ico('M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75'), 0),
-        ('Factory', ico('M2 20a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8l-7 5V8l-7 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2zM17 18h1M12 18h1M7 18h1'), 1)]
+        ('Factory', fm('factory'), 1)]
 rail = '<nav id="rail" aria-label="AIToolbox">' + ''.join('<button type="button"%s><span class="ri">%s</span><span>%s</span></button>' % (' aria-current="page"' if a else '', i, t) for t, i, a in dest) + '</nav>'
 
 # 3. the AIToolbox shell: header (logo, page context, Ask, user) and navigation rail

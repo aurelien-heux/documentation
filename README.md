@@ -44,6 +44,8 @@ reads tokens and brand files from `design-system/core` and `design-system/brand`
 
 ## History
 
+- 2026-12-16: Factory feature mark (`design-system/brand/feature-marks/factory/`, the conveyor), in the React and
+  Angular packages and on the rail of the Software Factory cockpit.
 - 2026-12-16: added the cockpit mockup of the Software Factory (`software-factory/mockups/cockpit/`), then restyled it
   with the AIToolbox design system and shell (`software-factory/tooling/restyle-cockpit.py`).
 - 2026-12-16: added the product folder `software-factory/` (software factory and artifact versioning) as an empty

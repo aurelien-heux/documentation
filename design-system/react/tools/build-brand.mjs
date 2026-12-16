@@ -54,7 +54,7 @@ for (const [name, file] of Object.entries({
 }
 
 const features = {};
-for (const f of ['sweep', 'environments', 'docs', 'catalog', 'architecture', 'chatbot', 'notifications']) {
+for (const f of ['sweep', 'environments', 'docs', 'catalog', 'factory', 'architecture', 'chatbot', 'notifications']) {
   features[f] = {};
   for (const theme of ['light', 'dark']) {
     const dir = resolve(repo, 'design-system/brand/feature-marks', f, theme);

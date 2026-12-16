@@ -132,6 +132,32 @@ export const FEATURE_SVG = {
    }
   }
  },
+ "factory": {
+  "light": {
+   "static": {
+    "viewBox": "0 0 64 64",
+    "cls": "fm-factory",
+    "body": "<rect class=\"fc-belt\" x=\"6\" y=\"41\" width=\"52\" height=\"15\" rx=\"7.5\" fill=\"none\" stroke=\"#39235F\" stroke-width=\"5\"/><circle class=\"fc-r1\" cx=\"16\" cy=\"48.5\" r=\"2.6\" fill=\"#39235F\"/><circle class=\"fc-r2\" cx=\"32\" cy=\"48.5\" r=\"2.6\" fill=\"#39235F\"/><circle class=\"fc-r3\" cx=\"48\" cy=\"48.5\" r=\"2.6\" fill=\"#39235F\"/><rect class=\"fc-b1\" x=\"9\" y=\"21\" width=\"14\" height=\"14\" rx=\"3.8\" fill=\"#278383\"/><g class=\"fc-b2\"><rect x=\"31\" y=\"11\" width=\"24\" height=\"24\" rx=\"5.5\" fill=\"#00A56B\"/><path class=\"fc-c\" d=\"M37.5 23.3l3.8 3.8 7.4-7.6\" pathLength=\"1\" fill=\"none\" stroke=\"#FDF8FD\" stroke-width=\"3.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g>"
+   },
+   "loop": {
+    "viewBox": "0 0 64 64",
+    "cls": "fm-factory loop",
+    "body": "<style>@keyframes fcr1loop{0%,6%{opacity:1}13%{opacity:.3}22%,100%{opacity:1}}\n@keyframes fcr2loop{0%,18%{opacity:1}25%{opacity:.3}34%,100%{opacity:1}}\n@keyframes fcr3loop{0%,30%{opacity:1}37%{opacity:.3}46%,100%{opacity:1}}\n@keyframes fcb1loop{0%,22%{transform:none}40%,52%{transform:translateX(4px)}70%,100%{transform:none}}\n@keyframes fccloop{0%,46%{stroke-dashoffset:0}56%,62%{stroke-dashoffset:1}84%,100%{stroke-dashoffset:0}}\n.fm-factory.loop .fc-r1{animation:fcr1loop 3s cubic-bezier(.2,0,0,1) infinite}\n.fm-factory.loop .fc-r2{animation:fcr2loop 3s cubic-bezier(.2,0,0,1) infinite}\n.fm-factory.loop .fc-r3{animation:fcr3loop 3s cubic-bezier(.2,0,0,1) infinite}\n.fm-factory.loop .fc-b1{animation:fcb1loop 3s cubic-bezier(.2,0,0,1) infinite}\n.fm-factory.loop .fc-c{stroke-dasharray:1;animation:fccloop 3s cubic-bezier(.2,0,0,1) infinite}\n@media (prefers-reduced-motion: reduce){.fm-factory.loop *{animation:none!important}}</style><rect class=\"fc-belt\" x=\"6\" y=\"41\" width=\"52\" height=\"15\" rx=\"7.5\" fill=\"none\" stroke=\"#39235F\" stroke-width=\"5\"/><circle class=\"fc-r1\" cx=\"16\" cy=\"48.5\" r=\"2.6\" fill=\"#39235F\"/><circle class=\"fc-r2\" cx=\"32\" cy=\"48.5\" r=\"2.6\" fill=\"#39235F\"/><circle class=\"fc-r3\" cx=\"48\" cy=\"48.5\" r=\"2.6\" fill=\"#39235F\"/><rect class=\"fc-b1\" x=\"9\" y=\"21\" width=\"14\" height=\"14\" rx=\"3.8\" fill=\"#278383\"/><g class=\"fc-b2\"><rect x=\"31\" y=\"11\" width=\"24\" height=\"24\" rx=\"5.5\" fill=\"#00A56B\"/><path class=\"fc-c\" d=\"M37.5 23.3l3.8 3.8 7.4-7.6\" pathLength=\"1\" fill=\"none\" stroke=\"#FDF8FD\" stroke-width=\"3.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g>"
+   }
+  },
+  "dark": {
+   "static": {
+    "viewBox": "0 0 64 64",
+    "cls": "fm-factory",
+    "body": "<rect class=\"fc-belt\" x=\"6\" y=\"41\" width=\"52\" height=\"15\" rx=\"7.5\" fill=\"none\" stroke=\"#A6A2F8\" stroke-width=\"5\"/><circle class=\"fc-r1\" cx=\"16\" cy=\"48.5\" r=\"2.6\" fill=\"#A6A2F8\"/><circle class=\"fc-r2\" cx=\"32\" cy=\"48.5\" r=\"2.6\" fill=\"#A6A2F8\"/><circle class=\"fc-r3\" cx=\"48\" cy=\"48.5\" r=\"2.6\" fill=\"#A6A2F8\"/><rect class=\"fc-b1\" x=\"9\" y=\"21\" width=\"14\" height=\"14\" rx=\"3.8\" fill=\"#80D5D4\"/><g class=\"fc-b2\"><rect x=\"31\" y=\"11\" width=\"24\" height=\"24\" rx=\"5.5\" fill=\"#00F29E\"/><path class=\"fc-c\" d=\"M37.5 23.3l3.8 3.8 7.4-7.6\" pathLength=\"1\" fill=\"none\" stroke=\"#14121E\" stroke-width=\"3.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g>"
+   },
+   "loop": {
+    "viewBox": "0 0 64 64",
+    "cls": "fm-factory loop",
+    "body": "<style>@keyframes fcr1loop{0%,6%{opacity:1}13%{opacity:.3}22%,100%{opacity:1}}\n@keyframes fcr2loop{0%,18%{opacity:1}25%{opacity:.3}34%,100%{opacity:1}}\n@keyframes fcr3loop{0%,30%{opacity:1}37%{opacity:.3}46%,100%{opacity:1}}\n@keyframes fcb1loop{0%,22%{transform:none}40%,52%{transform:translateX(4px)}70%,100%{transform:none}}\n@keyframes fccloop{0%,46%{stroke-dashoffset:0}56%,62%{stroke-dashoffset:1}84%,100%{stroke-dashoffset:0}}\n.fm-factory.loop .fc-r1{animation:fcr1loop 3s cubic-bezier(.2,0,0,1) infinite}\n.fm-factory.loop .fc-r2{animation:fcr2loop 3s cubic-bezier(.2,0,0,1) infinite}\n.fm-factory.loop .fc-r3{animation:fcr3loop 3s cubic-bezier(.2,0,0,1) infinite}\n.fm-factory.loop .fc-b1{animation:fcb1loop 3s cubic-bezier(.2,0,0,1) infinite}\n.fm-factory.loop .fc-c{stroke-dasharray:1;animation:fccloop 3s cubic-bezier(.2,0,0,1) infinite}\n@media (prefers-reduced-motion: reduce){.fm-factory.loop *{animation:none!important}}</style><rect class=\"fc-belt\" x=\"6\" y=\"41\" width=\"52\" height=\"15\" rx=\"7.5\" fill=\"none\" stroke=\"#A6A2F8\" stroke-width=\"5\"/><circle class=\"fc-r1\" cx=\"16\" cy=\"48.5\" r=\"2.6\" fill=\"#A6A2F8\"/><circle class=\"fc-r2\" cx=\"32\" cy=\"48.5\" r=\"2.6\" fill=\"#A6A2F8\"/><circle class=\"fc-r3\" cx=\"48\" cy=\"48.5\" r=\"2.6\" fill=\"#A6A2F8\"/><rect class=\"fc-b1\" x=\"9\" y=\"21\" width=\"14\" height=\"14\" rx=\"3.8\" fill=\"#80D5D4\"/><g class=\"fc-b2\"><rect x=\"31\" y=\"11\" width=\"24\" height=\"24\" rx=\"5.5\" fill=\"#00F29E\"/><path class=\"fc-c\" d=\"M37.5 23.3l3.8 3.8 7.4-7.6\" pathLength=\"1\" fill=\"none\" stroke=\"#14121E\" stroke-width=\"3.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g>"
+   }
+  }
+ },
  "architecture": {
   "light": {
    "static": {

@@ -37,8 +37,8 @@ The behaviour and the content of the mockup are unchanged.
 - **Type and shapes**: Toolbox Type for titles, labels and buttons (loaded from `design-system/core/fonts/`, so open the
   page from a checkout of this repository), Open Sans for text; buttons at 16 px, chips at 8 px, fields at 4 px.
 - **Shell**: the AIToolbox header (logo, page context, Ask, user) and the navigation rail, with Factory as one more
-  destination after Sweep, Envs, Docs, Catalog and Community. It has no feature mark yet, so it takes an outlined
-  icon. The sections of the cockpit are line tabs at the top of the page area, with the Domain and View as selectors.
+  destination after Sweep, Envs, Docs, Catalog and Community, with its feature mark (the conveyor, adopted
+  2026-12-16). The sections of the cockpit are line tabs at the top of the page area, with the Domain and View as selectors.
 - **Under 900 px**: the header keeps the menu button, the page context and Ask; the sections and the selectors are in
   the drawer. The rail is not shown.
 
