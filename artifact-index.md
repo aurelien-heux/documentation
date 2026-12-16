@@ -53,7 +53,7 @@ Snapshot taken 2026-11-13, updated 2026-11-14. On 2026-11-14 the design canvas w
 
 | Artifact | Type | Last update | Link |
 |---|---|---|---|
-| Software factory cockpit mockup (one screen per role: actions, programs and projects, domain items, wagons, KPIs, knowledge base, configuration, assistant; made-up data; shared by its author, source `software-factory/mockups/cockpit/index.html`) | Page | 2026-12-16 | https://claude.ai/artifact/1F9RyDMNK86xGg7GTr7e6D |
+| Software factory cockpit mockup (one screen per role: actions, programs and projects, domain items, wagons, KPIs, knowledge base, configuration, assistant; made-up data; shared by its author, with its own neutral styles; the repository holds its copy `software-factory/mockups/cockpit/original.html` and `index.html`, the same mockup in the AIToolbox design system and shell) | Page | 2026-12-16 | https://claude.ai/artifact/1F9RyDMNK86xGg7GTr7e6D |
 
 ## Git model and delivery
 
