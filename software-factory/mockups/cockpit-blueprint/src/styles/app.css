@@ -1,0 +1,3 @@
+/* Everything visual comes from the AIToolbox design system for React: tokens, type, theme and component rules. */
+@import "@aitoolbox/react/styles.css";
+@source "../";
