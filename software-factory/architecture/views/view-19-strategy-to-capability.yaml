@@ -1,0 +1,29 @@
+id: view-19-strategy-to-capability
+kind: layered
+archimate: 19 Strategy to Capability
+title: Strategy to Capability — S01, S03, S04, S05
+renderer: plantuml
+direction: LR
+note: C11 IT Service Management is on the source view without a relation.
+elements: [S01, S03, S04, S05, C01, C05, C06, C07, C08, C09, C10, C12, C14, C15, C18, C11]
+relations:
+  - {type: realization, from: C05, to: S01}
+  - {type: realization, from: C06, to: S01}
+  - {type: realization, from: C07, to: S01}
+  - {type: realization, from: C08, to: S01}
+  - {type: realization, from: C09, to: S01}
+  - {type: realization, from: C10, to: S01}
+  - {type: realization, from: C05, to: S03}
+  - {type: realization, from: C06, to: S03}
+  - {type: realization, from: C07, to: S03}
+  - {type: realization, from: C08, to: S03}
+  - {type: realization, from: C09, to: S03}
+  - {type: realization, from: C12, to: S03}
+  - {type: realization, from: C08, to: S04}
+  - {type: realization, from: C09, to: S04}
+  - {type: realization, from: C10, to: S04}
+  - {type: realization, from: C18, to: S04}
+  - {type: realization, from: C01, to: S05}
+  - {type: realization, from: C09, to: S05}
+  - {type: realization, from: C14, to: S05}
+  - {type: realization, from: C15, to: S05}

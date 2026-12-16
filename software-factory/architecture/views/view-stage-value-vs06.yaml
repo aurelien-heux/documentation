@@ -1,0 +1,15 @@
+id: view-stage-value-vs06
+kind: layered
+archimate: Value produced per stage
+title: Value produced per stage — VS06 Insight to Improvement
+renderer: plantuml
+direction: LR
+elements: [VS06-1, VS06-2, VS06-3, VS06-4, SV19, SV20, SV21, SV22]
+relations:
+  - {type: triggering, from: VS06-1, to: VS06-2}
+  - {type: triggering, from: VS06-2, to: VS06-3}
+  - {type: triggering, from: VS06-3, to: VS06-4}
+  - {type: association, from: VS06-1, to: SV19}
+  - {type: association, from: VS06-2, to: SV20}
+  - {type: association, from: VS06-3, to: SV21}
+  - {type: association, from: VS06-4, to: SV22}

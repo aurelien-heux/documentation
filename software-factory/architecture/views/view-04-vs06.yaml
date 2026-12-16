@@ -1,0 +1,15 @@
+id: view-04-vs06
+kind: layered
+archimate: 04 IT Value Streams
+title: IT Value Streams — VS06 Insight to Improvement
+renderer: plantuml
+direction: TB
+elements: [VS06, VS06-1, VS06-2, VS06-3, VS06-4]
+relations:
+  - {type: composition, from: VS06, to: VS06-1}
+  - {type: composition, from: VS06, to: VS06-2}
+  - {type: composition, from: VS06, to: VS06-3}
+  - {type: composition, from: VS06, to: VS06-4}
+  - {type: triggering, from: VS06-1, to: VS06-2}
+  - {type: triggering, from: VS06-2, to: VS06-3}
+  - {type: triggering, from: VS06-3, to: VS06-4}

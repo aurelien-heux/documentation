@@ -53,6 +53,8 @@ Snapshot taken 2026-11-13, updated 2026-11-14. On 2026-11-14 the design canvas w
 
 | Artifact | Type | Last update | Link |
 |---|---|---|---|
+| Software Factory cockpit · from the blueprint (a new cockpit proposal designed from the blueprint, on `@aitoolbox/react` in the AIToolbox shell: My work, Changes from Frame to Release, Knowledge, Applications, Maturity, Value, Agents, Evidence; eleven roles; made-up data; source `software-factory/mockups/cockpit-blueprint/`) | Page | 2026-12-16 | https://claude.ai/artifact/UXePc7gvrpVp6KNQ49Z1GD |
+| Software Factory blueprint (Product Strategy & Architecture Blueprint, TOGAF, working draft V0.1: 13 sections and 67 ArchiMate views in the AIToolbox notation; source `software-factory/architecture/`) | Page | 2026-12-16 | https://claude.ai/artifact/XmrqxYUTm1FnZuPQcBWi2y |
 | Software factory cockpit mockup (one screen per role: actions, programs and projects, domain items, wagons, KPIs, knowledge base, configuration, assistant; made-up data; shared by its author, with its own neutral styles; the repository holds its copy `software-factory/mockups/cockpit/original.html` and `index.html`, the same mockup in the AIToolbox design system and shell) | Page | 2026-12-16 | https://claude.ai/artifact/1F9RyDMNK86xGg7GTr7e6D |
 
 ## Git model and delivery

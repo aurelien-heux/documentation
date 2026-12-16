@@ -1,0 +1,27 @@
+@startuml
+!include ../../../design-system/notation/theme/aitoolbox.puml
+hide stereotype
+left to right direction
+title Value produced per stage — VS04 Request to Fulfillment
+
+AX_Layer(L_motivation, "Motivation")
+  AX_Value(SV11, "<b>SV11</b>\nClear, routable service\nrequest")
+  AX_Value(SV12, "<b>SV12</b>\nEligible, approved request\nready to fulfil")
+  AX_Value(SV13, "<b>SV13</b>\nRequested service\ndelivered")
+  AX_Value(SV14, "<b>SV14</b>\nConfirmed, closed request;\nrequester satisfied")
+AX_End()
+AX_Layer(L_strategy, "Strategy")
+  AX_ValueStream(VS04_1, "<b>VS04-1</b>\nCapture")
+  AX_ValueStream(VS04_2, "<b>VS04-2</b>\nqualify")
+  AX_ValueStream(VS04_3, "<b>VS04-3</b>\nfulfill")
+  AX_ValueStream(VS04_4, "<b>VS04-4</b>\nconfirm")
+AX_End()
+
+AX_RelTriggering(VS04_1, VS04_2)
+AX_RelTriggering(VS04_2, VS04_3)
+AX_RelTriggering(VS04_3, VS04_4)
+AX_RelAssociation(VS04_1, SV11)
+AX_RelAssociation(VS04_2, SV12)
+AX_RelAssociation(VS04_3, SV13)
+AX_RelAssociation(VS04_4, SV14)
+@enduml

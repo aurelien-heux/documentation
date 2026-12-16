@@ -1,0 +1,20 @@
+id: view-13-design-to-code-pilot
+kind: layered
+archimate: 13 Design to Code Pilot
+title: Design to Code Pilot
+renderer: plantuml
+direction: TB
+note: KO03 Architecture baseline is on the source view without a relation.
+elements: [TP03, TP04, TP05, AS03, AS04, AS05, AF03, AF04, AF05, KO03, KO04, KO05]
+relations:
+  - {type: realization, from: AF03, to: AS03}
+  - {type: access, from: AF03, to: KO04}
+  - {type: realization, from: AF04, to: AS04}
+  - {type: access, from: AF04, to: KO04}
+  - {type: realization, from: AF05, to: AS05}
+  - {type: access, from: AF05, to: KO05}
+  - {type: serving, from: AS03, to: TP03}
+  - {type: serving, from: AS04, to: TP04}
+  - {type: serving, from: AS05, to: TP05}
+  - {type: triggering, from: TP03, to: TP04}
+  - {type: triggering, from: TP04, to: TP05}

@@ -1,0 +1,26 @@
+flowchart LR
+  subgraph L_motivation["Motivation"]
+    direction TB
+    SV11@{ shape: stadium, label: "<b>SV11</b><br>Clear, routable service<br>request" }
+    SV12@{ shape: stadium, label: "<b>SV12</b><br>Eligible, approved request<br>ready to fulfil" }
+    SV13@{ shape: stadium, label: "<b>SV13</b><br>Requested service<br>delivered" }
+    SV14@{ shape: stadium, label: "<b>SV14</b><br>Confirmed, closed request;<br>requester satisfied" }
+  end
+  subgraph L_strategy["Strategy"]
+    direction TB
+    VS04_1@{ shape: rounded, label: "<b>VS04-1</b><br>Capture" }
+    VS04_2@{ shape: rounded, label: "<b>VS04-2</b><br>qualify" }
+    VS04_3@{ shape: rounded, label: "<b>VS04-3</b><br>fulfill" }
+    VS04_4@{ shape: rounded, label: "<b>VS04-4</b><br>confirm" }
+  end
+  VS04_1 ==>|triggering| VS04_2
+  VS04_2 ==>|triggering| VS04_3
+  VS04_3 ==>|triggering| VS04_4
+  VS04_1 ---|association| SV11
+  VS04_2 ---|association| SV12
+  VS04_3 ---|association| SV13
+  VS04_4 ---|association| SV14
+  class VS04_1,VS04_2,VS04_3,VS04_4 strategy
+  class L_strategy layer
+  class SV11,SV12,SV13,SV14 motivation
+  class L_motivation layer

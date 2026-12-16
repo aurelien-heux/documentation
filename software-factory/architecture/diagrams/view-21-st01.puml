@@ -1,0 +1,19 @@
+@startuml
+!include ../../../design-system/notation/theme/aitoolbox.puml
+hide stereotype
+left to right direction
+title Stakeholder, requirement, goal — Product Owner / BA
+
+AX_Layer(L_motivation, "Motivation")
+  AX_Stakeholder(ST01, "<b>ST01</b>\nProduct Owner / BA")
+  AX_Requirement(R12, "<b>R12</b>\nSpec reduction")
+  AX_Requirement(R22, "<b>R22</b>\nUnified cockpit")
+  AX_Goal(G02, "<b>G02</b>\nIncrease IT efficiency")
+  AX_Goal(G06, "<b>G06</b>\nEmpower IT teams")
+AX_End()
+
+AX_RelAssociation(ST01, R12)
+AX_RelInfluence(R12, G02)
+AX_RelAssociation(ST01, R22)
+AX_RelInfluence(R22, G06)
+@enduml

@@ -1,0 +1,15 @@
+id: view-04-vs05
+kind: layered
+archimate: 04 IT Value Streams
+title: IT Value Streams — VS05 Detect to Restore
+renderer: plantuml
+direction: TB
+elements: [VS05, VS05-1, VS05-2, VS05-3, VS05-4]
+relations:
+  - {type: composition, from: VS05, to: VS05-1}
+  - {type: composition, from: VS05, to: VS05-2}
+  - {type: composition, from: VS05, to: VS05-3}
+  - {type: composition, from: VS05, to: VS05-4}
+  - {type: triggering, from: VS05-1, to: VS05-2}
+  - {type: triggering, from: VS05-2, to: VS05-3}
+  - {type: triggering, from: VS05-3, to: VS05-4}

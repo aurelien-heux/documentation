@@ -1,0 +1,26 @@
+@startuml
+!include ../../../design-system/notation/theme/aitoolbox.puml
+hide stereotype
+left to right direction
+title IT Motivation — G02 Increase IT efficiency
+
+AX_Layer(L_motivation, "Motivation")
+  AX_Stakeholder(ITST02, "<b>ITST02</b>\nIT management")
+  AX_Stakeholder(ITST03, "<b>ITST03</b>\nIT delivery teams")
+  AX_Driver(D02, "<b>D02</b>\nCost & capacity pressure")
+  AX_Assessment(A02, "<b>A02</b>\nRepetitive work, avoidable\nrework")
+  AX_Assessment(A08, "<b>A08</b>\nBuild-vs-reuse discipline\nmissing")
+  AX_Goal(G02, "<b>G02</b>\nIncrease IT efficiency")
+  AX_Outcome(O02, "<b>O02</b>\nReduced cost of change")
+  AX_Goal(G00, "<b>G00</b>\nMaximize sustainable\nbusiness value")
+AX_End()
+
+AX_RelAssociation(ITST02, D02)
+AX_RelAssociation(ITST03, D02)
+AX_RelAssociation(D02, A02)
+AX_RelInfluence(A02, G02)
+AX_RelAssociation(D02, A08)
+AX_RelInfluence(A08, G02)
+AX_RelRealization(O02, G02)
+AX_RelAggregation(G00, G02)
+@enduml

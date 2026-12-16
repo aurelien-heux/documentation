@@ -1,0 +1,43 @@
+# Software Factory blueprint — model elements: motivation
+# short: label used on diagrams when the name is long. detail: description from the catalogue.
+- {id: ITST01, type: stakeholder, name: Business sponsors}
+- {id: ITST02, type: stakeholder, name: IT management}
+- {id: ITST03, type: stakeholder, name: IT delivery teams}
+- {id: ITST04, type: stakeholder, name: Architects}
+- {id: ITST05, type: stakeholder, name: Operations}
+- {id: ITST06, type: stakeholder, name: Risk & compliance}
+- {id: D01, type: driver, name: Business agility}
+- {id: D02, type: driver, name: Cost & capacity pressure}
+- {id: D03, type: driver, name: IT landscape complexity}
+- {id: D04, type: driver, name: Quality expectations}
+- {id: D05, type: driver, name: Risk & regulatory expectations}
+- {id: D06, type: driver, name: Skills & work experience}
+- {id: D07, type: driver, name: 'Mandate to measure and raise AI SDLC maturity — from top management (CIB IT Technical Architecture, 24/11/2026) and pursued independently by the CIO through the consolidated backlog''s own maturity agenda (13/12/2026)', short: AI SDLC maturity mandate}
+- {id: A01, type: assessment, name: Manual handovers and lengthy feedback cycles, short: 'Manual handovers, slow feedback'}
+- {id: A02, type: assessment, name: Repetitive activities and avoidable rework, short: 'Repetitive work, avoidable rework'}
+- {id: A03, type: assessment, name: Fragmented architecture knowledge; expert dependency, short: 'Fragmented knowledge, expert dependency'}
+- {id: A04, type: assessment, name: Inconsistent requirements-to-code traceability, short: Inconsistent req-to-code traceability}
+- {id: A05, type: assessment, name: Controls and evidence dispersed across tools, short: Controls/evidence dispersed}
+- {id: A06, type: assessment, name: Low-value manual work and knowledge search, short: Low-value manual work}
+- {id: A07, type: assessment, name: No per-repo / application AI SDLC maturity measurement exists yet, short: No per-repo maturity measurement}
+- {id: A08, type: assessment, name: 'Without an explicit build-vs-reuse discipline, delivery risks diluting investment into a second coding agent or a broad platform before value is proven', short: Build-vs-reuse discipline missing}
+- {id: A09, type: assessment, name: 'Tool and process ownership (Jira admin, ServiceNow rules, Jenkins library, change management, finance) sits outside the factory, creating external lead-time dependencies on the critical path', short: Tool ownership outside the factory}
+- {id: A10, type: assessment, name: Domains start from sharply uneven maturity (e.g. one domain with no knowledge base and limited non-production environments) versus more advanced domains — a uniform autonomy target cannot be imposed, short: Uneven domain maturity}
+- {id: A11, type: assessment, name: 'No fallback mechanism exists for when the model service, gateway or orchestrator becomes unavailable; agent-dependent delivery flows could stall with no defined reroute to humans', short: No AI-infra fallback}
+- {id: A12, type: assessment, name: 'Moving a team''s full scope into the factory changes or removes existing roles; without a structured transition path, affected teams risk disengagement', short: No role-transition path}
+- {id: A13, type: assessment, name: 'Two distinct maturity measurement frameworks are in motion for the same mandate — a group-wide Delivery/Governance/Context/Specification index and the delivery backlog''s own value-based grid (knowledge depth × execution mode) — neither references the other, and none of the backlog''s features compute a Delivery/Governance/Context/Specification score. Reporting both to the same steering risks contradictory maturity claims', short: Two unreconciled maturity frameworks}
+- {id: G00, type: goal, name: Maximize sustainable business value delivered by IT, short: Maximize sustainable business value}
+- {id: G01, type: goal, name: Accelerate IT delivery}
+- {id: G02, type: goal, name: Increase IT efficiency}
+- {id: G03, type: goal, name: Master IT complexity}
+- {id: G04, type: goal, name: Improve solution quality}
+- {id: G05, type: goal, name: Strengthen risk management}
+- {id: G06, type: goal, name: Empower IT teams}
+- {id: G07, type: goal, name: 'Measure and raise AI SDLC maturity to the highest sustainable level per axis, risk permitting', short: Measure and raise AI SDLC maturity}
+- {id: O01, type: outcome, name: Reduced end-to-end delivery lead time, short: Reduced lead time}
+- {id: O02, type: outcome, name: Reduced effort and cost of change, short: Reduced cost of change}
+- {id: O03, type: outcome, name: Improved architecture coverage and maintainability, short: Architecture coverage}
+- {id: O04, type: outcome, name: Reduced defects and rework, short: Reduced defects / rework}
+- {id: O05, type: outcome, name: Stronger traceability and control evidence, short: Traceability & evidence}
+- {id: O06, type: outcome, name: Better employee experience and capacity for high-value work, short: Employee experience}
+- {id: O07, type: outcome, name: Higher share of the estate scored at autonomy ≥ 3 and scope ≥ 2 on the AI SDLC maturity index, short: '% estate at target maturity'}

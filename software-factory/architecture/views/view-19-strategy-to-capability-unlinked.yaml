@@ -1,0 +1,8 @@
+id: view-19-strategy-to-capability-unlinked
+kind: layered
+archimate: 19 Strategy to Capability
+title: Strategy to Capability — capabilities without a strategic choice
+renderer: plantuml
+direction: TB
+elements: [C16, C17, C19, C20]
+relations: []

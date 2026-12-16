@@ -1,0 +1,10 @@
+id: view-05-capability-to-vs03
+kind: layered
+archimate: 05 Capability to Value Stream
+title: Capability to Value Stream — VS03 Solution to Production
+renderer: plantuml
+direction: LR
+elements: [C09, C10, VS03]
+relations:
+  - {type: association, from: C09, to: VS03}
+  - {type: association, from: C10, to: VS03}

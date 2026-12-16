@@ -1,0 +1,13 @@
+id: view-stage-value-vs02
+kind: layered
+archimate: Value produced per stage
+title: Value produced per stage — VS02 Need to Solution
+renderer: plantuml
+direction: LR
+elements: [VS02-1, VS02-2, VS02-3, SV04, SV05, SV06]
+relations:
+  - {type: triggering, from: VS02-1, to: VS02-2}
+  - {type: triggering, from: VS02-2, to: VS02-3}
+  - {type: association, from: VS02-1, to: SV04}
+  - {type: association, from: VS02-2, to: SV05}
+  - {type: association, from: VS02-3, to: SV06}

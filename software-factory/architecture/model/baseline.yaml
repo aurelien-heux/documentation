@@ -1,0 +1,18 @@
+# Software Factory blueprint — model elements: baseline
+# short: label used on diagrams when the name is long. detail: description from the catalogue.
+- {id: BA01, type: application-component, name: JIRA}
+- {id: BA02, type: application-component, name: SWEEP}
+- {id: BR01, type: role, name: Human reviewer}
+- {id: BF01, type: application-function, name: Provide issue description}
+- {id: BF02, type: application-function, name: Generate code from ticket}
+- {id: BF03, type: application-function, name: Create pull request}
+- {id: BS01, type: application-service, name: Issue description access}
+- {id: BS02, type: application-service, name: Ticket-driven code generation}
+- {id: BS03, type: application-service, name: Pull request creation}
+- {id: BP01, type: process, name: Capture and describe change}
+- {id: BP02, type: process, name: Generate implementation}
+- {id: BP03, type: process, name: Prepare proposed code change}
+- {id: BP04, type: process, name: Review proposed change}
+- {id: BP05, type: process, name: 'Merge, test, deploy'}
+- {id: BO01, type: business-object, name: Change request}
+- {id: BO02, type: business-object, name: Proposed code change}

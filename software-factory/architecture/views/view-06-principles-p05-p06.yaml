@@ -1,0 +1,10 @@
+id: view-06-principles-p05-p06
+kind: layered
+archimate: 06 Software Factory Product Vision
+title: Product Vision — P05 Trust by design, P06 Interoperability & reuse
+renderer: plantuml
+direction: LR
+elements: [P05, P06, PG00]
+relations:
+  - {type: influence, from: P05, to: PG00}
+  - {type: influence, from: P06, to: PG00}

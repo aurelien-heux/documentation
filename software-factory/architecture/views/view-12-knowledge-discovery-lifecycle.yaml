@@ -1,0 +1,23 @@
+id: view-12-knowledge-discovery-lifecycle
+kind: layered
+archimate: 12 Knowledge Discovery & Lifecycle
+title: Knowledge Discovery & Lifecycle
+renderer: plantuml
+direction: TB
+elements: [TP08, TP09, TP10, AS08, AS09, AS10, AF08, AF09, AF10, KC01, KO01, KO02, KO03]
+relations:
+  - {type: association, from: KC01, to: KO03}
+  - {type: realization, from: AF08, to: AS08}
+  - {type: access, from: AF08, to: KO01}
+  - {type: access, from: AF08, to: KO02}
+  - {type: flow, from: AF08, to: AF09}
+  - {type: realization, from: AF09, to: AS09}
+  - {type: access, from: AF09, to: KO03}
+  - {type: flow, from: AF09, to: AF10}
+  - {type: realization, from: AF10, to: AS10}
+  - {type: access, from: AF10, to: KO03}
+  - {type: serving, from: AS08, to: TP08}
+  - {type: serving, from: AS09, to: TP09}
+  - {type: serving, from: AS10, to: TP10}
+  - {type: triggering, from: TP08, to: TP09}
+  - {type: triggering, from: TP09, to: TP10}

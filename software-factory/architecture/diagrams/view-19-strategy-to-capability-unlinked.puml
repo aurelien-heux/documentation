@@ -1,0 +1,13 @@
+@startuml
+!include ../../../design-system/notation/theme/aitoolbox.puml
+hide stereotype
+title Strategy to Capability — capabilities without a strategic choice
+
+AX_Layer(L_strategy, "Strategy")
+  AX_Capability(C16, "<b>C16</b>\nIT Financial Management")
+  AX_Capability(C17, "<b>C17</b>\nAsset & Configuration\nManagement")
+  AX_Capability(C19, "<b>C19</b>\nVendor Management")
+  AX_Capability(C20, "<b>C20</b>\nWorkforce & Skills\nManagement")
+AX_End()
+
+@enduml

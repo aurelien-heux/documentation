@@ -1,0 +1,42 @@
+flowchart LR
+  subgraph L_strategy["Strategy"]
+    direction TB
+    S01@{ shape: rounded, label: "<b>S01</b><br>Digitalize IT workflows" }
+    S03@{ shape: rounded, label: "<b>S03</b><br>Transition to AI-native IT" }
+    S04@{ shape: rounded, label: "<b>S04</b><br>Industrialize engineering" }
+    S05@{ shape: rounded, label: "<b>S05</b><br>Embed governance by design" }
+    C01@{ shape: rounded, label: "<b>C01</b><br>IT Strategy & Governance" }
+    C05@{ shape: rounded, label: "<b>C05</b><br>Requirements Management" }
+    C06@{ shape: rounded, label: "<b>C06</b><br>Solution Architecture" }
+    C07@{ shape: rounded, label: "<b>C07</b><br>Detailed Design" }
+    C08@{ shape: rounded, label: "<b>C08</b><br>Software Engineering" }
+    C09@{ shape: rounded, label: "<b>C09</b><br>Quality Assurance" }
+    C10@{ shape: rounded, label: "<b>C10</b><br>Release & Deployment" }
+    C12@{ shape: rounded, label: "<b>C12</b><br>IT Operations" }
+    C14@{ shape: rounded, label: "<b>C14</b><br>IT Risk & Compliance" }
+    C15@{ shape: rounded, label: "<b>C15</b><br>Cybersecurity Management" }
+    C18@{ shape: rounded, label: "<b>C18</b><br>Infrastructure & Platform<br>Management" }
+    C11@{ shape: rounded, label: "<b>C11</b><br>IT Service Management" }
+  end
+  C05 -.->|realization| S01
+  C06 -.->|realization| S01
+  C07 -.->|realization| S01
+  C08 -.->|realization| S01
+  C09 -.->|realization| S01
+  C10 -.->|realization| S01
+  C05 -.->|realization| S03
+  C06 -.->|realization| S03
+  C07 -.->|realization| S03
+  C08 -.->|realization| S03
+  C09 -.->|realization| S03
+  C12 -.->|realization| S03
+  C08 -.->|realization| S04
+  C09 -.->|realization| S04
+  C10 -.->|realization| S04
+  C18 -.->|realization| S04
+  C01 -.->|realization| S05
+  C09 -.->|realization| S05
+  C14 -.->|realization| S05
+  C15 -.->|realization| S05
+  class S01,S03,S04,S05,C01,C05,C06,C07,C08,C09,C10,C12,C14,C15,C18,C11 strategy
+  class L_strategy layer

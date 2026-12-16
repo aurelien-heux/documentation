@@ -1,0 +1,31 @@
+@startuml
+!include ../../../design-system/notation/theme/aitoolbox.puml
+hide stereotype
+left to right direction
+title Product Value Framework — outcomes and goals
+
+AX_Layer(L_motivation, "Motivation")
+  AX_Outcome(O01, "<b>O01</b>\nReduced lead time")
+  AX_Outcome(O02, "<b>O02</b>\nReduced cost of change")
+  AX_Outcome(O03, "<b>O03</b>\nArchitecture coverage")
+  AX_Outcome(O04, "<b>O04</b>\nReduced defects / rework")
+  AX_Outcome(O05, "<b>O05</b>\nTraceability & evidence")
+  AX_Outcome(O06, "<b>O06</b>\nEmployee experience")
+  AX_Outcome(O07, "<b>O07</b>\n% estate at target\nmaturity")
+  AX_Goal(G01, "<b>G01</b>\nAccelerate IT delivery")
+  AX_Goal(G02, "<b>G02</b>\nIncrease IT efficiency")
+  AX_Goal(G03, "<b>G03</b>\nMaster IT complexity")
+  AX_Goal(G04, "<b>G04</b>\nImprove solution quality")
+  AX_Goal(G05, "<b>G05</b>\nStrengthen risk management")
+  AX_Goal(G06, "<b>G06</b>\nEmpower IT teams")
+  AX_Goal(G07, "<b>G07</b>\nMeasure and raise AI SDLC\nmaturity")
+AX_End()
+
+AX_RelRealization(O01, G01)
+AX_RelRealization(O02, G02)
+AX_RelRealization(O03, G03)
+AX_RelRealization(O04, G04)
+AX_RelRealization(O05, G05)
+AX_RelRealization(O06, G06)
+AX_RelAssociation(G07, O07)
+@enduml

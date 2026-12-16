@@ -1,0 +1,27 @@
+@startuml
+!include ../../../design-system/notation/theme/aitoolbox.puml
+hide stereotype
+left to right direction
+title Value produced per stage — VS05 Detect to Restore
+
+AX_Layer(L_motivation, "Motivation")
+  AX_Value(SV15, "<b>SV15</b>\nEarly, accurate detection\nof a disruption")
+  AX_Value(SV16, "<b>SV16</b>\nUnderstood root cause and\nimpact")
+  AX_Value(SV17, "<b>SV17</b>\nControlled fix applied")
+  AX_Value(SV18, "<b>SV18</b>\nService restored and\nconfirmed stable")
+AX_End()
+AX_Layer(L_strategy, "Strategy")
+  AX_ValueStream(VS05_1, "<b>VS05-1</b>\nDetect")
+  AX_ValueStream(VS05_2, "<b>VS05-2</b>\ndiagnose")
+  AX_ValueStream(VS05_3, "<b>VS05-3</b>\nresolve")
+  AX_ValueStream(VS05_4, "<b>VS05-4</b>\nrestore")
+AX_End()
+
+AX_RelTriggering(VS05_1, VS05_2)
+AX_RelTriggering(VS05_2, VS05_3)
+AX_RelTriggering(VS05_3, VS05_4)
+AX_RelAssociation(VS05_1, SV15)
+AX_RelAssociation(VS05_2, SV16)
+AX_RelAssociation(VS05_3, SV17)
+AX_RelAssociation(VS05_4, SV18)
+@enduml

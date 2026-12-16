@@ -1,0 +1,22 @@
+flowchart LR
+  subgraph L_motivation["Motivation"]
+    direction TB
+    SV01@{ shape: stadium, label: "<b>SV01</b><br>Qualified demand with<br>clear intent, ready to<br>decide on" }
+    SV02@{ shape: stadium, label: "<b>SV02</b><br>Prioritized, comparable<br>opportunities for sound<br>investment" }
+    SV03@{ shape: stadium, label: "<b>SV03</b><br>Funded, mandated<br>initiative aligned to<br>strategy" }
+  end
+  subgraph L_strategy["Strategy"]
+    direction TB
+    VS01_1@{ shape: rounded, label: "<b>VS01-1</b><br>Assess needs" }
+    VS01_2@{ shape: rounded, label: "<b>VS01-2</b><br>evaluate opportunities" }
+    VS01_3@{ shape: rounded, label: "<b>VS01-3</b><br>approve investment" }
+  end
+  VS01_1 ==>|triggering| VS01_2
+  VS01_2 ==>|triggering| VS01_3
+  VS01_1 ---|association| SV01
+  VS01_2 ---|association| SV02
+  VS01_3 ---|association| SV03
+  class VS01_1,VS01_2,VS01_3 strategy
+  class L_strategy layer
+  class SV01,SV02,SV03 motivation
+  class L_motivation layer

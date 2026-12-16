@@ -1,0 +1,15 @@
+@startuml
+!include ../../../design-system/notation/theme/aitoolbox.puml
+hide stereotype
+left to right direction
+title Logical Application Architecture — AC04 AI Platform
+
+AX_Layer(L_application, "Application")
+  AX_ApplicationComponent(AC04, "<b>AC04</b>\nAI Platform (logical)")
+  AX_ApplicationFunction(AF12, "<b>AF12</b>\nAgent execution &\nevaluation")
+  AX_ApplicationService(AS12, "<b>AS12</b>\nAgent execution &\nevaluation")
+AX_End()
+
+AX_RelAssignment(AC04, AF12)
+AX_RelRealization(AF12, AS12)
+@enduml

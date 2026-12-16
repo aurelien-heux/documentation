@@ -1,0 +1,44 @@
+flowchart TB
+  subgraph L_business["Business"]
+    direction LR
+    BR01@{ shape: rect, label: "<b>BR01</b><br>Human reviewer" }
+    BP01@{ shape: rounded, label: "<b>BP01</b><br>Capture and describe<br>change" }
+    BP02@{ shape: rounded, label: "<b>BP02</b><br>Generate implementation" }
+    BP03@{ shape: rounded, label: "<b>BP03</b><br>Prepare proposed code<br>change" }
+    BP04@{ shape: rounded, label: "<b>BP04</b><br>Review proposed change" }
+    BP05@{ shape: rounded, label: "<b>BP05</b><br>Merge, test, deploy" }
+    BO01@{ shape: div-rect, label: "<b>BO01</b><br>Change request" }
+    BO02@{ shape: div-rect, label: "<b>BO02</b><br>Proposed code change" }
+  end
+  subgraph L_application["Application"]
+    direction LR
+    BS01@{ shape: rounded, label: "<b>BS01</b><br>Issue description access" }
+    BS02@{ shape: rounded, label: "<b>BS02</b><br>Ticket-driven code<br>generation" }
+    BS03@{ shape: rounded, label: "<b>BS03</b><br>Pull request creation" }
+    BF01@{ shape: rounded, label: "<b>BF01</b><br>Provide issue description" }
+    BF02@{ shape: rounded, label: "<b>BF02</b><br>Generate code from ticket" }
+    BF03@{ shape: rounded, label: "<b>BF03</b><br>Create pull request" }
+    BA01@{ shape: rect, label: "<b>BA01</b><br>JIRA" }
+    BA02@{ shape: rect, label: "<b>BA02</b><br>SWEEP" }
+  end
+  BA01 -->|assignment| BF01
+  BA02 -->|assignment| BF02
+  BA02 -->|assignment| BF03
+  BR01 -->|assignment| BP04
+  BF01 -.->|realization| BS01
+  BF02 -.->|realization| BS02
+  BF03 -.->|realization| BS03
+  BS01 -->|serving| BP01
+  BS02 -->|serving| BP02
+  BS03 -->|serving| BP03
+  BP01 ==>|triggering| BP02
+  BP02 ==>|triggering| BP03
+  BP03 ==>|triggering| BP04
+  BP04 ==>|triggering| BP05
+  BP01 -.->|access| BO01
+  BP03 -.->|access| BO02
+  BP04 -.->|access| BO02
+  class BR01,BP01,BP02,BP03,BP04,BP05,BO01,BO02 business
+  class L_business layer
+  class BS01,BS02,BS03,BF01,BF02,BF03,BA01,BA02 application
+  class L_application layer

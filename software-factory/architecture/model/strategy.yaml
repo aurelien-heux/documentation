@@ -1,0 +1,55 @@
+# Software Factory blueprint — model elements: strategy
+# short: label used on diagrams when the name is long. detail: description from the catalogue.
+- {id: S01, type: course-of-action, name: Digitalize IT workflows, detail: 'Replace fragmented manual handovers with connected, observable workflows.'}
+- {id: S02, type: course-of-action, name: Establish knowledge-driven IT, detail: Build and maintain reliable architecture and design knowledge across the lifecycle.}
+- {id: S03, type: course-of-action, name: Transition to AI-native IT, detail: 'Redesign work around humans, agents and systems; adopt autonomy according to risk.'}
+- {id: S04, type: course-of-action, name: Industrialize engineering, detail: 'Reuse standards, patterns, validation and delivery practices.'}
+- {id: S05, type: course-of-action, name: Embed governance by design, detail: 'Integrate control execution, approvals, security and evidence in workflows.'}
+- {id: C01, type: capability, name: IT Strategy & Governance, detail: Strategic}
+- {id: C02, type: capability, name: Portfolio Management, detail: Strategic}
+- {id: C03, type: capability, name: Enterprise Architecture, detail: Strategic}
+- {id: C04, type: capability, name: Product Management, detail: Strategic}
+- {id: C05, type: capability, name: Requirements Management, detail: Core delivery & service}
+- {id: C06, type: capability, name: Solution Architecture, detail: Core delivery & service}
+- {id: C07, type: capability, name: Detailed Design, detail: Core delivery & service}
+- {id: C08, type: capability, name: Software Engineering, detail: Core delivery & service}
+- {id: C09, type: capability, name: Quality Assurance, detail: Core delivery & service}
+- {id: C10, type: capability, name: Release & Deployment, detail: Core delivery & service}
+- {id: C11, type: capability, name: IT Service Management, detail: Core delivery & service}
+- {id: C12, type: capability, name: IT Operations, detail: Core delivery & service}
+- {id: C13, type: capability, name: Knowledge Management, detail: Supporting}
+- {id: C14, type: capability, name: IT Risk & Compliance, detail: Supporting}
+- {id: C15, type: capability, name: Cybersecurity Management, detail: Supporting}
+- {id: C16, type: capability, name: IT Financial Management, detail: Supporting}
+- {id: C17, type: capability, name: Asset & Configuration Management, detail: Supporting}
+- {id: C18, type: capability, name: Infrastructure & Platform Management, detail: Supporting}
+- {id: C19, type: capability, name: Vendor Management, detail: Supporting}
+- {id: C20, type: capability, name: Workforce & Skills Management, detail: Supporting}
+- {id: VS01, type: value-stream, name: Strategy to Investment}
+- {id: VS01-1, type: value-stream, name: Assess needs}
+- {id: VS01-2, type: value-stream, name: evaluate opportunities}
+- {id: VS01-3, type: value-stream, name: approve investment}
+- {id: VS02, type: value-stream, name: Need to Solution}
+- {id: VS02-1, type: value-stream, name: Frame need}
+- {id: VS02-2, type: value-stream, name: assess impacts}
+- {id: VS02-3, type: value-stream, name: define & validate solution}
+- {id: VS03, type: value-stream, name: Solution to Production}
+- {id: VS03-1, type: value-stream, name: Detail design}
+- {id: VS03-2, type: value-stream, name: build}
+- {id: VS03-3, type: value-stream, name: verify}
+- {id: VS03-4, type: value-stream, name: deploy & release}
+- {id: VS04, type: value-stream, name: Request to Fulfillment}
+- {id: VS04-1, type: value-stream, name: Capture}
+- {id: VS04-2, type: value-stream, name: qualify}
+- {id: VS04-3, type: value-stream, name: fulfill}
+- {id: VS04-4, type: value-stream, name: confirm}
+- {id: VS05, type: value-stream, name: Detect to Restore}
+- {id: VS05-1, type: value-stream, name: Detect}
+- {id: VS05-2, type: value-stream, name: diagnose}
+- {id: VS05-3, type: value-stream, name: resolve}
+- {id: VS05-4, type: value-stream, name: restore}
+- {id: VS06, type: value-stream, name: Insight to Improvement}
+- {id: VS06-1, type: value-stream, name: Collect insight}
+- {id: VS06-2, type: value-stream, name: prioritize}
+- {id: VS06-3, type: value-stream, name: implement}
+- {id: VS06-4, type: value-stream, name: assess benefit}

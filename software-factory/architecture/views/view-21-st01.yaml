@@ -1,0 +1,12 @@
+id: view-21-st01
+kind: layered
+archimate: 21 Stakeholder → Requirement → Goal
+title: Stakeholder, requirement, goal — Product Owner / BA
+renderer: plantuml
+direction: LR
+elements: [ST01, R12, R22, G02, G06]
+relations:
+  - {type: association, from: ST01, to: R12}
+  - {type: influence, from: R12, to: G02}
+  - {type: association, from: ST01, to: R22}
+  - {type: influence, from: R22, to: G06}

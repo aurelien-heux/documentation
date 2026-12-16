@@ -1,0 +1,24 @@
+flowchart TB
+  subgraph L_strategy["Strategy"]
+    direction LR
+    C12@{ shape: rounded, label: "<b>C12</b><br>IT Operations" }
+  end
+  subgraph L_business["Business"]
+    direction LR
+    TP06@{ shape: rounded, label: "<b>TP06</b><br>Deploy & release" }
+    TP07@{ shape: rounded, label: "<b>TP07</b><br>Operate & improve" }
+  end
+  subgraph L_application["Application"]
+    direction LR
+    AS07@{ shape: rounded, label: "<b>AS07</b><br>Operational insight &<br>impact analysis" }
+  end
+  TP06 ==>|triggering| TP07
+  TP07 -.->|realization| C12
+  AS07 ---|association: supports| C12
+  AS07 -->|serving| TP07
+  class C12 strategy
+  class L_strategy layer
+  class TP06,TP07 business
+  class L_business layer
+  class AS07 application
+  class L_application layer

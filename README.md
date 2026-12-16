@@ -14,7 +14,7 @@ One folder for what every product shares, then one folder per product.
 | [`design-system/`](design-system/) | The visual core, shared by every product: `core/` (tokens 5.0.1, rules, one folder per component, assets), `brand/` (production brand files), `angular/` (theme files and `@aitoolbox/ui`), `react/` (`@aitoolbox/react`), `notation/` (ArchiMate notation 2.0), `canvases/`, `docs/`, `tooling/`. | [`design-system/README.md`](design-system/README.md) |
 | [`toolbox/`](toolbox/) | AIToolbox, the product: `architecture/`, `docs/` (domain, product, process), `canvases/` (catalog, ideas and questions, labs, prototypes), `mockups/`, `tooling/` (canvas generators). | [`toolbox/README.md`](toolbox/README.md) |
 | [`creep/`](creep/) | CREEP, the Continuous Recruitment Engine & Engagement Platform, a module of the toolbox: `architecture/` (TOGAF scoping), `docs/`, `canvases/`, `mockups/` (React, on `@aitoolbox/react`). | [`creep/README.md`](creep/README.md) |
-| [`software-factory/`](software-factory/) | Software Factory, the build chain and the versioning of the artifacts it produces: `architecture/`, `docs/`, `canvases/`, `mockups/` (the cockpit mockup). | [`software-factory/README.md`](software-factory/README.md) |
+| [`software-factory/`](software-factory/) | Software Factory, the knowledge-driven, AI-native solution lifecycle for IT teams: `architecture/` (the Product Strategy & Architecture Blueprint), `docs/`, `canvases/`, `mockups/` (the cockpit). | [`software-factory/README.md`](software-factory/README.md) |
 | [`archive/`](archive/) | History only: the pre-restart knowledge-base example (LikeC4, notation 1.x) and the pre-restart architecture pages. | [`archive/README.md`](archive/README.md) |
 
 ### Product folders
@@ -44,6 +44,11 @@ reads tokens and brand files from `design-system/core` and `design-system/brand`
 
 ## History
 
+- 2026-12-16: Software Factory cockpit redesigned from the blueprint (`software-factory/mockups/cockpit-blueprint/`);
+  `StatTile`, `LevelMeter` and `QuadrantChart` added to the design system.
+- 2026-12-16: Software Factory Product Strategy & Architecture Blueprint (`software-factory/architecture/`): YAML model
+  and 67 views, diagrams generated in the architecture notation by the new view generator
+  (`design-system/tooling/archimate/viewgen.py`).
 - 2026-12-16: Software Factory cockpit in React, slice 1 (`software-factory/mockups/cockpit-react/`); `StepTrack`,
   `DataList` and `List` added to `@aitoolbox/react`.
 - 2026-12-16: Factory feature mark (`design-system/brand/feature-marks/factory/`, the conveyor), in the React and

@@ -1,0 +1,10 @@
+id: view-11-ac03-workflow-integration
+kind: layered
+archimate: 11 Logical Application Architecture
+title: Logical Application Architecture — AC03 Workflow & Integration Platform
+renderer: plantuml
+direction: LR
+elements: [AC03, AF11, AS11]
+relations:
+  - {type: assignment, from: AC03, to: AF11}
+  - {type: realization, from: AF11, to: AS11}

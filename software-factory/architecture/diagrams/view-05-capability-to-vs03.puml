@@ -1,0 +1,15 @@
+@startuml
+!include ../../../design-system/notation/theme/aitoolbox.puml
+hide stereotype
+left to right direction
+title Capability to Value Stream — VS03 Solution to Production
+
+AX_Layer(L_strategy, "Strategy")
+  AX_Capability(C09, "<b>C09</b>\nQuality Assurance")
+  AX_Capability(C10, "<b>C10</b>\nRelease & Deployment")
+  AX_ValueStream(VS03, "<b>VS03</b>\nSolution to Production")
+AX_End()
+
+AX_RelAssociation(C09, VS03)
+AX_RelAssociation(C10, VS03)
+@enduml

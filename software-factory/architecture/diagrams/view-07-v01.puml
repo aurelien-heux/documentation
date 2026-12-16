@@ -1,0 +1,17 @@
+@startuml
+!include ../../../design-system/notation/theme/aitoolbox.puml
+hide stereotype
+left to right direction
+title Product Value Proposition — V01 Product Owner / BA
+
+AX_Layer(L_motivation, "Motivation")
+  AX_Stakeholder(ST01, "<b>ST01</b>\nProduct Owner / BA")
+  AX_Value(V01, "<b>V01</b>\nFaster discovery; less\nmanual documentation;\nbetter impact visibility")
+  AX_Requirement(R01, "<b>R01</b>\nImpact analysis")
+  AX_Goal(G01, "<b>G01</b>\nAccelerate IT delivery")
+AX_End()
+
+AX_RelAssociation(ST01, V01)
+AX_RelAssociation(V01, R01)
+AX_RelInfluence(R01, G01)
+@enduml

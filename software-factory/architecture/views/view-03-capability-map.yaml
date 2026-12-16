@@ -1,0 +1,12 @@
+id: view-03-capability-map
+kind: layered
+archimate: 03 IT Business Capability Map
+title: IT Business Capability Map — L1 (proposed)
+renderer: plantuml
+direction: TB
+elements: [C01, C02, C03, C04, C05, C06, C07, C08, C09, C10, C11, C12, C13, C14, C15, C16, C17, C18, C19, C20]
+groups:
+  - {name: "Strategic", elements: [C01, C02, C03, C04]}
+  - {name: "Core delivery & service", elements: [C05, C06, C07, C08, C09, C10, C11, C12]}
+  - {name: "Supporting", elements: [C13, C14, C15, C16, C17, C18, C19, C20]}
+relations: []

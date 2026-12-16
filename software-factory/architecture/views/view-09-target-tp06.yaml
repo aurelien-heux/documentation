@@ -1,0 +1,11 @@
+id: view-09-target-tp06
+kind: layered
+archimate: 09 Target IT Process & Service Map
+title: Target IT Process & Service Map — TP06 Deploy & release
+renderer: plantuml
+direction: TB
+elements: [C10, TP06, AS06]
+relations:
+  - {type: realization, from: TP06, to: C10}
+  - {type: association, from: AS06, to: C10, label: supports}
+  - {type: serving, from: AS06, to: TP06}

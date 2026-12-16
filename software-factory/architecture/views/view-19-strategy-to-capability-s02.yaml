@@ -1,0 +1,12 @@
+id: view-19-strategy-to-capability-s02
+kind: layered
+archimate: 19 Strategy to Capability
+title: Strategy to Capability — S02 Establish knowledge-driven IT
+renderer: plantuml
+direction: TB
+note: C02 Portfolio Management and C04 Product Management are on the source view without a relation.
+elements: [S02, S03, C02, C03, C04, C13]
+relations:
+  - {type: realization, from: C03, to: S02}
+  - {type: realization, from: C13, to: S02}
+  - {type: realization, from: C13, to: S03}

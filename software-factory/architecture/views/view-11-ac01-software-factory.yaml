@@ -1,0 +1,22 @@
+id: view-11-ac01-software-factory
+kind: layered
+archimate: 11 Logical Application Architecture
+title: Logical Application Architecture — AC01 Software Factory
+renderer: plantuml
+direction: LR
+elements: [AC01, AF01, AF02, AF03, AF04, AF05, AF06, AF07, AS01, AS02, AS03, AS04, AS05, AS06, AS07]
+relations:
+  - {type: assignment, from: AC01, to: AF01}
+  - {type: assignment, from: AC01, to: AF02}
+  - {type: assignment, from: AC01, to: AF03}
+  - {type: assignment, from: AC01, to: AF04}
+  - {type: assignment, from: AC01, to: AF05}
+  - {type: assignment, from: AC01, to: AF06}
+  - {type: assignment, from: AC01, to: AF07}
+  - {type: realization, from: AF01, to: AS01}
+  - {type: realization, from: AF02, to: AS02}
+  - {type: realization, from: AF03, to: AS03}
+  - {type: realization, from: AF04, to: AS04}
+  - {type: realization, from: AF05, to: AS05}
+  - {type: realization, from: AF06, to: AS06}
+  - {type: realization, from: AF07, to: AS07}

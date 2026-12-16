@@ -1,0 +1,26 @@
+flowchart LR
+  subgraph L_motivation["Motivation"]
+    direction TB
+    SV15@{ shape: stadium, label: "<b>SV15</b><br>Early, accurate detection<br>of a disruption" }
+    SV16@{ shape: stadium, label: "<b>SV16</b><br>Understood root cause and<br>impact" }
+    SV17@{ shape: stadium, label: "<b>SV17</b><br>Controlled fix applied" }
+    SV18@{ shape: stadium, label: "<b>SV18</b><br>Service restored and<br>confirmed stable" }
+  end
+  subgraph L_strategy["Strategy"]
+    direction TB
+    VS05_1@{ shape: rounded, label: "<b>VS05-1</b><br>Detect" }
+    VS05_2@{ shape: rounded, label: "<b>VS05-2</b><br>diagnose" }
+    VS05_3@{ shape: rounded, label: "<b>VS05-3</b><br>resolve" }
+    VS05_4@{ shape: rounded, label: "<b>VS05-4</b><br>restore" }
+  end
+  VS05_1 ==>|triggering| VS05_2
+  VS05_2 ==>|triggering| VS05_3
+  VS05_3 ==>|triggering| VS05_4
+  VS05_1 ---|association| SV15
+  VS05_2 ---|association| SV16
+  VS05_3 ---|association| SV17
+  VS05_4 ---|association| SV18
+  class VS05_1,VS05_2,VS05_3,VS05_4 strategy
+  class L_strategy layer
+  class SV15,SV16,SV17,SV18 motivation
+  class L_motivation layer

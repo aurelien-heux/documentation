@@ -1,0 +1,68 @@
+flowchart LR
+  subgraph L_business["Business"]
+    direction TB
+    PRD@{ shape: rect, label: "<b>PRD</b><br>Software Factory" }
+  end
+  subgraph L_application["Application"]
+    direction TB
+    subgraph GRP_1["Vertical services"]
+    AS01@{ shape: rounded, label: "<b>AS01</b><br>Contextual framing &<br>impact analysis" }
+    AS02@{ shape: rounded, label: "<b>AS02</b><br>Solution design assistance" }
+    AS03@{ shape: rounded, label: "<b>AS03</b><br>Detailed design generation<br>& validation" }
+    AS04@{ shape: rounded, label: "<b>AS04</b><br>Code generation & change<br>preparation" }
+    AS05@{ shape: rounded, label: "<b>AS05</b><br>Test & control automation" }
+    AS06@{ shape: rounded, label: "<b>AS06</b><br>Release & deployment<br>coordination" }
+    AS07@{ shape: rounded, label: "<b>AS07</b><br>Operational insight &<br>impact analysis" }
+    end
+    subgraph GRP_2["Knowledge services"]
+    AS08@{ shape: rounded, label: "<b>AS08</b><br>Knowledge discovery &<br>ingestion" }
+    AS09@{ shape: rounded, label: "<b>AS09</b><br>Knowledge model &<br>lifecycle management" }
+    AS10@{ shape: rounded, label: "<b>AS10</b><br>Contextual knowledge<br>access" }
+    end
+    subgraph GRP_3["Shared platforms"]
+    AS11@{ shape: rounded, label: "<b>AS11</b><br>Workflow execution &<br>integration" }
+    AS12@{ shape: rounded, label: "<b>AS12</b><br>Agent execution &<br>evaluation" }
+    AS18@{ shape: rounded, label: "<b>AS18</b><br>Cockpit & human-in-the-<br>loop interaction" }
+    end
+    subgraph GRP_4["Agent governance"]
+    AS16@{ shape: rounded, label: "<b>AS16</b><br>Agent governance &<br>security controls" }
+    end
+    subgraph GRP_5["Factory operating model"]
+    AS14@{ shape: rounded, label: "<b>AS14</b><br>Application onboarding &<br>readiness governance" }
+    AS15@{ shape: rounded, label: "<b>AS15</b><br>Team scope migration &<br>transition" }
+    end
+    subgraph GRP_6["Measurement"]
+    AS13@{ shape: rounded, label: "<b>AS13</b><br>AI SDLC maturity scoring &<br>reporting" }
+    AS17@{ shape: rounded, label: "<b>AS17</b><br>Value, cost & baseline<br>measurement" }
+    AS19@{ shape: rounded, label: "<b>AS19</b><br>Compliance & audit<br>evidence reporting" }
+    end
+  end
+  PRD -->|aggregation| AS01
+  PRD -->|aggregation| AS02
+  PRD -->|aggregation| AS03
+  PRD -->|aggregation| AS04
+  PRD -->|aggregation| AS05
+  PRD -->|aggregation| AS06
+  PRD -->|aggregation| AS07
+  PRD -->|aggregation| AS08
+  PRD -->|aggregation| AS09
+  PRD -->|aggregation| AS10
+  PRD -->|aggregation| AS11
+  PRD -->|aggregation| AS12
+  PRD ---|association| AS13
+  PRD -->|aggregation| AS14
+  PRD -->|aggregation| AS15
+  PRD -->|aggregation| AS16
+  PRD -->|aggregation| AS17
+  PRD -->|aggregation| AS18
+  PRD -->|aggregation| AS19
+  class PRD business
+  class L_business layer
+  class AS01,AS02,AS03,AS04,AS05,AS06,AS07,AS08,AS09,AS10,AS11,AS12,AS13,AS14,AS15,AS16,AS17,AS18,AS19 application
+  class L_application layer
+  class GRP_1 grouping
+  class GRP_2 grouping
+  class GRP_3 grouping
+  class GRP_4 grouping
+  class GRP_5 grouping
+  class GRP_6 grouping

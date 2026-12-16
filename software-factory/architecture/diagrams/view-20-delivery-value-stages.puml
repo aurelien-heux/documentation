@@ -1,0 +1,38 @@
+@startuml
+!include ../../../design-system/notation/theme/aitoolbox.puml
+hide stereotype
+left to right direction
+title Delivery Value Stages — VS03 Solution to Production
+
+AX_Layer(L_business, "Business")
+  AX_BusinessProcess(TP03, "<b>TP03</b>\nDetail solution")
+  AX_BusinessProcess(TP04, "<b>TP04</b>\nBuild solution")
+  AX_BusinessProcess(TP05, "<b>TP05</b>\nVerify solution")
+  AX_BusinessProcess(TP06, "<b>TP06</b>\nDeploy & release")
+AX_End()
+AX_Layer(L_application, "Application")
+  AX_ApplicationService(AS03, "<b>AS03</b>\nDetailed design generation\n& validation")
+  AX_ApplicationService(AS04, "<b>AS04</b>\nCode generation & change\npreparation")
+  AX_ApplicationService(AS05, "<b>AS05</b>\nTest & control automation")
+  AX_ApplicationService(AS06, "<b>AS06</b>\nRelease & deployment\ncoordination")
+  AX_DataObject(KO03, "<b>KO03</b>\nArchitecture baseline")
+  AX_DataObject(KO04, "<b>KO04</b>\nValidated detailed design")
+  AX_DataObject(KO02, "<b>KO02</b>\nSource code repositories")
+  AX_DataObject(KO05, "<b>KO05</b>\nReview and test evidence")
+AX_End()
+
+AX_RelServing(AS03, TP03)
+AX_RelServing(AS04, TP04)
+AX_RelServing(AS05, TP05)
+AX_RelServing(AS06, TP06)
+AX_RelTriggering(TP03, TP04)
+AX_RelTriggering(TP04, TP05)
+AX_RelTriggering(TP05, TP06)
+AX_RelAccess(TP03, KO03, "reads")
+AX_RelAccess(TP03, KO04, "writes")
+AX_RelAccess(TP04, KO04, "reads")
+AX_RelAccess(TP04, KO02, "writes")
+AX_RelAccess(TP05, KO02, "reads")
+AX_RelAccess(TP05, KO05, "writes")
+AX_RelAccess(TP06, KO05, "reads")
+@enduml

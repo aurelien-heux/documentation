@@ -1,0 +1,21 @@
+id: view-18-strategy-to-execution-trace
+kind: layered
+archimate: 18 Strategy to Execution Trace
+title: Strategy to Execution Trace
+renderer: plantuml
+direction: TB
+elements: [D01, A01, G01, O01, PG00, S01, C08, TP04, AS04, GAP06, WP03]
+relations:
+  - {type: association, from: D01, to: A01}
+  - {type: influence, from: A01, to: G01}
+  - {type: realization, from: O01, to: G01}
+  - {type: realization, from: S01, to: G01}
+  - {type: association, from: S01, to: PG00}
+  - {type: realization, from: C08, to: S01}
+  - {type: realization, from: TP04, to: C08}
+  - {type: association, from: AS04, to: C08, label: supports}
+  - {type: serving, from: AS04, to: TP04}
+  - {type: association, from: GAP06, to: AS04}
+  - {type: association, from: GAP06, to: O01}
+  - {type: association, from: WP03, to: AS04}
+  - {type: association, from: WP03, to: GAP06}

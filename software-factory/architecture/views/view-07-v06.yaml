@@ -1,0 +1,11 @@
+id: view-07-v06
+kind: layered
+archimate: 07 Product Value Proposition
+title: Product Value Proposition — V06 Risk & Compliance
+renderer: plantuml
+direction: LR
+elements: [ST06, V06, R06, G05]
+relations:
+  - {type: association, from: ST06, to: V06}
+  - {type: association, from: V06, to: R06}
+  - {type: influence, from: R06, to: G05}

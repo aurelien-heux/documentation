@@ -1,0 +1,15 @@
+id: view-stage-value-vs04
+kind: layered
+archimate: Value produced per stage
+title: Value produced per stage — VS04 Request to Fulfillment
+renderer: plantuml
+direction: LR
+elements: [VS04-1, VS04-2, VS04-3, VS04-4, SV11, SV12, SV13, SV14]
+relations:
+  - {type: triggering, from: VS04-1, to: VS04-2}
+  - {type: triggering, from: VS04-2, to: VS04-3}
+  - {type: triggering, from: VS04-3, to: VS04-4}
+  - {type: association, from: VS04-1, to: SV11}
+  - {type: association, from: VS04-2, to: SV12}
+  - {type: association, from: VS04-3, to: SV13}
+  - {type: association, from: VS04-4, to: SV14}

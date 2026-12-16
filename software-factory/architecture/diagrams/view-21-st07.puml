@@ -1,0 +1,15 @@
+@startuml
+!include ../../../design-system/notation/theme/aitoolbox.puml
+hide stereotype
+left to right direction
+title Stakeholder, requirement, goal — IT Management
+
+AX_Layer(L_motivation, "Motivation")
+  AX_Stakeholder(ST07, "<b>ST07</b>\nIT Management")
+  AX_Requirement(R18, "<b>R18</b>\nEvidence-based autonomy")
+  AX_Goal(G05, "<b>G05</b>\nStrengthen risk management")
+AX_End()
+
+AX_RelAssociation(ST07, R18)
+AX_RelInfluence(R18, G05)
+@enduml

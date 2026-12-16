@@ -1,0 +1,19 @@
+@startuml
+!include ../../../design-system/notation/theme/aitoolbox.puml
+hide stereotype
+title Target IT Process & Service Map — TP06 Deploy & release
+
+AX_Layer(L_strategy, "Strategy")
+  AX_Capability(C10, "<b>C10</b>\nRelease & Deployment")
+AX_End()
+AX_Layer(L_business, "Business")
+  AX_BusinessProcess(TP06, "<b>TP06</b>\nDeploy & release")
+AX_End()
+AX_Layer(L_application, "Application")
+  AX_ApplicationService(AS06, "<b>AS06</b>\nRelease & deployment\ncoordination")
+AX_End()
+
+AX_RelRealization(TP06, C10, "", "up")
+AX_RelAssociation(AS06, C10, "supports", "up")
+AX_RelServing(AS06, TP06, "", "up")
+@enduml

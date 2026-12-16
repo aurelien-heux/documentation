@@ -1,0 +1,23 @@
+@startuml
+!include ../../../design-system/notation/theme/aitoolbox.puml
+hide stereotype
+left to right direction
+title Value produced per stage — VS01 Strategy to Investment
+
+AX_Layer(L_motivation, "Motivation")
+  AX_Value(SV01, "<b>SV01</b>\nQualified demand with\nclear intent, ready to\ndecide on")
+  AX_Value(SV02, "<b>SV02</b>\nPrioritized, comparable\nopportunities for sound\ninvestment")
+  AX_Value(SV03, "<b>SV03</b>\nFunded, mandated\ninitiative aligned to\nstrategy")
+AX_End()
+AX_Layer(L_strategy, "Strategy")
+  AX_ValueStream(VS01_1, "<b>VS01-1</b>\nAssess needs")
+  AX_ValueStream(VS01_2, "<b>VS01-2</b>\nevaluate opportunities")
+  AX_ValueStream(VS01_3, "<b>VS01-3</b>\napprove investment")
+AX_End()
+
+AX_RelTriggering(VS01_1, VS01_2)
+AX_RelTriggering(VS01_2, VS01_3)
+AX_RelAssociation(VS01_1, SV01)
+AX_RelAssociation(VS01_2, SV02)
+AX_RelAssociation(VS01_3, SV03)
+@enduml

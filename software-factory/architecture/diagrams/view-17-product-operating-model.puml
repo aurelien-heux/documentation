@@ -1,0 +1,16 @@
+@startuml
+!include ../../../design-system/notation/theme/aitoolbox.puml
+hide stereotype
+title Product Operating Model — governance roles
+
+AX_Layer(L_business, "Business")
+  AX_BusinessRole(GR01, "<b>GR01</b>\nExecutive Sponsor")
+  AX_BusinessRole(GR02, "<b>GR02</b>\nSoftware Factory Lead")
+  AX_BusinessRole(GR03, "<b>GR03</b>\nProduct Manager")
+  AX_BusinessRole(GR04, "<b>GR04</b>\nProject Manager")
+  AX_BusinessRole(GR05, "<b>GR05</b>\nDomain POs")
+  AX_BusinessRole(GR06, "<b>GR06</b>\nPlatform POs (as needed)")
+  AX_BusinessRole(GR07, "<b>GR07</b>\nArchitecture / process /\nrisk owners")
+AX_End()
+
+@enduml

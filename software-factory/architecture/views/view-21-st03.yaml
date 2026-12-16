@@ -1,0 +1,10 @@
+id: view-21-st03
+kind: layered
+archimate: 21 Stakeholder → Requirement → Goal
+title: Stakeholder, requirement, goal — Developer
+renderer: plantuml
+direction: LR
+elements: [ST03, R13, G05]
+relations:
+  - {type: association, from: ST03, to: R13}
+  - {type: influence, from: R13, to: G05}

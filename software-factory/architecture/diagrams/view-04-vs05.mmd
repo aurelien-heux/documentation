@@ -1,0 +1,18 @@
+flowchart TB
+  subgraph L_strategy["Strategy"]
+    direction LR
+    VS05@{ shape: rounded, label: "<b>VS05</b><br>Detect to Restore" }
+    VS05_1@{ shape: rounded, label: "<b>VS05-1</b><br>Detect" }
+    VS05_2@{ shape: rounded, label: "<b>VS05-2</b><br>diagnose" }
+    VS05_3@{ shape: rounded, label: "<b>VS05-3</b><br>resolve" }
+    VS05_4@{ shape: rounded, label: "<b>VS05-4</b><br>restore" }
+  end
+  VS05 -->|composition| VS05_1
+  VS05 -->|composition| VS05_2
+  VS05 -->|composition| VS05_3
+  VS05 -->|composition| VS05_4
+  VS05_1 ==>|triggering| VS05_2
+  VS05_2 ==>|triggering| VS05_3
+  VS05_3 ==>|triggering| VS05_4
+  class VS05,VS05_1,VS05_2,VS05_3,VS05_4 strategy
+  class L_strategy layer

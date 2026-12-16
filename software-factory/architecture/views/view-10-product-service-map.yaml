@@ -1,0 +1,35 @@
+id: view-10-product-service-map
+kind: layered
+archimate: 10 Software Factory Product Service Map
+title: Software Factory Product Service Map
+renderer: plantuml
+direction: LR
+note: AS13 is linked by an association in the source model, the 18 other services by an aggregation. The groupings are the proposed product structure of the same section.
+elements: [PRD, AS01, AS02, AS03, AS04, AS05, AS06, AS07, AS08, AS09, AS10, AS11, AS12, AS13, AS14, AS15, AS16, AS17, AS18, AS19]
+groups:
+  - {name: "Vertical services", elements: [AS01, AS02, AS03, AS04, AS05, AS06, AS07]}
+  - {name: "Knowledge services", elements: [AS08, AS09, AS10]}
+  - {name: "Shared platforms", elements: [AS11, AS12, AS18]}
+  - {name: "Agent governance", elements: [AS16]}
+  - {name: "Factory operating model", elements: [AS14, AS15]}
+  - {name: "Measurement", elements: [AS13, AS17, AS19]}
+relations:
+  - {type: aggregation, from: PRD, to: AS01}
+  - {type: aggregation, from: PRD, to: AS02}
+  - {type: aggregation, from: PRD, to: AS03}
+  - {type: aggregation, from: PRD, to: AS04}
+  - {type: aggregation, from: PRD, to: AS05}
+  - {type: aggregation, from: PRD, to: AS06}
+  - {type: aggregation, from: PRD, to: AS07}
+  - {type: aggregation, from: PRD, to: AS08}
+  - {type: aggregation, from: PRD, to: AS09}
+  - {type: aggregation, from: PRD, to: AS10}
+  - {type: aggregation, from: PRD, to: AS11}
+  - {type: aggregation, from: PRD, to: AS12}
+  - {type: association, from: PRD, to: AS13}
+  - {type: aggregation, from: PRD, to: AS14}
+  - {type: aggregation, from: PRD, to: AS15}
+  - {type: aggregation, from: PRD, to: AS16}
+  - {type: aggregation, from: PRD, to: AS17}
+  - {type: aggregation, from: PRD, to: AS18}
+  - {type: aggregation, from: PRD, to: AS19}

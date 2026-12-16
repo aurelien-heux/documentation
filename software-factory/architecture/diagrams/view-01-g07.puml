@@ -1,0 +1,22 @@
+@startuml
+!include ../../../design-system/notation/theme/aitoolbox.puml
+hide stereotype
+left to right direction
+title IT Motivation — G07 Measure and raise AI SDLC maturity
+
+AX_Layer(L_motivation, "Motivation")
+  AX_Driver(D07, "<b>D07</b>\nAI SDLC maturity mandate")
+  AX_Assessment(A07, "<b>A07</b>\nNo per-repo maturity\nmeasurement")
+  AX_Assessment(A13, "<b>A13</b>\nTwo unreconciled maturity\nframeworks")
+  AX_Goal(G07, "<b>G07</b>\nMeasure and raise AI SDLC\nmaturity")
+  AX_Outcome(O07, "<b>O07</b>\n% estate at target\nmaturity")
+  AX_Goal(G00, "<b>G00</b>\nMaximize sustainable\nbusiness value")
+AX_End()
+
+AX_RelAssociation(D07, A07)
+AX_RelInfluence(A07, G07)
+AX_RelAssociation(D07, A13)
+AX_RelInfluence(A13, G07)
+AX_RelRealization(O07, G07)
+AX_RelAggregation(G00, G07)
+@enduml

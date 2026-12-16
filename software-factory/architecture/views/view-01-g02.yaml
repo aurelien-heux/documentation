@@ -1,0 +1,16 @@
+id: view-01-g02
+kind: layered
+archimate: 01 IT Motivation
+title: IT Motivation — G02 Increase IT efficiency
+renderer: plantuml
+direction: LR
+elements: [ITST02, ITST03, D02, A02, A08, G02, O02, G00]
+relations:
+  - {type: association, from: ITST02, to: D02}
+  - {type: association, from: ITST03, to: D02}
+  - {type: association, from: D02, to: A02}
+  - {type: influence, from: A02, to: G02}
+  - {type: association, from: D02, to: A08}
+  - {type: influence, from: A08, to: G02}
+  - {type: realization, from: O02, to: G02}
+  - {type: aggregation, from: G00, to: G02}

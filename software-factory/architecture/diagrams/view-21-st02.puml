@@ -1,0 +1,15 @@
+@startuml
+!include ../../../design-system/notation/theme/aitoolbox.puml
+hide stereotype
+left to right direction
+title Stakeholder, requirement, goal — Architect
+
+AX_Layer(L_motivation, "Motivation")
+  AX_Stakeholder(ST02, "<b>ST02</b>\nArchitect")
+  AX_Requirement(R09, "<b>R09</b>\nOnboarding gate")
+  AX_Goal(G05, "<b>G05</b>\nStrengthen risk management")
+AX_End()
+
+AX_RelAssociation(ST02, R09)
+AX_RelInfluence(R09, G05)
+@enduml

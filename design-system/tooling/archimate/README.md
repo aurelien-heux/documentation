@@ -11,6 +11,7 @@ Run every script from this folder.
 | `pu_stereo.json` | PlantUML `archimate` stereotype per element type. |
 | `themes.py` | `puml_theme()` and `mermaid_theme()`. |
 | `samples.py` | The YAML view and the PlantUML and Mermaid sources of each diagram kind. |
+| `viewgen.py` | The view generator for the layered kind: `layered(model, view)` returns the PlantUML and Mermaid sources of any YAML view (direction, groupings, element IDs in the labels). Used by `software-factory/tooling/build-blueprint.py`. |
 | `content.py` | Page content: diagram kinds and their rules, components, what was taken out. |
 | `export.py` | Writes `design-system/notation/theme/` and `design-system/notation/examples/`. |
 | `render.py` | Renders every example in both renderers and both themes to `out/svg/`. |
