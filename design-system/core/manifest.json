@@ -20,7 +20,10 @@
     "tokens.css",
     "components/Subheader/README.md",
     "components/StepTrack/README.md",
-    "components/DataList/README.md"
+    "components/DataList/README.md",
+    "components/StatTile/README.md",
+    "components/LevelMeter/README.md",
+    "components/QuadrantChart/README.md"
   ],
   "libraries": [],
   "components": [
@@ -98,6 +101,21 @@
       "name": "DataList",
       "group": "Data display",
       "summary": "Facts as label and value rows: label in on-surface-variant at the start, value at the end, a 1 px rule between rows. A description list, for the facts of a decision, the details of a rule or a report."
+    },
+    {
+      "name": "StatTile",
+      "group": "Data display",
+      "summary": "One measure: label, value in headline type, optional unit, one comparison line (baseline, target, to establish) and at most one status chip. The value itself is never coloured."
+    },
+    {
+      "name": "LevelMeter",
+      "group": "Data display",
+      "summary": "A level on a short fixed scale (0 to 4), as segments with the level written beside them; the word blocking marks the axis that holds a combined score back."
+    },
+    {
+      "name": "QuadrantChart",
+      "group": "Data display",
+      "summary": "Points on two short scales with the four quadrants named and the target quadrant tinted; points are labelled primary dots, focusable, and always backed by a table of the same data."
     }
   ],
   "assetGroups": [

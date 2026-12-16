@@ -44,6 +44,8 @@ reads tokens and brand files from `design-system/core` and `design-system/brand`
 
 ## History
 
+- 2026-12-16: Software Factory cockpit redesigned from the blueprint (`software-factory/mockups/cockpit-blueprint/`);
+  `StatTile`, `LevelMeter` and `QuadrantChart` added to the design system.
 - 2026-12-16: Software Factory Product Strategy & Architecture Blueprint (`software-factory/architecture/`): YAML model
   and 67 views, diagrams generated in the architecture notation by the new view generator
   (`design-system/tooling/archimate/viewgen.py`).
