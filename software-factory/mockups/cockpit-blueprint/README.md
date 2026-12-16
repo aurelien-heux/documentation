@@ -7,6 +7,9 @@ React port in [`../cockpit-react/`](../cockpit-react/). Made-up data.
 
 Live: https://claude.ai/artifact/UXePc7gvrpVp6KNQ49Z1GD
 
+**Standalone file:** [`cockpit-blueprint.html`](cockpit-blueprint.html) is the built mockup in one HTML file (fonts, styles and
+script inside, no network needed). Open it in a browser. Rebuild it with `npm run build` and copy `dist/index.html` over it.
+
 ## What it shows
 
 | Section | From the blueprint |
