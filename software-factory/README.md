@@ -12,8 +12,8 @@ written.
 | [`architecture/`](architecture/) | TOGAF documents, architecture decisions and notes of the product. Empty for now. | — |
 | [`docs/`](docs/) | Product documents other than architecture: domain, specifications, process (including the artifact versioning rules). Empty for now. | — |
 | [`canvases/`](canvases/) | Design canvases, one folder per canvas. Empty for now. | — |
-| [`mockups/`](mockups/) | `cockpit/`: the cockpit mockup in the AIToolbox design system and shell, one screen per role (actions, programs and projects, domain items, wagons, KPIs, knowledge base, configuration, assistant), on made-up data. | https://claude.ai/artifact/1F9RyDMNK86xGg7GTr7e6D |
-| [`tooling/`](tooling/) | `restyle-cockpit.py`: builds the cockpit page in the AIToolbox design system from the copy of the shared artifact. | — |
+| [`mockups/`](mockups/) | `cockpit-react/`: the cockpit in React on `@aitoolbox/react` (slice 1 of 5). `cockpit/`: the cockpit mockup in the AIToolbox design system and shell, one screen per role (actions, programs and projects, domain items, wagons, KPIs, knowledge base, configuration, assistant), on made-up data. | https://claude.ai/artifact/1F9RyDMNK86xGg7GTr7e6D |
+| [`tooling/`](tooling/) | `restyle-cockpit.py`: builds the HTML cockpit in the AIToolbox design system from the copy of the shared artifact. `build-cockpit-engine.py`: extracts the data, rules and actions of that copy as the engine of the React cockpit. | — |
 
 The live versions will be Claude artifacts, listed in [`../artifact-index.md`](../artifact-index.md); this folder is
 their source of record.
