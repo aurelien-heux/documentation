@@ -49,6 +49,12 @@ Snapshot taken 2026-11-13, updated 2026-11-14. On 2026-11-14 the design canvas w
 | Envs Control (earlier feature-environment mockups) | Page | 2026-10-02 | https://claude.ai/artifact/JggyWDsLU4JGjgiEW2YMfF |
 | Feature environment management ("Gestion des feature envs", earlier iteration) | Design | 2026-09-30 | https://claude.ai/artifact/7j1r3zczfMMc3QLUrzHDtK |
 
+## Software Factory
+
+| Artifact | Type | Last update | Link |
+|---|---|---|---|
+| Software factory cockpit mockup (one screen per role: actions, programs and projects, domain items, wagons, KPIs, knowledge base, configuration, assistant; made-up data; shared by its author, source `software-factory/mockups/cockpit/index.html`) | Page | 2026-12-16 | https://claude.ai/artifact/1F9RyDMNK86xGg7GTr7e6D |
+
 ## Git model and delivery
 
 | Artifact | Type | Last update | Link |
