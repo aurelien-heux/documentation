@@ -72,7 +72,7 @@ export function Logo({
 export type FeatureName = keyof typeof FEATURE_SVG
 
 /**
- * FeatureMark — Sweep, Environments, Docs, Architecture, Chatbot (the brace box) and Notifications. 24 px in the
+ * FeatureMark — Sweep, Environments, Docs, Catalog, Factory, Architecture, Chatbot (the brace box) and Notifications. 24 px in the
  * navigation, 32–48 in feature headers, 64+ in empty states. The light and dark files are drawn as designed (never
  * recoloured); the theme class decides which one shows. `motion="loop"` for a working state (one per screen at most);
  * under reduced motion the static mark shows.
