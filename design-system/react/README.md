@@ -95,3 +95,7 @@ npm pack                # aitoolbox-react-<version>.tgz
 Navigation drawer and bottom navigation bar, search view, date and time pickers, data table with sort and pagination
 (ReUI Data Grid), guided tour, release item, catalog item, the assistant panel, the run output viewer. The Angular
 library is still on tokens 4.x; this package is on 5.0.1.
+
+## Added 2026-12-16
+
+`StepTrack` (with `StepTile`, `StepTrackLegend`): the steps of a piece of work shared by agents and people. `DataList`: label and value rows. `List` / `ListItem`: rows with a title, a supporting line, metadata, lead and trailing slots. Rules in `design-system/core/components/StepTrack`, `DataList` and `List`. They are not in the gallery yet; the Software Factory cockpit (`software-factory/mockups/cockpit-react/`) shows them in use.

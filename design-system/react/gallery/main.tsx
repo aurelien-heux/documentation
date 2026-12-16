@@ -566,7 +566,7 @@ function Gallery() {
             <Logo variant="stacked" size={88} />
             <Logo variant="mark" size={40} />
             <Logo variant="mark-plain" size={24} />
-            {(["sweep", "environments", "docs", "catalog", "architecture", "notifications"] as const).map((f) => (
+            {(["sweep", "environments", "docs", "catalog", "factory", "architecture", "notifications"] as const).map((f) => (
               <FeatureMark key={f} feature={f} size={40} label={f} />
             ))}
             <ChatbotMark size={40} label="Assistant" />

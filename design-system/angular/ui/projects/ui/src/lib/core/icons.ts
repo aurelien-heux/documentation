@@ -36,6 +36,8 @@ export const AIT_ICONS: Record<string, string> = {
   tasks: svg('<path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2"/>'),
   /** Catalog: the feature mark's outline, three tiles and a magnifier in the fourth cell. */
   catalog: svg('<rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><circle cx="16" cy="16" r="2.75"/><path d="M18.1 18.1l2.4 2.4"/>'),
+  /** Factory: the feature mark's outline, a conveyor belt carrying two packages, the last one checked. */
+  factory: svg('<rect x="3" y="15" width="18" height="5.5" rx="2.75"/><rect x="4" y="8" width="4.5" height="4.5" rx="1.2"/><rect x="11.5" y="4" width="8.5" height="8.5" rx="2"/><path d="M13.9 8.4l1.4 1.4 2.6-2.8"/>'),
   environments: svg('<circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/><path d="M7 12h3M14 12h3"/>'),
   swatch: svg('<circle cx="12" cy="12" r="8"/><circle cx="9" cy="10" r="1.2"/><circle cx="14" cy="8.5" r="1.2"/><circle cx="16" cy="13" r="1.2"/>'),
 };
