@@ -1,0 +1,12 @@
+id: view-21-st09
+kind: layered
+archimate: 21 Stakeholder → Requirement → Goal
+title: Stakeholder, requirement, goal — Domain lead (scope migrates)
+renderer: plantuml
+direction: LR
+elements: [ST09, R10, R21, G06, G02]
+relations:
+  - {type: association, from: ST09, to: R10}
+  - {type: influence, from: R10, to: G06}
+  - {type: association, from: ST09, to: R21}
+  - {type: influence, from: R21, to: G02}

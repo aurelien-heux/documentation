@@ -1,0 +1,25 @@
+id: view-08-baseline-engineering-workflow
+kind: layered
+archimate: 08 Baseline Engineering Workflow
+title: Baseline Engineering Workflow — JIRA and SWEEP
+renderer: plantuml
+direction: TB
+elements: [BR01, BP01, BP02, BP03, BP04, BP05, BO01, BO02, BS01, BS02, BS03, BF01, BF02, BF03, BA01, BA02]
+relations:
+  - {type: assignment, from: BA01, to: BF01}
+  - {type: assignment, from: BA02, to: BF02}
+  - {type: assignment, from: BA02, to: BF03}
+  - {type: assignment, from: BR01, to: BP04}
+  - {type: realization, from: BF01, to: BS01}
+  - {type: realization, from: BF02, to: BS02}
+  - {type: realization, from: BF03, to: BS03}
+  - {type: serving, from: BS01, to: BP01}
+  - {type: serving, from: BS02, to: BP02}
+  - {type: serving, from: BS03, to: BP03}
+  - {type: triggering, from: BP01, to: BP02}
+  - {type: triggering, from: BP02, to: BP03}
+  - {type: triggering, from: BP03, to: BP04}
+  - {type: triggering, from: BP04, to: BP05}
+  - {type: access, from: BP01, to: BO01}
+  - {type: access, from: BP03, to: BO02}
+  - {type: access, from: BP04, to: BO02}

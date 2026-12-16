@@ -1,0 +1,11 @@
+flowchart LR
+  subgraph L_strategy["Strategy"]
+    direction TB
+    C09@{ shape: rounded, label: "<b>C09</b><br>Quality Assurance" }
+    C10@{ shape: rounded, label: "<b>C10</b><br>Release & Deployment" }
+    VS03@{ shape: rounded, label: "<b>VS03</b><br>Solution to Production" }
+  end
+  C09 ---|association| VS03
+  C10 ---|association| VS03
+  class C09,C10,VS03 strategy
+  class L_strategy layer

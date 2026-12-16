@@ -1,0 +1,28 @@
+@startuml
+!include ../../../design-system/notation/theme/aitoolbox.puml
+hide stereotype
+left to right direction
+title IT Motivation — G05 Strengthen risk management
+
+AX_Layer(L_motivation, "Motivation")
+  AX_Stakeholder(ITST02, "<b>ITST02</b>\nIT management")
+  AX_Stakeholder(ITST05, "<b>ITST05</b>\nOperations")
+  AX_Stakeholder(ITST06, "<b>ITST06</b>\nRisk & compliance")
+  AX_Driver(D05, "<b>D05</b>\nRisk & regulatory\nexpectations")
+  AX_Assessment(A05, "<b>A05</b>\nControls/evidence\ndispersed")
+  AX_Assessment(A11, "<b>A11</b>\nNo AI-infra fallback")
+  AX_Goal(G05, "<b>G05</b>\nStrengthen risk management")
+  AX_Outcome(O05, "<b>O05</b>\nTraceability & evidence")
+  AX_Goal(G00, "<b>G00</b>\nMaximize sustainable\nbusiness value")
+AX_End()
+
+AX_RelAssociation(ITST02, D05)
+AX_RelAssociation(ITST05, D05)
+AX_RelAssociation(ITST06, D05)
+AX_RelAssociation(D05, A05)
+AX_RelInfluence(A05, G05)
+AX_RelAssociation(D05, A11)
+AX_RelInfluence(A11, G05)
+AX_RelRealization(O05, G05)
+AX_RelAggregation(G00, G05)
+@enduml

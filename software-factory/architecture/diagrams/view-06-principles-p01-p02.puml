@@ -1,0 +1,15 @@
+@startuml
+!include ../../../design-system/notation/theme/aitoolbox.puml
+hide stereotype
+left to right direction
+title Product Vision — P01 Knowledge-driven, P02 End-to-end digitalization
+
+AX_Layer(L_motivation, "Motivation")
+  AX_Principle(P01, "<b>P01</b>\nKnowledge-driven")
+  AX_Principle(P02, "<b>P02</b>\nEnd-to-end digitalization")
+  AX_Goal(PG00, "<b>PG00</b>\nTrusted business change\nthrough a digital,\nknowledge-driven, AI-\nnative lifecycle")
+AX_End()
+
+AX_RelInfluence(P01, PG00)
+AX_RelInfluence(P02, PG00)
+@enduml

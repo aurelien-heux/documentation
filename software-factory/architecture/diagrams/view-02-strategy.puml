@@ -1,0 +1,42 @@
+@startuml
+!include ../../../design-system/notation/theme/aitoolbox.puml
+hide stereotype
+title IT Transformation Strategy
+
+AX_Layer(L_motivation, "Motivation")
+  AX_Goal(G01, "<b>G01</b>\nAccelerate IT delivery")
+  AX_Goal(G02, "<b>G02</b>\nIncrease IT efficiency")
+  AX_Goal(G03, "<b>G03</b>\nMaster IT complexity")
+  AX_Goal(G04, "<b>G04</b>\nImprove solution quality")
+  AX_Goal(G05, "<b>G05</b>\nStrengthen risk management")
+  AX_Goal(G06, "<b>G06</b>\nEmpower IT teams")
+  AX_Goal(G07, "<b>G07</b>\nMeasure and raise AI SDLC\nmaturity")
+AX_End()
+AX_Layer(L_strategy, "Strategy")
+  AX_CourseOfAction(S01, "<b>S01</b>\nDigitalize IT workflows")
+  AX_CourseOfAction(S02, "<b>S02</b>\nEstablish knowledge-driven\nIT")
+  AX_CourseOfAction(S03, "<b>S03</b>\nTransition to AI-native IT")
+  AX_CourseOfAction(S04, "<b>S04</b>\nIndustrialize engineering")
+  AX_CourseOfAction(S05, "<b>S05</b>\nEmbed governance by design")
+AX_End()
+
+AX_RelRealization(S01, G01, "", "up")
+AX_RelRealization(S01, G02, "", "up")
+AX_RelRealization(S01, G05, "", "up")
+AX_RelRealization(S02, G03, "", "up")
+AX_RelRealization(S02, G04, "", "up")
+AX_RelRealization(S02, G05, "", "up")
+AX_RelRealization(S03, G01, "", "up")
+AX_RelRealization(S03, G02, "", "up")
+AX_RelRealization(S03, G06, "", "up")
+AX_RelRealization(S04, G01, "", "up")
+AX_RelRealization(S04, G02, "", "up")
+AX_RelRealization(S04, G04, "", "up")
+AX_RelRealization(S05, G04, "", "up")
+AX_RelRealization(S05, G05, "", "up")
+AX_RelAssociation(S01, G07, "", "up")
+AX_RelAssociation(S02, G07, "", "up")
+AX_RelAssociation(S03, G07, "", "up")
+AX_RelAssociation(S04, G07, "", "up")
+AX_RelAssociation(S05, G07, "", "up")
+@enduml

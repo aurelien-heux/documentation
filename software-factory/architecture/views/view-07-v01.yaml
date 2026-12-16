@@ -1,0 +1,11 @@
+id: view-07-v01
+kind: layered
+archimate: 07 Product Value Proposition
+title: Product Value Proposition — V01 Product Owner / BA
+renderer: plantuml
+direction: LR
+elements: [ST01, V01, R01, G01]
+relations:
+  - {type: association, from: ST01, to: V01}
+  - {type: association, from: V01, to: R01}
+  - {type: influence, from: R01, to: G01}

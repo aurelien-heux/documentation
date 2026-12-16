@@ -1,0 +1,18 @@
+@startuml
+!include ../../../design-system/notation/theme/aitoolbox.puml
+hide stereotype
+title IT Value Streams — VS02 Need to Solution
+
+AX_Layer(L_strategy, "Strategy")
+  AX_ValueStream(VS02, "<b>VS02</b>\nNeed to Solution")
+  AX_ValueStream(VS02_1, "<b>VS02-1</b>\nFrame need")
+  AX_ValueStream(VS02_2, "<b>VS02-2</b>\nassess impacts")
+  AX_ValueStream(VS02_3, "<b>VS02-3</b>\ndefine & validate solution")
+AX_End()
+
+AX_RelComposition(VS02, VS02_1)
+AX_RelComposition(VS02, VS02_2)
+AX_RelComposition(VS02, VS02_3)
+AX_RelTriggering(VS02_1, VS02_2)
+AX_RelTriggering(VS02_2, VS02_3)
+@enduml

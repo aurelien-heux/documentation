@@ -1,0 +1,15 @@
+flowchart LR
+  subgraph L_motivation["Motivation"]
+    direction TB
+    ST09@{ shape: notch-rect, label: "<b>ST09</b><br>Domain lead (scope<br>migrates)" }
+    R10@{ shape: notch-rect, label: "<b>R10</b><br>Role transition" }
+    R21@{ shape: notch-rect, label: "<b>R21</b><br>Migration continuity" }
+    G06@{ shape: notch-rect, label: "<b>G06</b><br>Empower IT teams" }
+    G02@{ shape: notch-rect, label: "<b>G02</b><br>Increase IT efficiency" }
+  end
+  ST09 ---|association| R10
+  R10 -.->|influence| G06
+  ST09 ---|association| R21
+  R21 -.->|influence| G02
+  class ST09,R10,R21,G06,G02 motivation
+  class L_motivation layer

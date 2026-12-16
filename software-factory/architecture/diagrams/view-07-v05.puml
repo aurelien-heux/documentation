@@ -1,0 +1,17 @@
+@startuml
+!include ../../../design-system/notation/theme/aitoolbox.puml
+hide stereotype
+left to right direction
+title Product Value Proposition — V05 Operations
+
+AX_Layer(L_motivation, "Motivation")
+  AX_Stakeholder(ST05, "<b>ST05</b>\nOperations")
+  AX_Value(V05, "<b>V05</b>\nFaster diagnosis and\nchange impact\nunderstanding")
+  AX_Requirement(R05, "<b>R05</b>\nRuntime-to-arch link")
+  AX_Goal(G01, "<b>G01</b>\nAccelerate IT delivery")
+AX_End()
+
+AX_RelAssociation(ST05, V05)
+AX_RelAssociation(V05, R05)
+AX_RelInfluence(R05, G01)
+@enduml

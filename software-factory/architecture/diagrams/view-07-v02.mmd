@@ -1,0 +1,13 @@
+flowchart LR
+  subgraph L_motivation["Motivation"]
+    direction TB
+    ST02@{ shape: notch-rect, label: "<b>ST02</b><br>Architect" }
+    V02@{ shape: stadium, label: "<b>V02</b><br>Reliable as-is context;<br>consistent architecture;<br>reviewable design" }
+    R02@{ shape: notch-rect, label: "<b>R02</b><br>Baseline & design" }
+    G03@{ shape: notch-rect, label: "<b>G03</b><br>Master IT complexity" }
+  end
+  ST02 ---|association| V02
+  V02 ---|association| R02
+  R02 -.->|influence| G03
+  class ST02,V02,R02,G03 motivation
+  class L_motivation layer

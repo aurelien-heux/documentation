@@ -1,0 +1,11 @@
+id: view-07-v04
+kind: layered
+archimate: 07 Product Value Proposition
+title: Product Value Proposition — V04 Tester / QA
+renderer: plantuml
+direction: LR
+elements: [ST04, V04, R04, G04]
+relations:
+  - {type: association, from: ST04, to: V04}
+  - {type: association, from: V04, to: R04}
+  - {type: influence, from: R04, to: G04}

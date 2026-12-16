@@ -1,0 +1,28 @@
+id: view-05-capability-to-value-stream
+kind: layered
+archimate: 05 Capability to Value Stream
+title: Capability to Value Stream
+renderer: plantuml
+direction: LR
+elements: [C01, C02, C03, C04, C05, C06, C07, C08, C11, C12, C13, VS01, VS02, VS03, VS04, VS05, VS06]
+relations:
+  - {type: association, from: C01, to: VS01}
+  - {type: association, from: C02, to: VS01}
+  - {type: association, from: C03, to: VS01}
+  - {type: association, from: C04, to: VS01}
+  - {type: association, from: C04, to: VS02}
+  - {type: association, from: C04, to: VS06}
+  - {type: association, from: C05, to: VS02}
+  - {type: association, from: C06, to: VS02}
+  - {type: association, from: C07, to: VS03}
+  - {type: association, from: C08, to: VS03}
+  - {type: association, from: C08, to: VS06}
+  - {type: association, from: C11, to: VS04}
+  - {type: association, from: C11, to: VS05}
+  - {type: association, from: C12, to: VS04}
+  - {type: association, from: C12, to: VS05}
+  - {type: association, from: C12, to: VS06}
+  - {type: association, from: C13, to: VS02}
+  - {type: association, from: C13, to: VS03}
+  - {type: association, from: C13, to: VS05}
+  - {type: association, from: C13, to: VS06}

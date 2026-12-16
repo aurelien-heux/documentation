@@ -1,0 +1,18 @@
+flowchart TB
+  subgraph L_strategy["Strategy"]
+    direction LR
+    VS04@{ shape: rounded, label: "<b>VS04</b><br>Request to Fulfillment" }
+    VS04_1@{ shape: rounded, label: "<b>VS04-1</b><br>Capture" }
+    VS04_2@{ shape: rounded, label: "<b>VS04-2</b><br>qualify" }
+    VS04_3@{ shape: rounded, label: "<b>VS04-3</b><br>fulfill" }
+    VS04_4@{ shape: rounded, label: "<b>VS04-4</b><br>confirm" }
+  end
+  VS04 -->|composition| VS04_1
+  VS04 -->|composition| VS04_2
+  VS04 -->|composition| VS04_3
+  VS04 -->|composition| VS04_4
+  VS04_1 ==>|triggering| VS04_2
+  VS04_2 ==>|triggering| VS04_3
+  VS04_3 ==>|triggering| VS04_4
+  class VS04,VS04_1,VS04_2,VS04_3,VS04_4 strategy
+  class L_strategy layer

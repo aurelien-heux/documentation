@@ -1,0 +1,31 @@
+@startuml
+!include ../../../design-system/notation/theme/aitoolbox.puml
+hide stereotype
+left to right direction
+title IT Motivation — G03 Master IT complexity
+
+AX_Layer(L_motivation, "Motivation")
+  AX_Stakeholder(ITST02, "<b>ITST02</b>\nIT management")
+  AX_Stakeholder(ITST04, "<b>ITST04</b>\nArchitects")
+  AX_Stakeholder(ITST05, "<b>ITST05</b>\nOperations")
+  AX_Driver(D03, "<b>D03</b>\nIT landscape complexity")
+  AX_Assessment(A03, "<b>A03</b>\nFragmented knowledge,\nexpert dependency")
+  AX_Assessment(A09, "<b>A09</b>\nTool ownership outside the\nfactory")
+  AX_Assessment(A10, "<b>A10</b>\nUneven domain maturity")
+  AX_Goal(G03, "<b>G03</b>\nMaster IT complexity")
+  AX_Outcome(O03, "<b>O03</b>\nArchitecture coverage")
+  AX_Goal(G00, "<b>G00</b>\nMaximize sustainable\nbusiness value")
+AX_End()
+
+AX_RelAssociation(ITST02, D03)
+AX_RelAssociation(ITST04, D03)
+AX_RelAssociation(ITST05, D03)
+AX_RelAssociation(D03, A03)
+AX_RelInfluence(A03, G03)
+AX_RelAssociation(D03, A09)
+AX_RelInfluence(A09, G03)
+AX_RelAssociation(D03, A10)
+AX_RelInfluence(A10, G03)
+AX_RelRealization(O03, G03)
+AX_RelAggregation(G00, G03)
+@enduml

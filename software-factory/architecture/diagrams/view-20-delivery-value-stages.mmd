@@ -1,0 +1,37 @@
+flowchart LR
+  subgraph L_business["Business"]
+    direction TB
+    TP03@{ shape: rounded, label: "<b>TP03</b><br>Detail solution" }
+    TP04@{ shape: rounded, label: "<b>TP04</b><br>Build solution" }
+    TP05@{ shape: rounded, label: "<b>TP05</b><br>Verify solution" }
+    TP06@{ shape: rounded, label: "<b>TP06</b><br>Deploy & release" }
+  end
+  subgraph L_application["Application"]
+    direction TB
+    AS03@{ shape: rounded, label: "<b>AS03</b><br>Detailed design generation<br>& validation" }
+    AS04@{ shape: rounded, label: "<b>AS04</b><br>Code generation & change<br>preparation" }
+    AS05@{ shape: rounded, label: "<b>AS05</b><br>Test & control automation" }
+    AS06@{ shape: rounded, label: "<b>AS06</b><br>Release & deployment<br>coordination" }
+    KO03@{ shape: div-rect, label: "<b>KO03</b><br>Architecture baseline" }
+    KO04@{ shape: div-rect, label: "<b>KO04</b><br>Validated detailed design" }
+    KO02@{ shape: div-rect, label: "<b>KO02</b><br>Source code repositories" }
+    KO05@{ shape: div-rect, label: "<b>KO05</b><br>Review and test evidence" }
+  end
+  AS03 -->|serving| TP03
+  AS04 -->|serving| TP04
+  AS05 -->|serving| TP05
+  AS06 -->|serving| TP06
+  TP03 ==>|triggering| TP04
+  TP04 ==>|triggering| TP05
+  TP05 ==>|triggering| TP06
+  TP03 -.->|access: reads| KO03
+  TP03 -.->|access: writes| KO04
+  TP04 -.->|access: reads| KO04
+  TP04 -.->|access: writes| KO02
+  TP05 -.->|access: reads| KO02
+  TP05 -.->|access: writes| KO05
+  TP06 -.->|access: reads| KO05
+  class TP03,TP04,TP05,TP06 business
+  class L_business layer
+  class AS03,AS04,AS05,AS06,KO03,KO04,KO02,KO05 application
+  class L_application layer

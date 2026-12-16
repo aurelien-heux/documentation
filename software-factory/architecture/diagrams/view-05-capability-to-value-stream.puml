@@ -1,0 +1,47 @@
+@startuml
+!include ../../../design-system/notation/theme/aitoolbox.puml
+hide stereotype
+left to right direction
+title Capability to Value Stream
+
+AX_Layer(L_strategy, "Strategy")
+  AX_Capability(C01, "<b>C01</b>\nIT Strategy & Governance")
+  AX_Capability(C02, "<b>C02</b>\nPortfolio Management")
+  AX_Capability(C03, "<b>C03</b>\nEnterprise Architecture")
+  AX_Capability(C04, "<b>C04</b>\nProduct Management")
+  AX_Capability(C05, "<b>C05</b>\nRequirements Management")
+  AX_Capability(C06, "<b>C06</b>\nSolution Architecture")
+  AX_Capability(C07, "<b>C07</b>\nDetailed Design")
+  AX_Capability(C08, "<b>C08</b>\nSoftware Engineering")
+  AX_Capability(C11, "<b>C11</b>\nIT Service Management")
+  AX_Capability(C12, "<b>C12</b>\nIT Operations")
+  AX_Capability(C13, "<b>C13</b>\nKnowledge Management")
+  AX_ValueStream(VS01, "<b>VS01</b>\nStrategy to Investment")
+  AX_ValueStream(VS02, "<b>VS02</b>\nNeed to Solution")
+  AX_ValueStream(VS03, "<b>VS03</b>\nSolution to Production")
+  AX_ValueStream(VS04, "<b>VS04</b>\nRequest to Fulfillment")
+  AX_ValueStream(VS05, "<b>VS05</b>\nDetect to Restore")
+  AX_ValueStream(VS06, "<b>VS06</b>\nInsight to Improvement")
+AX_End()
+
+AX_RelAssociation(C01, VS01)
+AX_RelAssociation(C02, VS01)
+AX_RelAssociation(C03, VS01)
+AX_RelAssociation(C04, VS01)
+AX_RelAssociation(C04, VS02)
+AX_RelAssociation(C04, VS06)
+AX_RelAssociation(C05, VS02)
+AX_RelAssociation(C06, VS02)
+AX_RelAssociation(C07, VS03)
+AX_RelAssociation(C08, VS03)
+AX_RelAssociation(C08, VS06)
+AX_RelAssociation(C11, VS04)
+AX_RelAssociation(C11, VS05)
+AX_RelAssociation(C12, VS04)
+AX_RelAssociation(C12, VS05)
+AX_RelAssociation(C12, VS06)
+AX_RelAssociation(C13, VS02)
+AX_RelAssociation(C13, VS03)
+AX_RelAssociation(C13, VS05)
+AX_RelAssociation(C13, VS06)
+@enduml

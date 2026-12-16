@@ -1,0 +1,13 @@
+id: view-04-vs02
+kind: layered
+archimate: 04 IT Value Streams
+title: IT Value Streams — VS02 Need to Solution
+renderer: plantuml
+direction: TB
+elements: [VS02, VS02-1, VS02-2, VS02-3]
+relations:
+  - {type: composition, from: VS02, to: VS02-1}
+  - {type: composition, from: VS02, to: VS02-2}
+  - {type: composition, from: VS02, to: VS02-3}
+  - {type: triggering, from: VS02-1, to: VS02-2}
+  - {type: triggering, from: VS02-2, to: VS02-3}

@@ -1,0 +1,15 @@
+id: view-16-product-value-framework
+kind: layered
+archimate: 16 Product Value Framework
+title: Product Value Framework — outcomes and goals
+renderer: plantuml
+direction: LR
+elements: [O01, O02, O03, O04, O05, O06, O07, G01, G02, G03, G04, G05, G06, G07]
+relations:
+  - {type: realization, from: O01, to: G01}
+  - {type: realization, from: O02, to: G02}
+  - {type: realization, from: O03, to: G03}
+  - {type: realization, from: O04, to: G04}
+  - {type: realization, from: O05, to: G05}
+  - {type: realization, from: O06, to: G06}
+  - {type: association, from: G07, to: O07}

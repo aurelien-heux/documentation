@@ -1,0 +1,11 @@
+flowchart LR
+  subgraph L_motivation["Motivation"]
+    direction TB
+    ST11@{ shape: notch-rect, label: "<b>ST11</b><br>Factory team / agent eng." }
+    R19@{ shape: notch-rect, label: "<b>R19</b><br>No silent regression" }
+    G04@{ shape: notch-rect, label: "<b>G04</b><br>Improve solution quality" }
+  end
+  ST11 ---|association| R19
+  R19 -.->|influence| G04
+  class ST11,R19,G04 motivation
+  class L_motivation layer

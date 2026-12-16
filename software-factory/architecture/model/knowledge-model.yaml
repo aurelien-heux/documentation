@@ -1,0 +1,9 @@
+# Software Factory blueprint — model elements: knowledge-model
+# short: label used on diagrams when the name is long. detail: description from the catalogue.
+- {id: MG01, type: goal, name: 'Unified, AI-ready, governed knowledge model'}
+- {id: DF1, type: driver, name: Heterogeneous knowledge sources, detail: Several modelling paradigms must coexist without loss.}
+- {id: DF2, type: driver, name: AI-readiness, detail: 'Agents need one uniform graph (retrieval, reasoning, checking).'}
+- {id: DF3, type: driver, name: Interoperability without lock-in, detail: Keep each standard's vocabulary; agree only on the format.}
+- {id: DF4, type: driver, name: Governance as code, detail: 'YAML in one repository, reviewed and checked like source.'}
+- {id: DF5, type: driver, name: Longevity & evolvability, detail: Add a notation (M2) under a stable grammar (M3) without rebuilding models.}
+- {id: DF6, type: driver, name: Scale & consistency, detail: '~19,000 converted elements need a checkable, uniform structure.'}

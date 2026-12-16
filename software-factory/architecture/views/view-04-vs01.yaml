@@ -1,0 +1,13 @@
+id: view-04-vs01
+kind: layered
+archimate: 04 IT Value Streams
+title: IT Value Streams — VS01 Strategy to Investment
+renderer: plantuml
+direction: TB
+elements: [VS01, VS01-1, VS01-2, VS01-3]
+relations:
+  - {type: composition, from: VS01, to: VS01-1}
+  - {type: composition, from: VS01, to: VS01-2}
+  - {type: composition, from: VS01, to: VS01-3}
+  - {type: triggering, from: VS01-1, to: VS01-2}
+  - {type: triggering, from: VS01-2, to: VS01-3}

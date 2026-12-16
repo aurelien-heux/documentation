@@ -1,0 +1,60 @@
+id: view-15-product-roadmap
+kind: layered
+archimate: 15 Product Roadmap
+title: Product Roadmap — plateaus, gaps and work packages
+renderer: plantuml
+direction: LR
+note: The first relation (PL0 to PL1) was not readable in the recording and is assumed from the two that follow it (PL1 to PL2, PL2 to PL3).
+elements: [PL0, PL1, PL2, PL3, WP01, WP02, WP03, WP04, WP05, WP06, GAP01, GAP02, GAP03, GAP04, GAP05, GAP06, GAP07, GAP08, GAP09, GAP10, GAP11, GAP12, GAP13]
+relations:
+  - {type: association, from: PL0, to: PL1}
+  - {type: association, from: PL0, to: GAP01}
+  - {type: association, from: PL0, to: GAP02}
+  - {type: association, from: PL0, to: GAP03}
+  - {type: association, from: PL0, to: GAP04}
+  - {type: association, from: PL1, to: PL2}
+  - {type: association, from: PL1, to: GAP05}
+  - {type: association, from: PL1, to: GAP06}
+  - {type: association, from: PL1, to: GAP07}
+  - {type: association, from: PL2, to: PL3}
+  - {type: association, from: PL2, to: GAP08}
+  - {type: association, from: GAP01, to: PL1}
+  - {type: association, from: GAP02, to: PL1}
+  - {type: association, from: GAP03, to: PL1}
+  - {type: association, from: GAP04, to: PL1}
+  - {type: association, from: GAP05, to: PL2}
+  - {type: association, from: GAP06, to: PL2}
+  - {type: association, from: GAP07, to: PL2}
+  - {type: association, from: GAP08, to: PL3}
+  - {type: association, from: WP01, to: PL0}
+  - {type: association, from: WP01, to: PL1}
+  - {type: association, from: WP01, to: GAP01}
+  - {type: triggering, from: WP01, to: WP02}
+  - {type: association, from: WP02, to: PL0}
+  - {type: association, from: WP02, to: PL1}
+  - {type: association, from: WP02, to: GAP02}
+  - {type: association, from: WP02, to: GAP03}
+  - {type: association, from: WP02, to: GAP04}
+  - {type: association, from: WP02, to: GAP05}
+  - {type: triggering, from: WP02, to: WP03}
+  - {type: triggering, from: WP02, to: WP04}
+  - {type: association, from: WP03, to: PL1}
+  - {type: association, from: WP03, to: PL2}
+  - {type: association, from: WP03, to: GAP06}
+  - {type: association, from: WP03, to: GAP07}
+  - {type: triggering, from: WP03, to: WP05}
+  - {type: association, from: WP04, to: PL1}
+  - {type: association, from: WP04, to: PL2}
+  - {type: association, from: WP04, to: GAP05}
+  - {type: association, from: WP04, to: GAP01, label: addresses}
+  - {type: triggering, from: WP04, to: WP05}
+  - {type: association, from: WP05, to: PL2}
+  - {type: association, from: WP05, to: PL3}
+  - {type: association, from: WP05, to: GAP08}
+  - {type: association, from: WP06, to: PL0}
+  - {type: association, from: WP06, to: PL1, label: transition scope}
+  - {type: association, from: WP06, to: GAP09}
+  - {type: association, from: WP06, to: GAP10}
+  - {type: association, from: WP06, to: GAP11}
+  - {type: association, from: WP06, to: GAP12}
+  - {type: association, from: WP06, to: GAP13}

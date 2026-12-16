@@ -1,0 +1,15 @@
+@startuml
+!include ../../../design-system/notation/theme/aitoolbox.puml
+hide stereotype
+left to right direction
+title Stakeholder, requirement, goal — Release manager
+
+AX_Layer(L_motivation, "Motivation")
+  AX_Stakeholder(ST10, "<b>ST10</b>\nRelease manager")
+  AX_Requirement(R15, "<b>R15</b>\nProgressive release")
+  AX_Goal(G05, "<b>G05</b>\nStrengthen risk management")
+AX_End()
+
+AX_RelAssociation(ST10, R15)
+AX_RelInfluence(R15, G05)
+@enduml

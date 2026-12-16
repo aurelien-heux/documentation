@@ -1,0 +1,19 @@
+@startuml
+!include ../../../design-system/notation/theme/aitoolbox.puml
+hide stereotype
+left to right direction
+title Stakeholder, requirement, goal — Domain lead (scope migrates)
+
+AX_Layer(L_motivation, "Motivation")
+  AX_Stakeholder(ST09, "<b>ST09</b>\nDomain lead (scope\nmigrates)")
+  AX_Requirement(R10, "<b>R10</b>\nRole transition")
+  AX_Requirement(R21, "<b>R21</b>\nMigration continuity")
+  AX_Goal(G06, "<b>G06</b>\nEmpower IT teams")
+  AX_Goal(G02, "<b>G02</b>\nIncrease IT efficiency")
+AX_End()
+
+AX_RelAssociation(ST09, R10)
+AX_RelInfluence(R10, G06)
+AX_RelAssociation(ST09, R21)
+AX_RelInfluence(R21, G02)
+@enduml

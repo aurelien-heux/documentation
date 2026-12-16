@@ -1,0 +1,16 @@
+id: view-11-ac02-knowledge-platform
+kind: layered
+archimate: 11 Logical Application Architecture
+title: Logical Application Architecture — AC02 Knowledge Platform
+renderer: plantuml
+direction: LR
+elements: [AC02, AF08, AF09, AF10, AS08, AS09, AS10]
+relations:
+  - {type: assignment, from: AC02, to: AF08}
+  - {type: assignment, from: AC02, to: AF09}
+  - {type: assignment, from: AC02, to: AF10}
+  - {type: realization, from: AF08, to: AS08}
+  - {type: flow, from: AF08, to: AF09}
+  - {type: realization, from: AF09, to: AS09}
+  - {type: flow, from: AF09, to: AF10}
+  - {type: realization, from: AF10, to: AS10}

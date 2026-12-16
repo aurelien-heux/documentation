@@ -1,0 +1,17 @@
+@startuml
+!include ../../../design-system/notation/theme/aitoolbox.puml
+hide stereotype
+left to right direction
+title Product Value Proposition — V03 Developer
+
+AX_Layer(L_motivation, "Motivation")
+  AX_Stakeholder(ST03, "<b>ST03</b>\nDeveloper")
+  AX_Value(V03, "<b>V03</b>\nLess context switching;\nreviewable code aligned\nwith validated design")
+  AX_Requirement(R03, "<b>R03</b>\nCode/PR trace")
+  AX_Goal(G05, "<b>G05</b>\nStrengthen risk management")
+AX_End()
+
+AX_RelAssociation(ST03, V03)
+AX_RelAssociation(V03, R03)
+AX_RelInfluence(R03, G05)
+@enduml

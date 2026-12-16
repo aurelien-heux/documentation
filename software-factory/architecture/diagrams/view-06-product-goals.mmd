@@ -1,0 +1,29 @@
+flowchart LR
+  subgraph L_motivation["Motivation"]
+    direction TB
+    PG00@{ shape: notch-rect, label: "<b>PG00</b><br>Trusted business change<br>through a digital,<br>knowledge-driven, AI-<br>native lifecycle" }
+    PG01@{ shape: notch-rect, label: "<b>PG01</b><br>Deliver connected IT<br>workflows" }
+    PG02@{ shape: notch-rect, label: "<b>PG02</b><br>Provide trustworthy,<br>actionable knowledge" }
+    PG03@{ shape: notch-rect, label: "<b>PG03</b><br>Enable contextualized<br>agentic execution" }
+    PG04@{ shape: notch-rect, label: "<b>PG04</b><br>Provide verifiable,<br>controlled delivery" }
+    O01@{ shape: notch-rect, label: "<b>O01</b><br>Reduced lead time" }
+    O02@{ shape: notch-rect, label: "<b>O02</b><br>Reduced cost of change" }
+    O03@{ shape: notch-rect, label: "<b>O03</b><br>Architecture coverage" }
+    O04@{ shape: notch-rect, label: "<b>O04</b><br>Reduced defects / rework" }
+    O05@{ shape: notch-rect, label: "<b>O05</b><br>Traceability & evidence" }
+  end
+  PG00 -->|aggregation| PG01
+  PG00 -->|aggregation| PG02
+  PG00 -->|aggregation| PG03
+  PG00 -->|aggregation| PG04
+  PG01 -.->|influence| O01
+  PG01 -.->|influence| O02
+  PG02 -.->|influence| O03
+  PG02 -.->|influence| O05
+  PG03 -.->|influence| O01
+  PG03 -.->|influence| O02
+  PG03 -.->|influence| O04
+  PG04 -.->|influence| O04
+  PG04 -.->|influence| O05
+  class PG00,PG01,PG02,PG03,PG04,O01,O02,O03,O04,O05 motivation
+  class L_motivation layer

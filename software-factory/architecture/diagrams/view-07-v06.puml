@@ -1,0 +1,17 @@
+@startuml
+!include ../../../design-system/notation/theme/aitoolbox.puml
+hide stereotype
+left to right direction
+title Product Value Proposition — V06 Risk & Compliance
+
+AX_Layer(L_motivation, "Motivation")
+  AX_Stakeholder(ST06, "<b>ST06</b>\nRisk & Compliance")
+  AX_Value(V06, "<b>V06</b>\nEarlier checks; audit-\nready decision trail")
+  AX_Requirement(R06, "<b>R06</b>\nControls & evidence")
+  AX_Goal(G05, "<b>G05</b>\nStrengthen risk management")
+AX_End()
+
+AX_RelAssociation(ST06, V06)
+AX_RelAssociation(V06, R06)
+AX_RelInfluence(R06, G05)
+@enduml

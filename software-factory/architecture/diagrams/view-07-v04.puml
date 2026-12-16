@@ -1,0 +1,17 @@
+@startuml
+!include ../../../design-system/notation/theme/aitoolbox.puml
+hide stereotype
+left to right direction
+title Product Value Proposition — V04 Tester / QA
+
+AX_Layer(L_motivation, "Motivation")
+  AX_Stakeholder(ST04, "<b>ST04</b>\nTester / QA")
+  AX_Value(V04, "<b>V04</b>\nEarlier coverage; reusable\ntests; evidence linked to\nrequirements")
+  AX_Requirement(R04, "<b>R04</b>\nTest evidence")
+  AX_Goal(G04, "<b>G04</b>\nImprove solution quality")
+AX_End()
+
+AX_RelAssociation(ST04, V04)
+AX_RelAssociation(V04, R04)
+AX_RelInfluence(R04, G04)
+@enduml

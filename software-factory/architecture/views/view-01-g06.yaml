@@ -1,0 +1,16 @@
+id: view-01-g06
+kind: layered
+archimate: 01 IT Motivation
+title: IT Motivation — G06 Empower IT teams
+renderer: plantuml
+direction: LR
+elements: [ITST02, ITST03, D06, A06, A12, G06, O06, G00]
+relations:
+  - {type: association, from: ITST02, to: D06}
+  - {type: association, from: ITST03, to: D06}
+  - {type: association, from: D06, to: A06}
+  - {type: influence, from: A06, to: G06}
+  - {type: association, from: D06, to: A12}
+  - {type: influence, from: A12, to: G06}
+  - {type: realization, from: O06, to: G06}
+  - {type: aggregation, from: G00, to: G06}

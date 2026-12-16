@@ -1,0 +1,26 @@
+flowchart LR
+  subgraph L_motivation["Motivation"]
+    direction TB
+    SV07@{ shape: stadium, label: "<b>SV07</b><br>Build-ready validated<br>design, less downstream<br>rework" }
+    SV08@{ shape: stadium, label: "<b>SV08</b><br>Working, reviewable change<br>aligned to design" }
+    SV09@{ shape: stadium, label: "<b>SV09</b><br>Evidence the change<br>behaves and is controlled" }
+    SV10@{ shape: stadium, label: "<b>SV10</b><br>Change safely in<br>production, available to<br>users" }
+  end
+  subgraph L_strategy["Strategy"]
+    direction TB
+    VS03_1@{ shape: rounded, label: "<b>VS03-1</b><br>Detail design" }
+    VS03_2@{ shape: rounded, label: "<b>VS03-2</b><br>build" }
+    VS03_3@{ shape: rounded, label: "<b>VS03-3</b><br>verify" }
+    VS03_4@{ shape: rounded, label: "<b>VS03-4</b><br>deploy & release" }
+  end
+  VS03_1 ==>|triggering| VS03_2
+  VS03_2 ==>|triggering| VS03_3
+  VS03_3 ==>|triggering| VS03_4
+  VS03_1 ---|association| SV07
+  VS03_2 ---|association| SV08
+  VS03_3 ---|association| SV09
+  VS03_4 ---|association| SV10
+  class VS03_1,VS03_2,VS03_3,VS03_4 strategy
+  class L_strategy layer
+  class SV07,SV08,SV09,SV10 motivation
+  class L_motivation layer

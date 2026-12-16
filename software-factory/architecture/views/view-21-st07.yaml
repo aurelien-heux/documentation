@@ -1,0 +1,10 @@
+id: view-21-st07
+kind: layered
+archimate: 21 Stakeholder → Requirement → Goal
+title: Stakeholder, requirement, goal — IT Management
+renderer: plantuml
+direction: LR
+elements: [ST07, R18, G05]
+relations:
+  - {type: association, from: ST07, to: R18}
+  - {type: influence, from: R18, to: G05}

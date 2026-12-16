@@ -1,0 +1,25 @@
+# Software Factory blueprint — model elements: roadmap
+# short: label used on diagrams when the name is long. detail: description from the catalogue.
+- {id: GAP01, type: gap, name: Knowledge baseline, detail: Reconstruct and reconcile architecture from docs/code; validate scope and provenance.}
+- {id: GAP02, type: gap, name: Context discontinuity, detail: 'Provide engineering workflows with linked, validated design knowledge in addition to change request context.'}
+- {id: GAP03, type: gap, name: Delivery traceability, detail: 'Connect need, design, code, tests and PR approvals; validate coverage.'}
+- {id: GAP04, type: gap, name: Governance evidence, detail: 'Integrate policy checks, human approvals and audit trail into workflow.'}
+- {id: GAP05, type: gap, name: Design workflow, detail: Standardize and digitalize selected framing/design activity.}
+- {id: GAP06, type: gap, name: Engineering evolution, detail: Integrate reusable engineering automation services within the target engineering journey.}
+- {id: GAP07, type: gap, name: Quality automation, detail: Link validation evidence to requirements and design.}
+- {id: GAP08, type: gap, name: Lifecycle coverage, detail: 'Expand to release, run and continuous improvement.'}
+- {id: GAP09, type: gap, name: Delivery maturity unlockers (D2–D4), detail: No CI / branch-protection / coverage-gate / auto-merge / IaC / rollback mechanics named; instrument the D-axis signal sources against AS04–06.}
+- {id: GAP10, type: gap, name: Governance evidence & policy-as-code (G3–G4), detail: 'No auto-generated release notes / diagrams / runbooks, no machine-readable control repository, no committee-automation path.'}
+- {id: GAP11, type: gap, name: Machine-retrievable context & agent tooling (C3–C4), detail: 'No named connector / MCP registry, skills registry, corpus scoping per app, freshness gate or durable memory.'}
+- {id: GAP12, type: gap, name: Machine-readable & generative specification (S3–S4), detail: No structured-requirement / requirement↔test traceability / agentic-intake mechanism named against AS01–02; QA Boost-equivalent not referenced.}
+- {id: GAP13, type: gap, name: No maturity measurement & scoring service, detail: 'No application service instruments the AI SDLC maturity index itself (per-repo / app D/G/C/S scoring, rollup, management view).'}
+- {id: PL0, type: plateau, name: Baseline, detail: Current landscape}
+- {id: PL1, type: plateau, name: Connected pilot, detail: Knowledge + digital flow}
+- {id: PL2, type: plateau, name: Scale, detail: Integrated AI-assisted flow}
+- {id: PL3, type: plateau, name: AI-native, detail: Risk-based agentic execution}
+- {id: WP01, type: work-package, name: Pilot baseline, detail: 'AS08–10: ingest scoped business docs and code, reconcile knowledge and publish validated baseline. Exit evidence: expert acceptance; source links; coverage threshold agreed. Access and source ownership required.'}
+- {id: WP02, type: work-package, name: Controlled workflow, detail: 'AS03, 11, 12: digitalize selected design-to-code flow with risk controls. Exit evidence: end-to-end trace; approval gates; evaluation suite and rollback tested. WP01 and platform access.'}
+- {id: WP03, type: work-package, name: Engineering integration, detail: 'AS04, 05: integrate code/PR and test services; reuse and migrate existing engineering automation as appropriate. Exit evidence: reviewable PR, linked test evidence, quality non-regression, pilot user adoption. WP02.'}
+- {id: WP04, type: work-package, name: Extend upstream & reuse, detail: 'AS01, 02: add contextual framing/solution design; expand knowledge coverage across teams. Exit evidence: measured lead-time/effort benefit and reusable standards. WP01–02.'}
+- {id: WP05, type: work-package, name: Scale lifecycle, detail: 'AS06, 07, 11, 12: extend to release/run; increase agent autonomy where authorized. Exit evidence: operational readiness, risk approval, ongoing evaluation, value proven. WP03–04.'}
+- {id: WP06, type: work-package, name: Maturity baseline & reporting, detail: 'AS13: score D/G/C/S per repo from A-signals first; publish the 4-number management view. Exit evidence: mapping coverage and first autonomy/scope distribution published. Runs in parallel with WP01.'}

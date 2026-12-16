@@ -1,0 +1,27 @@
+@startuml
+!include ../../../design-system/notation/theme/aitoolbox.puml
+hide stereotype
+left to right direction
+title Value produced per stage — VS06 Insight to Improvement
+
+AX_Layer(L_motivation, "Motivation")
+  AX_Value(SV19, "<b>SV19</b>\nActionable insight from\nruntime and feedback")
+  AX_Value(SV20, "<b>SV20</b>\nPrioritized improvement\nbacklog aligned to value")
+  AX_Value(SV21, "<b>SV21</b>\nDelivered improvement")
+  AX_Value(SV22, "<b>SV22</b>\nEvidenced benefit\ninforming the next cycle")
+AX_End()
+AX_Layer(L_strategy, "Strategy")
+  AX_ValueStream(VS06_1, "<b>VS06-1</b>\nCollect insight")
+  AX_ValueStream(VS06_2, "<b>VS06-2</b>\nprioritize")
+  AX_ValueStream(VS06_3, "<b>VS06-3</b>\nimplement")
+  AX_ValueStream(VS06_4, "<b>VS06-4</b>\nassess benefit")
+AX_End()
+
+AX_RelTriggering(VS06_1, VS06_2)
+AX_RelTriggering(VS06_2, VS06_3)
+AX_RelTriggering(VS06_3, VS06_4)
+AX_RelAssociation(VS06_1, SV19)
+AX_RelAssociation(VS06_2, SV20)
+AX_RelAssociation(VS06_3, SV21)
+AX_RelAssociation(VS06_4, SV22)
+@enduml

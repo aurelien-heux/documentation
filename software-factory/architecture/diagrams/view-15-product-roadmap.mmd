@@ -1,0 +1,80 @@
+flowchart LR
+  subgraph L_implementation["Implementation & migration"]
+    direction TB
+    PL0@{ shape: rect, label: "<b>PL0</b><br>Baseline" }
+    PL1@{ shape: rect, label: "<b>PL1</b><br>Connected pilot" }
+    PL2@{ shape: rect, label: "<b>PL2</b><br>Scale" }
+    PL3@{ shape: rect, label: "<b>PL3</b><br>AI-native" }
+    WP01@{ shape: rounded, label: "<b>WP01</b><br>Pilot baseline" }
+    WP02@{ shape: rounded, label: "<b>WP02</b><br>Controlled workflow" }
+    WP03@{ shape: rounded, label: "<b>WP03</b><br>Engineering integration" }
+    WP04@{ shape: rounded, label: "<b>WP04</b><br>Extend upstream & reuse" }
+    WP05@{ shape: rounded, label: "<b>WP05</b><br>Scale lifecycle" }
+    WP06@{ shape: rounded, label: "<b>WP06</b><br>Maturity baseline &<br>reporting" }
+    GAP01@{ shape: rect, label: "<b>GAP01</b><br>Knowledge baseline" }
+    GAP02@{ shape: rect, label: "<b>GAP02</b><br>Context discontinuity" }
+    GAP03@{ shape: rect, label: "<b>GAP03</b><br>Delivery traceability" }
+    GAP04@{ shape: rect, label: "<b>GAP04</b><br>Governance evidence" }
+    GAP05@{ shape: rect, label: "<b>GAP05</b><br>Design workflow" }
+    GAP06@{ shape: rect, label: "<b>GAP06</b><br>Engineering evolution" }
+    GAP07@{ shape: rect, label: "<b>GAP07</b><br>Quality automation" }
+    GAP08@{ shape: rect, label: "<b>GAP08</b><br>Lifecycle coverage" }
+    GAP09@{ shape: rect, label: "<b>GAP09</b><br>Delivery maturity<br>unlockers (D2–D4)" }
+    GAP10@{ shape: rect, label: "<b>GAP10</b><br>Governance evidence &<br>policy-as-code (G3–G4)" }
+    GAP11@{ shape: rect, label: "<b>GAP11</b><br>Machine-retrievable<br>context & agent tooling<br>(C3–C4)" }
+    GAP12@{ shape: rect, label: "<b>GAP12</b><br>Machine-readable &<br>generative specification<br>(S3–S4)" }
+    GAP13@{ shape: rect, label: "<b>GAP13</b><br>No maturity measurement &<br>scoring service" }
+  end
+  PL0 ---|association| PL1
+  PL0 ---|association| GAP01
+  PL0 ---|association| GAP02
+  PL0 ---|association| GAP03
+  PL0 ---|association| GAP04
+  PL1 ---|association| PL2
+  PL1 ---|association| GAP05
+  PL1 ---|association| GAP06
+  PL1 ---|association| GAP07
+  PL2 ---|association| PL3
+  PL2 ---|association| GAP08
+  GAP01 ---|association| PL1
+  GAP02 ---|association| PL1
+  GAP03 ---|association| PL1
+  GAP04 ---|association| PL1
+  GAP05 ---|association| PL2
+  GAP06 ---|association| PL2
+  GAP07 ---|association| PL2
+  GAP08 ---|association| PL3
+  WP01 ---|association| PL0
+  WP01 ---|association| PL1
+  WP01 ---|association| GAP01
+  WP01 ==>|triggering| WP02
+  WP02 ---|association| PL0
+  WP02 ---|association| PL1
+  WP02 ---|association| GAP02
+  WP02 ---|association| GAP03
+  WP02 ---|association| GAP04
+  WP02 ---|association| GAP05
+  WP02 ==>|triggering| WP03
+  WP02 ==>|triggering| WP04
+  WP03 ---|association| PL1
+  WP03 ---|association| PL2
+  WP03 ---|association| GAP06
+  WP03 ---|association| GAP07
+  WP03 ==>|triggering| WP05
+  WP04 ---|association| PL1
+  WP04 ---|association| PL2
+  WP04 ---|association| GAP05
+  WP04 ---|association: addresses| GAP01
+  WP04 ==>|triggering| WP05
+  WP05 ---|association| PL2
+  WP05 ---|association| PL3
+  WP05 ---|association| GAP08
+  WP06 ---|association| PL0
+  WP06 ---|association: transition scope| PL1
+  WP06 ---|association| GAP09
+  WP06 ---|association| GAP10
+  WP06 ---|association| GAP11
+  WP06 ---|association| GAP12
+  WP06 ---|association| GAP13
+  class PL0,PL1,PL2,PL3,WP01,WP02,WP03,WP04,WP05,WP06,GAP01,GAP02,GAP03,GAP04,GAP05,GAP06,GAP07,GAP08,GAP09,GAP10,GAP11,GAP12,GAP13 implementation
+  class L_implementation layer

@@ -1,0 +1,17 @@
+@startuml
+!include ../../../design-system/notation/theme/aitoolbox.puml
+hide stereotype
+left to right direction
+title Product Value Proposition — V08 IT Management
+
+AX_Layer(L_motivation, "Motivation")
+  AX_Stakeholder(ST07, "<b>ST07</b>\nIT Management")
+  AX_Value(V08, "<b>V08</b>\nKnow where the estate\nstands against the CIB\nmaturity index and which\naxis to fund next")
+  AX_Requirement(R08, "<b>R08</b>\nAI SDLC maturity")
+  AX_Goal(G07, "<b>G07</b>\nMeasure and raise AI SDLC\nmaturity")
+AX_End()
+
+AX_RelAssociation(ST07, V08)
+AX_RelAssociation(V08, R08)
+AX_RelInfluence(R08, G07)
+@enduml

@@ -1,0 +1,11 @@
+id: view-07-v05
+kind: layered
+archimate: 07 Product Value Proposition
+title: Product Value Proposition — V05 Operations
+renderer: plantuml
+direction: LR
+elements: [ST05, V05, R05, G01]
+relations:
+  - {type: association, from: ST05, to: V05}
+  - {type: association, from: V05, to: R05}
+  - {type: influence, from: R05, to: G01}

@@ -1,0 +1,21 @@
+@startuml
+!include ../../../design-system/notation/theme/aitoolbox.puml
+hide stereotype
+title IT Value Streams — VS05 Detect to Restore
+
+AX_Layer(L_strategy, "Strategy")
+  AX_ValueStream(VS05, "<b>VS05</b>\nDetect to Restore")
+  AX_ValueStream(VS05_1, "<b>VS05-1</b>\nDetect")
+  AX_ValueStream(VS05_2, "<b>VS05-2</b>\ndiagnose")
+  AX_ValueStream(VS05_3, "<b>VS05-3</b>\nresolve")
+  AX_ValueStream(VS05_4, "<b>VS05-4</b>\nrestore")
+AX_End()
+
+AX_RelComposition(VS05, VS05_1)
+AX_RelComposition(VS05, VS05_2)
+AX_RelComposition(VS05, VS05_3)
+AX_RelComposition(VS05, VS05_4)
+AX_RelTriggering(VS05_1, VS05_2)
+AX_RelTriggering(VS05_2, VS05_3)
+AX_RelTriggering(VS05_3, VS05_4)
+@enduml

@@ -1,0 +1,10 @@
+id: view-06-principles-p03-p04
+kind: layered
+archimate: 06 Software Factory Product Vision
+title: Product Vision — P03 AI-native by design, P04 Human-centric & accountable
+renderer: plantuml
+direction: LR
+elements: [P03, P04, PG00]
+relations:
+  - {type: influence, from: P03, to: PG00}
+  - {type: influence, from: P04, to: PG00}

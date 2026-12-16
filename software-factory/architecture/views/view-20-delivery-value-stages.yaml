@@ -1,0 +1,23 @@
+id: view-20-delivery-value-stages
+kind: layered
+archimate: 20 Delivery Value Stages
+title: Delivery Value Stages — VS03 Solution to Production
+renderer: plantuml
+direction: LR
+note: The source draws each access arrow in the direction of the knowledge flow (into a step = read, into an object = written); here access always goes from the step to the object, and the label says read or write.
+elements: [TP03, TP04, TP05, TP06, AS03, AS04, AS05, AS06, KO03, KO04, KO02, KO05]
+relations:
+  - {type: serving, from: AS03, to: TP03}
+  - {type: serving, from: AS04, to: TP04}
+  - {type: serving, from: AS05, to: TP05}
+  - {type: serving, from: AS06, to: TP06}
+  - {type: triggering, from: TP03, to: TP04}
+  - {type: triggering, from: TP04, to: TP05}
+  - {type: triggering, from: TP05, to: TP06}
+  - {type: access, from: TP03, to: KO03, label: reads}
+  - {type: access, from: TP03, to: KO04, label: writes}
+  - {type: access, from: TP04, to: KO04, label: reads}
+  - {type: access, from: TP04, to: KO02, label: writes}
+  - {type: access, from: TP05, to: KO02, label: reads}
+  - {type: access, from: TP05, to: KO05, label: writes}
+  - {type: access, from: TP06, to: KO05, label: reads}

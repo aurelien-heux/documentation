@@ -1,0 +1,17 @@
+@startuml
+!include ../../../design-system/notation/theme/aitoolbox.puml
+hide stereotype
+left to right direction
+title Product Value Proposition — V02 Architect
+
+AX_Layer(L_motivation, "Motivation")
+  AX_Stakeholder(ST02, "<b>ST02</b>\nArchitect")
+  AX_Value(V02, "<b>V02</b>\nReliable as-is context;\nconsistent architecture;\nreviewable design")
+  AX_Requirement(R02, "<b>R02</b>\nBaseline & design")
+  AX_Goal(G03, "<b>G03</b>\nMaster IT complexity")
+AX_End()
+
+AX_RelAssociation(ST02, V02)
+AX_RelAssociation(V02, R02)
+AX_RelInfluence(R02, G03)
+@enduml

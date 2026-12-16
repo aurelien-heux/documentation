@@ -1,0 +1,18 @@
+@startuml
+!include ../../../design-system/notation/theme/aitoolbox.puml
+hide stereotype
+title IT Value Streams — VS01 Strategy to Investment
+
+AX_Layer(L_strategy, "Strategy")
+  AX_ValueStream(VS01, "<b>VS01</b>\nStrategy to Investment")
+  AX_ValueStream(VS01_1, "<b>VS01-1</b>\nAssess needs")
+  AX_ValueStream(VS01_2, "<b>VS01-2</b>\nevaluate opportunities")
+  AX_ValueStream(VS01_3, "<b>VS01-3</b>\napprove investment")
+AX_End()
+
+AX_RelComposition(VS01, VS01_1)
+AX_RelComposition(VS01, VS01_2)
+AX_RelComposition(VS01, VS01_3)
+AX_RelTriggering(VS01_1, VS01_2)
+AX_RelTriggering(VS01_2, VS01_3)
+@enduml

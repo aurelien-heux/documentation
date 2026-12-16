@@ -1,0 +1,11 @@
+flowchart LR
+  subgraph L_motivation["Motivation"]
+    direction TB
+    PG00@{ shape: notch-rect, label: "<b>PG00</b><br>Trusted business change<br>through a digital,<br>knowledge-driven, AI-<br>native lifecycle" }
+    PG05@{ shape: notch-rect, label: "<b>PG05</b><br>Improve IT practitioner<br>experience" }
+    O06@{ shape: notch-rect, label: "<b>O06</b><br>Employee experience" }
+  end
+  PG00 -->|aggregation| PG05
+  PG05 -.->|influence| O06
+  class PG00,PG05,O06 motivation
+  class L_motivation layer

@@ -1,0 +1,43 @@
+# Software Factory blueprint — model elements: value-proposition
+# short: label used on diagrams when the name is long. detail: description from the catalogue.
+- {id: ST01, type: stakeholder, name: Product Owner / BA, detail: Frame and specify change}
+- {id: ST02, type: stakeholder, name: Architect, detail: Assess and design solutions}
+- {id: ST03, type: stakeholder, name: Developer, detail: Implement change}
+- {id: ST04, type: stakeholder, name: Tester / QA, detail: Verify expected behavior}
+- {id: ST05, type: stakeholder, name: Operations, detail: Run and restore services}
+- {id: ST06, type: stakeholder, name: Risk & Compliance, detail: Assess and evidence controls}
+- {id: ST07, type: stakeholder, name: IT Management, detail: Steer transformation}
+- {id: ST08, type: stakeholder, name: Application owner, detail: Admit and onboard an application}
+- {id: ST09, type: stakeholder, name: Domain lead (scope migrates), detail: Hand over team scope to the factory}
+- {id: ST10, type: stakeholder, name: Release manager, detail: Ship changes safely}
+- {id: ST11, type: stakeholder, name: Factory team / agent eng., detail: Build and maintain agents}
+- {id: V01, type: value, name: Faster discovery; less manual documentation; better impact visibility}
+- {id: V02, type: value, name: Reliable as-is context; consistent architecture; reviewable design}
+- {id: V03, type: value, name: Less context switching; reviewable code aligned with validated design}
+- {id: V04, type: value, name: Earlier coverage; reusable tests; evidence linked to requirements}
+- {id: V05, type: value, name: Faster diagnosis and change impact understanding}
+- {id: V06, type: value, name: Earlier checks; audit-ready decision trail}
+- {id: V07, type: value, name: 'Visibility into value, adoption and risks'}
+- {id: V08, type: value, name: Know where the estate stands against the CIB maturity index and which axis to fund next}
+- {id: R01, type: requirement, name: Contextual impact analysis and traceable requirements, short: Impact analysis}
+- {id: R02, type: requirement, name: 'Query baseline, evaluate options and validate models', short: Baseline & design}
+- {id: R03, type: requirement, name: Generate code and PRs with source/design traceability, short: Code/PR trace}
+- {id: R04, type: requirement, name: 'Generate, execute and trace test evidence', short: Test evidence}
+- {id: R05, type: requirement, name: Link runtime signals and incidents to architecture, short: Runtime-to-arch link}
+- {id: R06, type: requirement, name: Enforce applicable controls and record approvals, short: Controls & evidence}
+- {id: R07, type: requirement, name: 'Measure flow, quality, cost and control outcomes', short: Flow/cost/control KPIs}
+- {id: R08, type: requirement, name: 'Score, report and progress D/G/C/S maturity per repo and application, from automatically collected signals only', short: AI SDLC maturity}
+- {id: R09, type: requirement, name: 'Classify data sensitivity, score technical readiness and approve a per-application autonomy ceiling before onboarding any application to agent execution', short: Onboarding gate}
+- {id: R10, type: requirement, name: 'Give every person whose scope moves to the factory a tracked transition path to a factory role, and a rehearsed rollback to team-mode handling', short: Role transition}
+- {id: R11, type: requirement, name: 'Ingest every operational signal (Jira, ServiceNow, Jenkins, alerts, SBOM/CVE, mailbox) through one idempotent, loop-safe, deduplicated intake that always produces exactly one routed item', short: Unified intake}
+- {id: R12, type: requirement, name: 'Reduce every routed ticket to the minimal executable context an agent needs (gap assessment, delta-only criteria, bounded KB extract), and return it to the PO with a precise question when it is not executable', short: Spec reduction}
+- {id: R13, type: requirement, name: 'Run every agent code change in an isolated, budget-bounded sandbox, reviewed by an independent model before a PR opens', short: Sandboxed build}
+- {id: R14, type: requirement, name: 'Gate every agent PR on CI, security (SAST/SCA) and independent AI review, plus human approval proportional to its autonomy level, with a self-contained evidence pack', short: PR gates}
+- {id: R15, type: requirement, name: 'Release agent changes progressively (canary, blue-green or shadow run) under a pre-approved standard change, with automatic rollback on a crossed threshold', short: Progressive release}
+- {id: R16, type: requirement, name: 'Feed production signals back into the intake, and automatically reroute agent-dependent work to humans when the model service, gateway or orchestrator degrades', short: Degraded-mode continuity}
+- {id: R17, type: requirement, name: 'Give every agent and the Intake its own identity and token, log every decision and its rationale, block prompt injection by construction, and provide a kill switch at every scope (agent, domain, flow, global)', short: Identity/audit/kill-switch}
+- {id: R18, type: requirement, name: 'Require four weeks of shadow-mode agreement above a pre-agreed threshold against a finance-signed baseline before any flow opens to autonomous handling, and compute core KPIs automatically from Jira and Langfuse', short: Evidence-based autonomy}
+- {id: R19, type: requirement, name: 'Score every skill, prompt and model change against an internal task bank built from real closed tickets, and block release on any drop below the current version''s score', short: No silent regression}
+- {id: R20, type: requirement, name: 'Run application onboarding as one automated, measured workflow — knowledge bootstrap, repository/environment automation, tool hookup and shadow entry — once the R09 gates are passed', short: Onboarding pipeline}
+- {id: R21, type: requirement, name: 'Migrate a team''s backlog, documentation and support routing into the factory in traceable, ordered waves, with a savings report finance can validate', short: Migration continuity}
+- {id: R22, type: requirement, name: 'Give every human role one cockpit, scoped to their domain, showing sources, KB context, workflow history, escalations and live pipeline status', short: Unified cockpit}

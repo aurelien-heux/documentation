@@ -1,0 +1,13 @@
+flowchart TB
+  subgraph L_business["Business"]
+    direction LR
+    GR01@{ shape: rect, label: "<b>GR01</b><br>Executive Sponsor" }
+    GR02@{ shape: rect, label: "<b>GR02</b><br>Software Factory Lead" }
+    GR03@{ shape: rect, label: "<b>GR03</b><br>Product Manager" }
+    GR04@{ shape: rect, label: "<b>GR04</b><br>Project Manager" }
+    GR05@{ shape: rect, label: "<b>GR05</b><br>Domain POs" }
+    GR06@{ shape: rect, label: "<b>GR06</b><br>Platform POs (as needed)" }
+    GR07@{ shape: rect, label: "<b>GR07</b><br>Architecture / process /<br>risk owners" }
+  end
+  class GR01,GR02,GR03,GR04,GR05,GR06,GR07 business
+  class L_business layer

@@ -1,0 +1,14 @@
+id: view-01-g07
+kind: layered
+archimate: 01 IT Motivation
+title: IT Motivation — G07 Measure and raise AI SDLC maturity
+renderer: plantuml
+direction: LR
+elements: [D07, A07, A13, G07, O07, G00]
+relations:
+  - {type: association, from: D07, to: A07}
+  - {type: influence, from: A07, to: G07}
+  - {type: association, from: D07, to: A13}
+  - {type: influence, from: A13, to: G07}
+  - {type: realization, from: O07, to: G07}
+  - {type: aggregation, from: G00, to: G07}

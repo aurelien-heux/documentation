@@ -1,0 +1,27 @@
+@startuml
+!include ../../../design-system/notation/theme/aitoolbox.puml
+hide stereotype
+left to right direction
+title Value produced per stage — VS03 Solution to Production
+
+AX_Layer(L_motivation, "Motivation")
+  AX_Value(SV07, "<b>SV07</b>\nBuild-ready validated\ndesign, less downstream\nrework")
+  AX_Value(SV08, "<b>SV08</b>\nWorking, reviewable change\naligned to design")
+  AX_Value(SV09, "<b>SV09</b>\nEvidence the change\nbehaves and is controlled")
+  AX_Value(SV10, "<b>SV10</b>\nChange safely in\nproduction, available to\nusers")
+AX_End()
+AX_Layer(L_strategy, "Strategy")
+  AX_ValueStream(VS03_1, "<b>VS03-1</b>\nDetail design")
+  AX_ValueStream(VS03_2, "<b>VS03-2</b>\nbuild")
+  AX_ValueStream(VS03_3, "<b>VS03-3</b>\nverify")
+  AX_ValueStream(VS03_4, "<b>VS03-4</b>\ndeploy & release")
+AX_End()
+
+AX_RelTriggering(VS03_1, VS03_2)
+AX_RelTriggering(VS03_2, VS03_3)
+AX_RelTriggering(VS03_3, VS03_4)
+AX_RelAssociation(VS03_1, SV07)
+AX_RelAssociation(VS03_2, SV08)
+AX_RelAssociation(VS03_3, SV09)
+AX_RelAssociation(VS03_4, SV10)
+@enduml

@@ -1,0 +1,42 @@
+flowchart TB
+  subgraph L_motivation["Motivation"]
+    direction LR
+    G01@{ shape: notch-rect, label: "<b>G01</b><br>Accelerate IT delivery" }
+    G02@{ shape: notch-rect, label: "<b>G02</b><br>Increase IT efficiency" }
+    G03@{ shape: notch-rect, label: "<b>G03</b><br>Master IT complexity" }
+    G04@{ shape: notch-rect, label: "<b>G04</b><br>Improve solution quality" }
+    G05@{ shape: notch-rect, label: "<b>G05</b><br>Strengthen risk management" }
+    G06@{ shape: notch-rect, label: "<b>G06</b><br>Empower IT teams" }
+    G07@{ shape: notch-rect, label: "<b>G07</b><br>Measure and raise AI SDLC<br>maturity" }
+  end
+  subgraph L_strategy["Strategy"]
+    direction LR
+    S01@{ shape: rounded, label: "<b>S01</b><br>Digitalize IT workflows" }
+    S02@{ shape: rounded, label: "<b>S02</b><br>Establish knowledge-driven<br>IT" }
+    S03@{ shape: rounded, label: "<b>S03</b><br>Transition to AI-native IT" }
+    S04@{ shape: rounded, label: "<b>S04</b><br>Industrialize engineering" }
+    S05@{ shape: rounded, label: "<b>S05</b><br>Embed governance by design" }
+  end
+  S01 -.->|realization| G01
+  S01 -.->|realization| G02
+  S01 -.->|realization| G05
+  S02 -.->|realization| G03
+  S02 -.->|realization| G04
+  S02 -.->|realization| G05
+  S03 -.->|realization| G01
+  S03 -.->|realization| G02
+  S03 -.->|realization| G06
+  S04 -.->|realization| G01
+  S04 -.->|realization| G02
+  S04 -.->|realization| G04
+  S05 -.->|realization| G04
+  S05 -.->|realization| G05
+  S01 ---|association| G07
+  S02 ---|association| G07
+  S03 ---|association| G07
+  S04 ---|association| G07
+  S05 ---|association| G07
+  class S01,S02,S03,S04,S05 strategy
+  class L_strategy layer
+  class G01,G02,G03,G04,G05,G06,G07 motivation
+  class L_motivation layer

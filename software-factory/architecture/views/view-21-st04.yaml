@@ -1,0 +1,10 @@
+id: view-21-st04
+kind: layered
+archimate: 21 Stakeholder → Requirement → Goal
+title: Stakeholder, requirement, goal — Tester / QA
+renderer: plantuml
+direction: LR
+elements: [ST04, R14, G05]
+relations:
+  - {type: association, from: ST04, to: R14}
+  - {type: influence, from: R14, to: G05}

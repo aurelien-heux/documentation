@@ -1,0 +1,13 @@
+flowchart LR
+  subgraph L_motivation["Motivation"]
+    direction TB
+    ST07@{ shape: notch-rect, label: "<b>ST07</b><br>IT Management" }
+    V07@{ shape: stadium, label: "<b>V07</b><br>Visibility into value,<br>adoption and risks" }
+    R07@{ shape: notch-rect, label: "<b>R07</b><br>Flow/cost/control KPIs" }
+    G02@{ shape: notch-rect, label: "<b>G02</b><br>Increase IT efficiency" }
+  end
+  ST07 ---|association| V07
+  V07 ---|association| R07
+  R07 -.->|influence| G02
+  class ST07,V07,R07,G02 motivation
+  class L_motivation layer

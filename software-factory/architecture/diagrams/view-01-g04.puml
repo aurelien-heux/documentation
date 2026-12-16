@@ -1,0 +1,29 @@
+@startuml
+!include ../../../design-system/notation/theme/aitoolbox.puml
+hide stereotype
+left to right direction
+title IT Motivation — G04 Improve solution quality
+
+AX_Layer(L_motivation, "Motivation")
+  AX_Stakeholder(ITST01, "<b>ITST01</b>\nBusiness sponsors")
+  AX_Stakeholder(ITST02, "<b>ITST02</b>\nIT management")
+  AX_Stakeholder(ITST03, "<b>ITST03</b>\nIT delivery teams")
+  AX_Stakeholder(ITST04, "<b>ITST04</b>\nArchitects")
+  AX_Stakeholder(ITST05, "<b>ITST05</b>\nOperations")
+  AX_Driver(D04, "<b>D04</b>\nQuality expectations")
+  AX_Assessment(A04, "<b>A04</b>\nInconsistent req-to-code\ntraceability")
+  AX_Goal(G04, "<b>G04</b>\nImprove solution quality")
+  AX_Outcome(O04, "<b>O04</b>\nReduced defects / rework")
+  AX_Goal(G00, "<b>G00</b>\nMaximize sustainable\nbusiness value")
+AX_End()
+
+AX_RelAssociation(ITST01, D04)
+AX_RelAssociation(ITST02, D04)
+AX_RelAssociation(ITST03, D04)
+AX_RelAssociation(ITST04, D04)
+AX_RelAssociation(ITST05, D04)
+AX_RelAssociation(D04, A04)
+AX_RelInfluence(A04, G04)
+AX_RelRealization(O04, G04)
+AX_RelAggregation(G00, G04)
+@enduml

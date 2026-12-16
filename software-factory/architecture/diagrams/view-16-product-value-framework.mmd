@@ -1,0 +1,27 @@
+flowchart LR
+  subgraph L_motivation["Motivation"]
+    direction TB
+    O01@{ shape: notch-rect, label: "<b>O01</b><br>Reduced lead time" }
+    O02@{ shape: notch-rect, label: "<b>O02</b><br>Reduced cost of change" }
+    O03@{ shape: notch-rect, label: "<b>O03</b><br>Architecture coverage" }
+    O04@{ shape: notch-rect, label: "<b>O04</b><br>Reduced defects / rework" }
+    O05@{ shape: notch-rect, label: "<b>O05</b><br>Traceability & evidence" }
+    O06@{ shape: notch-rect, label: "<b>O06</b><br>Employee experience" }
+    O07@{ shape: notch-rect, label: "<b>O07</b><br>% estate at target<br>maturity" }
+    G01@{ shape: notch-rect, label: "<b>G01</b><br>Accelerate IT delivery" }
+    G02@{ shape: notch-rect, label: "<b>G02</b><br>Increase IT efficiency" }
+    G03@{ shape: notch-rect, label: "<b>G03</b><br>Master IT complexity" }
+    G04@{ shape: notch-rect, label: "<b>G04</b><br>Improve solution quality" }
+    G05@{ shape: notch-rect, label: "<b>G05</b><br>Strengthen risk management" }
+    G06@{ shape: notch-rect, label: "<b>G06</b><br>Empower IT teams" }
+    G07@{ shape: notch-rect, label: "<b>G07</b><br>Measure and raise AI SDLC<br>maturity" }
+  end
+  O01 -.->|realization| G01
+  O02 -.->|realization| G02
+  O03 -.->|realization| G03
+  O04 -.->|realization| G04
+  O05 -.->|realization| G05
+  O06 -.->|realization| G06
+  G07 ---|association| O07
+  class O01,O02,O03,O04,O05,O06,O07,G01,G02,G03,G04,G05,G06,G07 motivation
+  class L_motivation layer

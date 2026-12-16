@@ -1,0 +1,24 @@
+# Software Factory blueprint — model elements: stage-value
+# short: label used on diagrams when the name is long. detail: description from the catalogue.
+- {id: SV01, type: value, name: 'Qualified demand with clear intent, ready to decide on', detail: for IT management}
+- {id: SV02, type: value, name: 'Prioritized, comparable opportunities for sound investment', detail: for IT management}
+- {id: SV03, type: value, name: 'Funded, mandated initiative aligned to strategy', detail: for Business sponsors}
+- {id: SV04, type: value, name: 'Clear, traceable need with understood scope', detail: for Product Owner / BA}
+- {id: SV05, type: value, name: 'Understood impacts, de-risking the solution', detail: for Architect}
+- {id: SV06, type: value, name: 'Validated, reviewable solution ready to build', detail: for Architect}
+- {id: SV07, type: value, name: 'Build-ready validated design, less downstream rework', detail: for Architect}
+- {id: SV08, type: value, name: 'Working, reviewable change aligned to design', detail: for Developer}
+- {id: SV09, type: value, name: Evidence the change behaves and is controlled, detail: for Tester / QA}
+- {id: SV10, type: value, name: 'Change safely in production, available to users', detail: for Operations}
+- {id: SV11, type: value, name: 'Clear, routable service request', detail: for Operations}
+- {id: SV12, type: value, name: 'Eligible, approved request ready to fulfil', detail: for Risk & Compliance}
+- {id: SV13, type: value, name: Requested service delivered, detail: for Operations}
+- {id: SV14, type: value, name: 'Confirmed, closed request; requester satisfied', detail: for Operations}
+- {id: SV15, type: value, name: 'Early, accurate detection of a disruption', detail: for Operations}
+- {id: SV16, type: value, name: Understood root cause and impact, detail: for Operations}
+- {id: SV17, type: value, name: Controlled fix applied, detail: for Operations}
+- {id: SV18, type: value, name: Service restored and confirmed stable, detail: for Operations}
+- {id: SV19, type: value, name: Actionable insight from runtime and feedback, detail: for IT Management}
+- {id: SV20, type: value, name: Prioritized improvement backlog aligned to value, detail: for IT Management}
+- {id: SV21, type: value, name: Delivered improvement, detail: for Developer}
+- {id: SV22, type: value, name: Evidenced benefit informing the next cycle, detail: for IT Management}

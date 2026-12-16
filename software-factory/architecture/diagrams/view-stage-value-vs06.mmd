@@ -1,0 +1,26 @@
+flowchart LR
+  subgraph L_motivation["Motivation"]
+    direction TB
+    SV19@{ shape: stadium, label: "<b>SV19</b><br>Actionable insight from<br>runtime and feedback" }
+    SV20@{ shape: stadium, label: "<b>SV20</b><br>Prioritized improvement<br>backlog aligned to value" }
+    SV21@{ shape: stadium, label: "<b>SV21</b><br>Delivered improvement" }
+    SV22@{ shape: stadium, label: "<b>SV22</b><br>Evidenced benefit<br>informing the next cycle" }
+  end
+  subgraph L_strategy["Strategy"]
+    direction TB
+    VS06_1@{ shape: rounded, label: "<b>VS06-1</b><br>Collect insight" }
+    VS06_2@{ shape: rounded, label: "<b>VS06-2</b><br>prioritize" }
+    VS06_3@{ shape: rounded, label: "<b>VS06-3</b><br>implement" }
+    VS06_4@{ shape: rounded, label: "<b>VS06-4</b><br>assess benefit" }
+  end
+  VS06_1 ==>|triggering| VS06_2
+  VS06_2 ==>|triggering| VS06_3
+  VS06_3 ==>|triggering| VS06_4
+  VS06_1 ---|association| SV19
+  VS06_2 ---|association| SV20
+  VS06_3 ---|association| SV21
+  VS06_4 ---|association| SV22
+  class VS06_1,VS06_2,VS06_3,VS06_4 strategy
+  class L_strategy layer
+  class SV19,SV20,SV21,SV22 motivation
+  class L_motivation layer

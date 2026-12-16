@@ -1,0 +1,17 @@
+id: view-01-g04
+kind: layered
+archimate: 01 IT Motivation
+title: IT Motivation — G04 Improve solution quality
+renderer: plantuml
+direction: LR
+elements: [ITST01, ITST02, ITST03, ITST04, ITST05, D04, A04, G04, O04, G00]
+relations:
+  - {type: association, from: ITST01, to: D04}
+  - {type: association, from: ITST02, to: D04}
+  - {type: association, from: ITST03, to: D04}
+  - {type: association, from: ITST04, to: D04}
+  - {type: association, from: ITST05, to: D04}
+  - {type: association, from: D04, to: A04}
+  - {type: influence, from: A04, to: G04}
+  - {type: realization, from: O04, to: G04}
+  - {type: aggregation, from: G00, to: G04}

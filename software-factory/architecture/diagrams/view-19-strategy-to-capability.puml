@@ -1,0 +1,46 @@
+@startuml
+!include ../../../design-system/notation/theme/aitoolbox.puml
+hide stereotype
+left to right direction
+title Strategy to Capability — S01, S03, S04, S05
+
+AX_Layer(L_strategy, "Strategy")
+  AX_CourseOfAction(S01, "<b>S01</b>\nDigitalize IT workflows")
+  AX_CourseOfAction(S03, "<b>S03</b>\nTransition to AI-native IT")
+  AX_CourseOfAction(S04, "<b>S04</b>\nIndustrialize engineering")
+  AX_CourseOfAction(S05, "<b>S05</b>\nEmbed governance by design")
+  AX_Capability(C01, "<b>C01</b>\nIT Strategy & Governance")
+  AX_Capability(C05, "<b>C05</b>\nRequirements Management")
+  AX_Capability(C06, "<b>C06</b>\nSolution Architecture")
+  AX_Capability(C07, "<b>C07</b>\nDetailed Design")
+  AX_Capability(C08, "<b>C08</b>\nSoftware Engineering")
+  AX_Capability(C09, "<b>C09</b>\nQuality Assurance")
+  AX_Capability(C10, "<b>C10</b>\nRelease & Deployment")
+  AX_Capability(C12, "<b>C12</b>\nIT Operations")
+  AX_Capability(C14, "<b>C14</b>\nIT Risk & Compliance")
+  AX_Capability(C15, "<b>C15</b>\nCybersecurity Management")
+  AX_Capability(C18, "<b>C18</b>\nInfrastructure & Platform\nManagement")
+  AX_Capability(C11, "<b>C11</b>\nIT Service Management")
+AX_End()
+
+AX_RelRealization(C05, S01)
+AX_RelRealization(C06, S01)
+AX_RelRealization(C07, S01)
+AX_RelRealization(C08, S01)
+AX_RelRealization(C09, S01)
+AX_RelRealization(C10, S01)
+AX_RelRealization(C05, S03)
+AX_RelRealization(C06, S03)
+AX_RelRealization(C07, S03)
+AX_RelRealization(C08, S03)
+AX_RelRealization(C09, S03)
+AX_RelRealization(C12, S03)
+AX_RelRealization(C08, S04)
+AX_RelRealization(C09, S04)
+AX_RelRealization(C10, S04)
+AX_RelRealization(C18, S04)
+AX_RelRealization(C01, S05)
+AX_RelRealization(C09, S05)
+AX_RelRealization(C14, S05)
+AX_RelRealization(C15, S05)
+@enduml

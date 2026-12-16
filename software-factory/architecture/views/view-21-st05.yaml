@@ -1,0 +1,12 @@
+id: view-21-st05
+kind: layered
+archimate: 21 Stakeholder → Requirement → Goal
+title: Stakeholder, requirement, goal — Operations
+renderer: plantuml
+direction: LR
+elements: [ST05, R11, R16, G04, G05]
+relations:
+  - {type: association, from: ST05, to: R11}
+  - {type: influence, from: R11, to: G04}
+  - {type: association, from: ST05, to: R16}
+  - {type: influence, from: R16, to: G05}
