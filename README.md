@@ -44,6 +44,8 @@ reads tokens and brand files from `design-system/core` and `design-system/brand`
 
 ## History
 
+- 2026-12-19: Software Factory TOGAF architecture document (`software-factory/architecture/architecture.md`) and the
+  cockpit designed from it (`software-factory/mockups/cockpit-architecture/`).
 - 2026-12-16: Software Factory cockpit redesigned from the blueprint (`software-factory/mockups/cockpit-blueprint/`);
   `StatTile`, `LevelMeter` and `QuadrantChart` added to the design system.
 - 2026-12-16: Software Factory Product Strategy & Architecture Blueprint (`software-factory/architecture/`): YAML model

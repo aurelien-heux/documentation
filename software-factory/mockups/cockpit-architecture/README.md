@@ -1,6 +1,6 @@
 # Software Factory cockpit · from the architecture document
 
-A cockpit proposal designed from "Software factory: TOGAF architecture document" (draft of 16 December 2026), built
+A cockpit proposal designed from the TOGAF architecture document ([`../../architecture/architecture.md`](../../architecture/architecture.md)) as it stood on 16 December 2026, before its update of 19 December (deciders of the gates, lean path), built
 on `@aitoolbox/react` inside the AIToolbox shell. Made-up data. It sits beside the cockpit designed from the blueprint
 ([`../cockpit-blueprint/`](../cockpit-blueprint/)) and the shared mockup ([`../cockpit/`](../cockpit/)).
 
