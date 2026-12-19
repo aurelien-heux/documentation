@@ -20,6 +20,7 @@ This version takes in two later drafts: the deliverable chain (framing to promot
 | A lean path for user stories, a standard path for everything else, and no-go zones | Change classes |
 | The deliverables each gate checks, from the framing brief to the baseline update | Deliverables and gates (new) |
 | Who decides each step, with the Definition of Ready, the UAT sign-off and the quality gate | Phase B |
+| A step or gate is decided on the deliverable itself: views of what changes, mockups, texts, tables and diffs on each decision page (proposal) | Cockpit, evidence at each step and gate (new) |
 | Four workflows, today and with SoFy, with counts per item | Phase B (new) |
 | A failing test before an incident fix, and who picks the class at reconciliation | Phase G |
 | Dynatrace as a second production source from Q2 | SF20 |
@@ -342,6 +343,23 @@ Sweep is extended from coding to refinement, gap analysis and design. Coding sta
 | CI10 Ask for a change (later) | Business user | Can I have this small change, and when? |
 
 Jira stays open and remains the system of record for tickets. Gate decisions are taken only in the cockpit, so the evidence is complete (proposal).
+
+#### Evidence at each step and gate (proposal, 19 December)
+
+A step or gate is decided on the deliverable itself, not on a summary of it. Each decision page shows, before the decision: what changes (one line per angle), the evidence, and the deliverables the decision checks with their state (present, not needed, missing, not checked). Each piece of evidence names its deliverable and its source.
+
+| Step or gate | Evidence shown |
+| --- | --- |
+| SP01 Triage | The ticket as written; the likely duplicate side by side |
+| SP02 Need · G1 | Refined need and criteria, or framing brief and note; mockup of the screen today and proposed; view of what the change touches |
+| SP03 Design · G2, G3 | Architecture view in three states (what changes, today, target); sequence today and target; gap list; ADR; impact checklist; tests |
+| SP04 Build | The attempts, the failing test, the rule it breaks |
+| SP05 Pull request | Diff, remarks of the independent review, code against the design, tests, the screen rendered from the branch |
+| SP06, SP07 Wagon · G4 | Wagon checks, compliance by item, each deviation as a view (designed, built, difference) with the code behind it, UAT sign-off |
+| SP08 Knowledge | Each element as a diff, with the view it changes; for a conflict, both sources quoted with what each is trusted for |
+| Autonomy raise | Agreement by week, every case where a person changed the agent's output |
+
+Architecture views are generated from the knowledge base in the architecture notation; an element is marked added, changed or removed in words. It extends SF13 (My actions and item page) and SF14 (wagon and project views); the views come from the gap assessment (SF06).
 
 ## Phase D: technology architecture
 

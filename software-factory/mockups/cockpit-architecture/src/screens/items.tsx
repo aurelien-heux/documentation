@@ -2,6 +2,7 @@ import { useState } from "react"
 import { Button, ChipSet, DataList, EmptyState, FeatureMark, FilterChip, List, ListItem, StatusChip, StepTrack, StepTrackLegend, Subheader, snackbar } from "@aitoolbox/react"
 import { CLASS_GATES, ITEMS, LEVELS, ROLES, STEPS, TABS, TASKS, decider, stepsOf, type Item } from "@/data"
 import { Data, Decision, ItemStatus, Sec, SourceLink, useTrack } from "@/app/ui"
+import { EvidencePack } from "@/evidence/pack"
 import { actions, gateOpen, myActions, stepOf, useStore, visibleItems } from "@/store"
 
 function Row({ i, ask }: { i: Item; ask?: boolean }) {
@@ -44,6 +45,7 @@ export function TaskScreen({ id }: { id: string }) {
       <Subheader backLabel="Back to My actions" onBack={() => actions.open(null)} title={t.title}
         status={s.decided[id] ? <StatusChip state="success">Answered</StatusChip> : <StatusChip state="warning">Waits for {ROLES[t.role].name}</StatusChip>}
         context={<>{t.domain} · {section}</>} actions={<Button variant="outline" onClick={() => actions.tab(t.tab)}>Open {section}</Button>} />
+      <EvidencePack id={id} />
       <Decision id={id} question={t.title} detail={t.detail} yes={t.yes} no={t.no} mine={s.role === t.role} who={ROLES[t.role].name} />
     </div>
   )
@@ -75,6 +77,7 @@ export function ItemScreen({ id }: { id: string }) {
     <div className="grid grid-cols-[minmax(0,1fr)] gap-6">
       <Subheader backLabel={`Back to ${from}`} onBack={() => actions.open(null)} title={i.title} status={<ItemStatus i={i} />} context={<><Data>{i.id}</Data> · {i.type} · {i.app} · {i.domain}</>}
         actions={stepOf(s, i) < 8 && i.level > 0 ? <Button variant="outline" onClick={() => { actions.stop(`item-${i.id}`, !stopped); snackbar(stopped ? "The agent resumes on this ticket." : "The agent is stopped on this ticket. People carry on.") }}>{stopped ? "Resume the agent" : "Stop the agent on this ticket"}</Button> : undefined} />
+      <EvidencePack id={i.id} />
       {i.question && (
         <Decision id={i.id} question={i.question} detail={i.prepared} yes={i.yes!} no={i.no!} mine={s.role === decider(i)} who={who}>
           <div className="grid gap-0.5"><p className="font-ui type-label-large">Sources cited by the agent</p>{i.sources.map((x) => <SourceLink key={x} href={x} />)}</div>

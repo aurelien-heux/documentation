@@ -1,0 +1,17 @@
+id: program-early-warning
+title: "Early warning program · outcomes, epics and applications"
+direction: LR
+elements: [OUT-01, OUT-02, EP-01, EP-02, EP-03, EP-04, CMP-CAD-09, CMP-CAD-07, CMP-MON-05, CMP-PRT-03]
+changes: {CMP-CAD-09: changed, CMP-MON-05: added, CMP-PRT-03: changed}
+relations:
+  - {type: realization, from: EP-01, to: OUT-01}
+  - {type: realization, from: EP-02, to: OUT-01}
+  - {type: realization, from: EP-03, to: OUT-02}
+  - {type: realization, from: EP-04, to: OUT-01}
+  - {type: association, from: EP-01, to: CMP-CAD-09}
+  - {type: association, from: EP-01, to: CMP-CAD-07}
+  - {type: association, from: EP-02, to: CMP-MON-05}
+  - {type: association, from: EP-03, to: CMP-MON-05}
+  - {type: association, from: EP-04, to: CMP-PRT-03}
+  - {type: triggering, from: EP-02, to: EP-03}
+  - {type: triggering, from: EP-02, to: EP-04}

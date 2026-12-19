@@ -82,7 +82,7 @@ export function decider(i: Item, step = i.at): RoleId {
     case 2: return i.structural ? "architect" : "leadba"
     case 3: return "dev"
     case 4: return i.structural ? "techlead" : "dev"
-    case 5: return i.structural ? "arb" : "architect"
+    case 5: return "architect"
     case 6: return "delegate"
     default: return i.shared ? "expert" : "leadba"
   }
@@ -138,8 +138,8 @@ export const TASKS: Task[] = [
   { id: "T-P-BRIEF", role: "sponsor", domain: CAD, tab: "programs", title: "Confirm the brief of the pilot program", detail: "One page: 3 outcomes, their measures, what is out of scope and 2 open questions. Decided with the program manager.", yes: "Confirm the brief", no: "Ask for changes" },
   { id: "T-P-IMP", role: "leadba", domain: CAD, tab: "programs", title: "Assess the impacts of the pilot program on your domain", detail: "The framing agent found 4 applications touched: 2 exist and stay, 1 to amend (Decision Workflow), 1 new (early-warning feed). Each line cites its knowledge element.", yes: "Confirm the impacts", no: "Correct them" },
   { id: "T-P-EPICS", role: "pm", domain: CAD, tab: "programs", title: "Agree the 6 draft epics with the lead BAs", detail: "6 epics over 3 domains, each with a size range, a target MVP, its dependencies and its change class. 1 question remains on EP-04. You decide together with the lead BA of each domain.", yes: "Agree the epics", no: "Reopen the draft" },
-  { id: "T-P-G1", role: "arb", domain: CAD, tab: "programs", title: "G1: approve the Statement of Architecture Work of the pilot program", detail: "One G1 covers the whole program (proposal). After G1, one Jira epic is created per agreed epic, automatically.", yes: "Approve G1", no: "Refuse G1" },
-  { id: "T-ARB-G2", role: "arb", domain: CAD, tab: "changes", title: "G2: approve the target and gap analysis of CAD-1385", detail: "Incremental change: a synchronous call is replaced by an event. Touches two categories of the impact checklist, so the Architects Community votes as well.", yes: "Approve G2", no: "Refuse G2" },
+  { id: "T-P-G1", role: "architect", domain: CAD, tab: "programs", title: "G1: approve the Statement of Architecture Work of the pilot program", detail: "One G1 covers the whole program: the lead BA and the architect of each domain decide together; the Board only if the program re-architects. After G1, one Jira epic is created per agreed epic, automatically.", yes: "Approve G1", no: "Refuse G1" },
+  { id: "T-ARB-G2", role: "architect", domain: CAD, tab: "changes", title: "G2: approve the target and gap analysis of CAD-1385", detail: "Incremental change: a synchronous call is replaced by an event. One domain and one category of the impact checklist, so the domain architect decides; the Board is not needed.", yes: "Approve G2", no: "Refuse G2" },
   { id: "T-B-REM", role: "leadba", domain: CAD, tab: "business", title: "3 remarks from the trial of CAD-1398", detail: "A business user tried the clickable version of the ESG score. Accept or set aside each remark on the Try and ask screen, then approve the design.", yes: "Open the remarks", no: "Later" },
 ]
 

@@ -1,6 +1,6 @@
 # Software Factory cockpit · from the architecture document
 
-A cockpit proposal designed from the TOGAF architecture document ([`../../architecture/architecture.md`](../../architecture/architecture.md)) as it stood on 16 December 2026, before its update of 19 December (deciders of the gates, lean path), built
+A cockpit proposal designed from the TOGAF architecture document ([`../../architecture/architecture.md`](../../architecture/architecture.md)) as it stood on 16 December 2026, built
 on `@aitoolbox/react` inside the AIToolbox shell. Made-up data. It sits beside the cockpit designed from the blueprint
 ([`../cockpit-blueprint/`](../cockpit-blueprint/)) and the shared mockup ([`../cockpit/`](../cockpit/)).
 
@@ -23,6 +23,23 @@ Standalone: [`cockpit-architecture.html`](cockpit-architecture.html) (one file, 
 
 "View as" stands for signing in: thirteen roles of the document. "Domain" lists the nine MCA domains; only Credit
 Analysis & Decision has items and wagons, the others are on the Intake only.
+
+## Evidence at each step and gate
+
+A decision page no longer shows a summary and two buttons. Before the decision it shows, in this order: **what changes** (one line per angle: architecture, data, screens, class and gates, risk), the **evidence** itself, and the **deliverables this decision checks** with their state. Each piece of evidence names its deliverable and its source.
+
+| Kind | What it is | Where |
+|---|---|---|
+| Architecture view | An ArchiMate view of the change, generated from a YAML view, in three states: what changes, today, target (or difference, designed, built at G4) | Need, design, G2, G4, knowledge update, program framing |
+| Sequence diagram | Behaviour today and in the target | Design, G2 |
+| Mockup | The product screen today and as proposed, with the change marked | Need, design, pull request, UAT, G4 |
+| Text | Ticket as written, refined need, framing brief, design note, ADR, rule, procedure extract | Triage, need, design, G1, G2, knowledge conflicts |
+| Table | Gap list, impact checklist, tests, review remarks, compliance points, wagon checks, epics, agreement by week | Every gate |
+| Code | Diff of the pull request, failing test, knowledge element | Build, review, G4, incident, knowledge |
+
+Twenty decisions carry a pack: ten items (triage to knowledge update, a failed build, a critical incident) and ten tasks (program framing and G1, G2, wagon G4 and release, knowledge conflict and shared elements, autonomy raise). The evidence model, views and sequences are in [`evidence/`](evidence/); `python3 software-factory/tooling/build-cockpit-evidence.py <plantuml.jar>` regenerates `src/evidence/svg.ts`. All content is made up.
+
+Two deciders follow the document's update of 19 December: G2 and G4 are decided by the domain architect, and the program G1 by the lead BA and the architect of each domain. The lean path is not in the screens yet.
 
 ## Not in this proposal
 

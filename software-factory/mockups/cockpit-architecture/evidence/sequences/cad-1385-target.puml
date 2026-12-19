@@ -1,0 +1,14 @@
+@startuml
+!include aitoolbox.puml
+title CAD-1385 · Target: the rating arrives as an event
+actor "Credit analyst" as A
+participant "CMP-CAD-07\nCredit File" as CF
+participant "INT-CAD-21\nRating events topic" as T
+participant "CMP-CAD-12\nRating Service" as RS
+RS -> T : rating-updated (EVT-CAD-01)
+T -> CF : rating-updated
+CF -> CF : store the snapshot (DOB-CAD-22)
+A -> CF : open the credit proposal
+CF --> A : proposal with the last rating and its date
+note over CF, T : events are applied in the order\nof their sequence number
+@enduml
