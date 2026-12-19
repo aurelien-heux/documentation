@@ -1,0 +1,14 @@
+id: cad-1385-rating-event
+title: "CAD-1385 · Rating: a synchronous call replaced by an event"
+direction: TB
+elements: [BP-CAD-04, CMP-CAD-07, CMP-CAD-12, INT-CAD-03, INT-CAD-21, EVT-CAD-01, DOB-CAD-05, DOB-CAD-22]
+changes: {CMP-CAD-07: changed, CMP-CAD-12: changed, INT-CAD-03: removed, INT-CAD-21: added, EVT-CAD-01: added, DOB-CAD-22: added}
+relations:
+  - {type: serving, from: CMP-CAD-07, to: BP-CAD-04}
+  - {type: composition, from: CMP-CAD-12, to: INT-CAD-03, change: removed}
+  - {type: serving, from: INT-CAD-03, to: CMP-CAD-07, change: removed}
+  - {type: composition, from: CMP-CAD-12, to: INT-CAD-21, change: added}
+  - {type: triggering, from: CMP-CAD-12, to: EVT-CAD-01, change: added}
+  - {type: flow, from: EVT-CAD-01, to: CMP-CAD-07, label: through INT-CAD-21, change: added}
+  - {type: access, from: CMP-CAD-12, to: DOB-CAD-05}
+  - {type: access, from: CMP-CAD-07, to: DOB-CAD-22, change: added}

@@ -1,0 +1,10 @@
+id: cad-1339-sector-limit
+title: "CAD-1339 · Sector limit checked before the decision"
+direction: TB
+elements: [BP-CAD-06, CMP-CAD-09, CMP-PRT-03, INT-CAD-20, DOB-CAD-31]
+changes: {INT-CAD-20: added, CMP-CAD-09: changed}
+relations:
+  - {type: serving, from: CMP-CAD-09, to: BP-CAD-06}
+  - {type: composition, from: CMP-PRT-03, to: INT-CAD-20, change: added}
+  - {type: serving, from: INT-CAD-20, to: CMP-CAD-09, change: added}
+  - {type: access, from: CMP-PRT-03, to: DOB-CAD-31}

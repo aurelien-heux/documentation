@@ -1,0 +1,30 @@
+# Made-up elements for the evidence shown in the cockpit mockup. Same format as software-factory/architecture/model.
+- {id: BP-CAD-04, type: process, name: Prepare the credit proposal}
+- {id: BP-CAD-06, type: process, name: Decide on the credit}
+- {id: BP-CAD-02, type: process, name: Review the credit file}
+- {id: CMP-CAD-07, type: application-component, name: Credit File}
+- {id: CMP-CAD-09, type: application-component, name: Decision Workflow}
+- {id: CMP-CAD-12, type: application-component, name: Rating Service}
+- {id: CMP-GRP-02, type: application-component, name: Group ESG Data}
+- {id: CMP-MON-01, type: application-component, name: Monitoring Service}
+- {id: CMP-MON-05, type: application-component, name: Early-warning feed}
+- {id: CMP-PRT-03, type: application-component, name: Portfolio View}
+- {id: INT-CAD-03, type: application-interface, name: Rating API (synchronous call)}
+- {id: INT-CAD-21, type: application-interface, name: Rating events topic}
+- {id: INT-CAD-11, type: application-interface, name: Waiver API}
+- {id: INT-CAD-20, type: application-interface, name: Sector limit check (shared)}
+- {id: INT-GRP-04, type: application-interface, name: Group ESG score API}
+- {id: INT-MON-02, type: application-interface, name: Watch-list interface}
+- {id: INT-MON-09, type: application-interface, name: Monitoring internal API}
+- {id: EVT-CAD-01, type: application-event, name: rating-updated}
+- {id: DOB-CAD-05, type: data-object, name: Rating}
+- {id: DOB-CAD-22, type: data-object, name: Rating snapshot (local copy)}
+- {id: DOB-CAD-14, type: data-object, name: Waiver}
+- {id: DOB-CAD-30, type: data-object, name: ESG score}
+- {id: DOB-CAD-31, type: data-object, name: Sector limit}
+- {id: OUT-01, type: outcome, name: Deteriorating clients flagged 30 days earlier}
+- {id: OUT-02, type: outcome, name: One watch-list shared by analysis and monitoring}
+- {id: EP-01, type: work-package, name: Watch-list flag on decisions}
+- {id: EP-02, type: work-package, name: Early-warning signals feed}
+- {id: EP-03, type: work-package, name: Shared watch-list}
+- {id: EP-04, type: work-package, name: Signals on the portfolio view}

@@ -22,6 +22,12 @@
     "components/StepTrack/README.md",
     "components/DataList/README.md",
     "components/StatTile/README.md",
+    "components/ChangeMark/README.md",
+    "components/ChangeLegend/README.md",
+    "components/Compare/README.md",
+    "components/EvidenceFrame/README.md",
+    "components/DiagramImage/README.md",
+    "components/CodeDiff/README.md",
     "components/LevelMeter/README.md",
     "components/QuadrantChart/README.md"
   ],
@@ -116,6 +122,36 @@
       "name": "QuadrantChart",
       "group": "Data display",
       "summary": "Points on two short scales with the four quadrants named and the target quadrant tinted; points are labelled primary dots, focusable, and always backed by a table of the same data."
+    },
+    {
+      "name": "ChangeMark",
+      "group": "Data display",
+      "summary": "A change named in words with an icon: Added, Changed or Removed. Marks a line, a field or a model element that a proposal adds, modifies or removes; the colour is never the only sign."
+    },
+    {
+      "name": "ChangeLegend",
+      "group": "Data display",
+      "summary": "The three change marks in a row, as the legend of a view, a mockup or a table that uses them."
+    },
+    {
+      "name": "Compare",
+      "group": "Data display",
+      "summary": "A single-choice toggle between the states of one piece of evidence: what changes, today, target; proposed and today; designed and built."
+    },
+    {
+      "name": "EvidenceFrame",
+      "group": "Data display",
+      "summary": "One piece of evidence for a decision: its kind, title, the deliverable it belongs to, the evidence itself, and where it comes from."
+    },
+    {
+      "name": "DiagramImage",
+      "group": "Data display",
+      "summary": "A generated diagram in its light and dark variant; the one that matches the theme is shown, and it scrolls sideways rather than shrinking below readable size."
+    },
+    {
+      "name": "CodeDiff",
+      "group": "Data display",
+      "summary": "A file name and its lines, with added and removed lines marked by + and − as well as by tint. For code, contracts, test output and knowledge elements."
     }
   ],
   "assetGroups": [

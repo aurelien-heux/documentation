@@ -1,0 +1,10 @@
+id: cad-1398-esg-score
+title: "CAD-1398 · ESG score on the credit proposal"
+direction: TB
+elements: [BP-CAD-04, CMP-CAD-07, CMP-GRP-02, INT-GRP-04, DOB-CAD-30]
+changes: {CMP-CAD-07: changed, DOB-CAD-30: added}
+relations:
+  - {type: serving, from: CMP-CAD-07, to: BP-CAD-04}
+  - {type: composition, from: CMP-GRP-02, to: INT-GRP-04}
+  - {type: serving, from: INT-GRP-04, to: CMP-CAD-07, change: added}
+  - {type: access, from: CMP-CAD-07, to: DOB-CAD-30, change: added}

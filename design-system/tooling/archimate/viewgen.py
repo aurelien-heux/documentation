@@ -7,6 +7,13 @@ AIToolbox notation. Same output shape as samples.gen_layered(), for any model.
 View keys: id, title, elements, relations [{type, from, to, label?}], and optionally
   direction: TB (default, layers stacked) | LR (left to right, for chains inside one layer)
   groups: [{name, elements}]   groupings drawn inside the layer of their elements
+  changes: {element id: added | changed | removed}   and `change:` on a relation: the change view of a gap.
+      layered(model, view, state="changes")  every element, with its change mark written in the label
+      layered(model, view, state="baseline") what exists today: nothing added, no mark
+      layered(model, view, state="target")   what will exist: nothing removed, no mark
+  marks: {added: "built, not designed", removed: ...}   other words for the marks on relations, when the two
+      states are not "today" and "target" (a design and its code, for instance)
+  Layer colours stay: a change is said in words (+ Added, ~ Changed, - Removed), never by a colour alone.
 Element types are the YAML names of the model (goal, role, process...) or, for the types the model vocabulary does not
 name yet, the notation ids (course-of-action, value, application-function, product, plateau, gap, work-package)."""
 import re
@@ -29,13 +36,31 @@ def alias(i):
     return re.sub(r"[^A-Za-z0-9]", "_", i)
 
 
-def _label(x, br, width):
-    name = x.get("short") or x["name"]
-    return f'<b>{x["id"]}</b>{br}' + br.join(textwrap.wrap(name, width)).replace('"', "'")
+MARK = {"added": "+ Added", "changed": "~ Changed", "removed": "- Removed"}
 
 
-def layered(model, view, width=26):
-    els = [model[i] for i in view["elements"]]
+def _label(x, br, width, change=None):
+    name = br.join(textwrap.wrap(x.get("short") or x["name"], width)).replace('"', "'")
+    head = f'<b>{x["id"]}</b>{br}'
+    if not change:
+        return head + name
+    if change == "removed":
+        name = br.join(f"<s>{l}</s>" for l in name.split(br))
+    return f'<b>{MARK[change]}</b>' + br + head + name
+
+
+def _state(view, state):
+    """The elements and relations of a view in one state, and the change of each element (changes state only)."""
+    ch = view.get("changes") or {}
+    drop = {"baseline": "added", "target": "removed"}.get(state)
+    ids = [i for i in view["elements"] if not drop or ch.get(i) != drop]
+    rels = [r for r in view.get("relations") or [] if (not drop or r.get("change") != drop) and r["from"] in ids and r["to"] in ids]
+    return ids, rels, (ch if state == "changes" else {}), state == "changes"
+
+
+def layered(model, view, width=26, state="changes"):
+    ids, rels, ch, marked = _state(view, state)
+    els = [model[i] for i in ids]
     lr = view.get("direction", "TB") == "LR"
     by_layer = {}
     for x in els:
@@ -66,17 +91,21 @@ def layered(model, view, width=26):
                 pu.append(f'  AX_Agent({a}, "{_label(x, chr(92) + "n", width)}")')
                 mm.append(f'    {a}@{{ shape: {e["mm"]}, label: "{_label(x, "<br>", width)}<br><small>✦ agent</small>" }}')
             else:
-                pu.append(f'  {e["pu"]}({a}, "{_label(x, chr(92) + "n", width)}")')
-                mm.append(f'    {a}@{{ shape: {e["mm"]}, label: "{_label(x, "<br>", width)}" }}')
+                c = ch.get(x["id"])
+                pu.append(f'  {e["pu"]}({a}, "{_label(x, chr(92) + "n", width, c)}")')
+                mm.append(f'    {a}@{{ shape: {e["mm"]}, label: "{_label(x, "<br>", width, c)}" }}')
         if open_group:
             pu.append("  AX_End()"); mm.append("    end")
         pu.append("AX_End()")
         mm.append("  end")
     pu.append("")
     lay_of = lambda i: LAYER_ORDER.index(element_type(model[i])["layer"])
-    for r in view.get("relations") or []:
+    for r in rels:
         rr = REL[r["type"]]
         lab = r.get("label", "")
+        if marked and r.get("change"):
+            word = (view.get("marks") or {}).get(r["change"], r["change"])     # a view can name its own states
+            lab = word + (": " + lab if lab else "")     # no leading + or -: PlantUML reads them as list bullets
         up = not lr and lay_of(r["to"]) < lay_of(r["from"])
         args = [alias(r["from"]), alias(r["to"])] + ([f'"{lab}"'] if lab or up else []) + (['"up"'] if up else [])
         pu.append(f'{rr["proc"]}(' + ", ".join(args) + ")")
@@ -87,4 +116,8 @@ def layered(model, view, width=26):
         mm.append(f'  class L_{lay} layer')
     for k in range(gn):
         mm.append(f'  class GRP_{k + 1} grouping')
+    for c in ("added", "changed", "removed"):
+        hit = [alias(i) for i in ids if ch.get(i) == c]
+        if hit:
+            mm.append(f'  class {",".join(hit)} {c}')
     return "\n".join(pu), "\n".join(mm)

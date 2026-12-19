@@ -1,0 +1,12 @@
+id: cad-1350-watch-list
+title: "CAD-1350 · Watch-list flag: designed and built"
+direction: TB
+elements: [BP-CAD-06, CMP-CAD-09, CMP-MON-01, INT-MON-02, INT-MON-09]
+changes: {}
+marks: {removed: "designed, not built", added: "built, not designed"}
+relations:
+  - {type: serving, from: CMP-CAD-09, to: BP-CAD-06}
+  - {type: composition, from: CMP-MON-01, to: INT-MON-02}
+  - {type: composition, from: CMP-MON-01, to: INT-MON-09}
+  - {type: serving, from: INT-MON-02, to: CMP-CAD-09, change: removed}
+  - {type: serving, from: INT-MON-09, to: CMP-CAD-09, change: added}

@@ -1,0 +1,9 @@
+id: cad-1412-waiver-date
+title: "CAD-1412 · Waiver end date on the credit file"
+direction: TB
+elements: [BP-CAD-02, CMP-CAD-07, INT-CAD-11, DOB-CAD-14]
+changes: {CMP-CAD-07: changed}
+relations:
+  - {type: serving, from: CMP-CAD-07, to: BP-CAD-02}
+  - {type: serving, from: INT-CAD-11, to: CMP-CAD-07}
+  - {type: access, from: CMP-CAD-07, to: DOB-CAD-14}

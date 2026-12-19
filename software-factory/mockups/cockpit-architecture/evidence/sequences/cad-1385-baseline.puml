@@ -1,0 +1,12 @@
+@startuml
+!include aitoolbox.puml
+title CAD-1385 · Today: the credit file waits for the rating
+actor "Credit analyst" as A
+participant "CMP-CAD-07\nCredit File" as CF
+participant "CMP-CAD-12\nRating Service" as RS
+A -> CF : open the credit proposal
+CF -> RS : GET rating (INT-CAD-03)
+note right of RS : up to 40 s when a rating\nis being recalculated
+RS --> CF : rating
+CF --> A : proposal with the rating
+@enduml

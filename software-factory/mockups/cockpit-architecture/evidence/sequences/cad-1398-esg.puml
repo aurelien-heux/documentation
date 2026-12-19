@@ -1,0 +1,18 @@
+@startuml
+!include aitoolbox.puml
+title CAD-1398 · Detailed design: reading the ESG score
+actor "Credit analyst" as A
+participant "CMP-CAD-07\nCredit File" as CF
+participant "INT-GRP-04\nGroup ESG score API" as G
+A -> CF : open the credit proposal
+CF -> G : GET /esg-scores/{clientId}
+alt score found
+  G --> CF : score, date
+  CF --> A : rating, ESG score and its date
+else no score for this client
+  G --> CF : 404
+  CF --> A : rating, "No ESG score"
+else API unavailable
+  CF --> A : rating, "ESG score unavailable"
+end
+@enduml

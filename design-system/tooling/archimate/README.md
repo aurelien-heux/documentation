@@ -29,3 +29,17 @@ cp out/site/index.html ../../notation/pages/archimate-notation.html
 Needs Python 3.11+, Java 17+ with `plantuml.jar` 1.2026.8 in this folder (from the npm package `plantuml-cli`, or
 plantuml.com), and Mermaid CLI 11.16 (`npm i -g @mermaid-js/mermaid-cli`, command `mmdc`). `out/` and the jar are not
 committed.
+
+## Views that show a change
+
+A view can say what a change does to the model, and `viewgen.layered(model, view, state=...)` draws it in three states:
+
+```yaml
+changes: { INT-CAD-21: added, CMP-CAD-07: changed, INT-CAD-03: removed }   # on elements
+relations:
+  - { from: CMP-CAD-07, to: INT-CAD-21, type: serving, change: added }       # on relations
+marks: { added: "built", removed: "designed" }                               # optional words for relation marks
+```
+
+`state="changes"` draws everything with its mark ("+ Added", "~ Changed", "- Removed" in the element, as words and never by colour alone), `"baseline"` leaves out what is added, `"target"` leaves out what is removed.
+
